@@ -1329,6 +1329,269 @@ dialog.mb-log{width:min(710px,96vw)}
 }
 
 
+/* Phone reservations and payment requests */
+.pl-book-actions{grid-area:1/2/3/3;display:flex;gap:8px}
+.pl-book-actions button,.pl-actions button,.pl-message button,.pl-tools button{min-height:44px;padding:0 14px;font-size:14px;gap:7px;white-space:nowrap;border-radius:11px}
+.pl-book-actions .outline,.pl-actions .outline,.pl-tools .outline{color:var(--p2);border-color:#dcd8fa}
+.pl-book-actions button svg,.pl-actions button svg,.pl-tools button svg{width:18px;height:18px}
+dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
+.pl-dialog .inside{padding:0 24px 18px}
+.pl-dialog .dialogTitle{padding:19px 24px 15px}
+.pl-summary,.pl-ticket{background:#f4f3ff;border-radius:15px;padding:15px 17px;color:#444077}
+.pl-summary>div,.pl-ticket>div,.pl-contact,.pl-limit,.pl-timer,.pl-to,.pl-wait,.pl-expired{display:flex;align-items:center;gap:8px}
+.pl-summary>div:first-child{font-size:16px;color:var(--p2)}
+.pl-summary p{margin:7px 0 12px;font-size:14px}
+.pl-quote{justify-content:space-between;flex-wrap:wrap;border-top:1px dashed #d6d2f7;padding-top:11px;font-size:13px}
+.pl-quote b{color:var(--ink);font-size:15px}
+.pl-quote span:nth-child(2) b{color:var(--p)}
+.pl-heading{margin:17px 0 9px}
+.pl-heading h3,.pl-ticket h3{font-size:16px;margin:0;color:var(--ink)}
+.pl-heading .link{font-size:13px}
+.pl-fields,.pl-channels,.pl-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.pl-field{min-width:0;color:#555d77;font-size:13px;font-weight:600}
+.pl-field small{display:inline;font-weight:400;color:var(--dim);font-size:12px;margin-left:4px}
+.pl-field input{display:block;margin-top:6px;height:42px;border-radius:10px;border:1px solid #dcdfea;background:white;color:var(--ink);padding:0 11px;font-size:15px;width:100%;min-width:0;font-weight:500}
+.pl-field input:focus{outline:2px solid #cdc8ff;border-color:var(--p)}
+.pl-field input::placeholder{color:#989db2}
+.pl-channels button{min-height:42px;gap:7px;border:1px solid #dcdfea;border-radius:11px;font-size:14px;font-weight:600}
+.pl-channels [aria-pressed=true]{color:var(--p2);border-color:var(--p);background:var(--lav)}
+.pl-limit,.pl-timer,.pl-wait{color:#90500a;font-size:13px}
+.pl-limit{margin:14px 0 16px;line-height:1.55}
+.pl-limit svg,.pl-timer svg,.pl-contact svg,.pl-expired svg,.pl-ticket svg,.pl-to svg{flex-shrink:0}
+.pl-actions{grid-template-columns:2fr 3fr}
+.pl-demo{text-align:center;font-size:12px;color:var(--dim);margin:11px 0 0}
+.pl-ticket{display:grid;gap:8px;font-size:14px;overflow-wrap:anywhere}
+.pl-reservation .pt-cap{margin-bottom:10px}
+.pl-reservation .pt-cap b{background:#fff0cf;color:#955509}
+.pl-reservation:has(.pl-expired) .pt-cap b{background:#eef0f6;color:#61687e}
+.pl-ticket h3{font-size:20px}
+.pl-ticket strong{white-space:nowrap}
+.pl-contact{flex-wrap:wrap;gap:5px 12px;margin:10px 0;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.pl-contact svg,.pl-ticket svg{color:var(--p)}
+.pl-contact .link{font-size:13px;margin-left:auto}
+.pl-contact span:first-of-type{font-weight:600;color:var(--ink)}
+.pl-reservation .pl-contact span:first-of-type{display:none}
+.pl-amounts{display:grid;grid-template-columns:repeat(3,1fr);margin:5px 0 12px;border-block:1px solid var(--line);padding:13px 0;font-size:13px;color:var(--dim)}
+.pl-amounts div+div{border-left:1px solid var(--line);padding-left:15px}
+.pl-amounts b{display:block;color:var(--ink);font-size:19px;margin-top:4px}
+.pl-amounts div:nth-child(2) b{color:var(--p)}
+.pl-timer,.pl-wait,.pl-expired{border-radius:12px;padding:11px;background:#fff5e3;flex-wrap:wrap}
+.pl-timer .link{margin-left:auto;font-size:13px;color:#965716;text-decoration:underline;text-underline-offset:3px}
+.pl-message,.pl-wait,.pl-expired,.pl-tools{margin-top:13px}
+.pl-message{border:1px solid var(--line);border-radius:15px;padding:15px}
+.pl-to{flex-wrap:wrap;font-size:14px;color:#424867}
+.pl-to span{margin-left:auto;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+.pl-message p,.pl-expired p{margin:10px 0 13px;font-size:14px;line-height:1.65;color:#535b76;overflow-wrap:anywhere}
+.pl-message button{width:100%}
+.pl-tools{display:flex;gap:8px;flex-wrap:wrap}
+.pl-tools .link{margin-left:auto;color:#a6404e;padding:0 4px}
+.pl-wait,.pl-expired{background:#f6f7fc;color:var(--dim)}
+.pl-expired{flex-wrap:nowrap;padding:15px}
+.pl-expired p{margin:3px 0 0}
+@container (max-width:1000px){
+ .pl-book-actions button{font-size:13px;padding:0 10px;gap:5px}
+}
+@container ((min-width:711px) and (max-width:930px)) or (max-width:515px){
+ .pt-price.v-price{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .pl-book-actions{grid-area:2/1/3/3;display:grid;grid-template-columns:1.35fr 1fr}
+ .v-price .pt-newtotal span{display:none}
+ .pl-book-actions button{min-height:41px;padding:0 5px}
+}
+@container (max-width:365px){
+ .pl-amounts{font-size:12px}
+ .pl-amounts div+div{padding-left:7px}
+ .pl-amounts b{font-size:16px}
+ .pl-tools button,.pl-book-actions button{font-size:12px;padding:0 5px;gap:4px}
+ .pl-tools button svg,.pl-book-actions button svg{display:none}
+ .pl-timer{font-size:12px;gap:5px}
+}
+@media(max-width:520px),(max-height:690px){
+ .pl-dialog .inside{padding:0 15px 13px}
+ .pl-dialog .dialogTitle{padding:14px 15px}
+ .pl-summary{padding:12px}
+ .pl-summary p{font-size:13px;margin:6px 0 10px}
+ .pl-quote{gap:4px;padding-top:8px;font-size:12px}
+ .pl-quote b{display:block;font-size:14px}
+ .pl-fields,.pl-actions{gap:8px}
+ .pl-heading{margin:12px 0 7px}
+ .pl-field input{font-size:14px;padding-inline:7px}
+ .pl-limit{margin-block:10px;font-size:12px}
+ .pl-actions button{font-size:13px;gap:4px;padding:0 6px}
+ .pl-actions button svg{display:none}
+}
+@media(max-width:370px){
+ .pl-summary>div:first-child{font-size:13px;gap:4px}
+ .pl-field:nth-child(n+3){grid-column:1/-1}
+ .pl-field,.pl-field small{font-size:11px}
+ .pl-actions button{font-size:12px}
+ .pl-demo{font-size:11px}
+}
+@media(min-width:881px) and (max-height:825px){
+ .pl-reservation .pt-cap{margin-bottom:7px}
+ .pl-ticket{padding:10px 13px;gap:5px}
+ .pl-contact{margin:5px 0;font-size:12px}
+ .pl-amounts{margin:4px 0 8px;padding:9px 0}
+ .pl-timer{padding:8px 11px}
+ .pl-message,.pl-tools{margin-top:8px}
+ .pl-message{padding:10px 13px}
+ .pl-message p{font-size:13px;line-height:1.5;margin:5px 0 9px}
+ .pl-tools button{min-height:38px}
+ .pt-hero:has(+.pl-contact){margin-bottom:1px}
+ .pt-detail:has(.pl-contact) .pt-family{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+ .pt-detail:has(.pl-contact) .pt-family h2{margin:0}
+ .pt-detail:has(.pl-contact):has(.pt-food-offer) .pt-hero{min-height:76px}
+ .pt-detail:has(.pl-contact):has(.pt-food-offer) .pt-hero .art{height:61px}
+}
+/* Booking status has one palette across agenda, month and report. */
+.pt-wrap :is([data-state=held],[data-state=pending]){--chip:#e68a19;--wash:#fff0d5;--text:#914907}
+.pt-wrap [data-state=confirmed]{--chip:#3781df;--wash:#e6f0ff;--text:#215cae}
+.pt-wrap [data-state=settled]{--chip:#06927b;--wash:#ddf7ef;--text:#006953}
+.pt-wrap :is([data-state=expired],[data-state=cancelled]){--chip:#9298ab;--wash:#eef0f5;--text:#5f6477}
+.v-entry[data-state] .pt-status,.pt-slot .pt-status[data-state]{background:var(--wash);color:var(--text)}
+.v-entry .v-hold-note{display:flex;align-items:center;gap:4px;color:var(--text);margin-top:2px}
+.v-entry:is([data-state=expired],[data-state=cancelled]) .v-owner{color:var(--text)}
+.pc-event small{font-size:11px;white-space:nowrap;color:inherit;margin:0;font-weight:500}
+.pc-stats>h3 small{display:inline;margin:0 0 0 10px;font-weight:500;color:#914907;font-size:12px}
+.pc-data button[data-state]>small{color:var(--text);font-weight:600;line-height:1.45}
+.pc-data button[data-state]>small span{display:block;font-weight:400;color:var(--dim);font-size:12px}
+@container (min-width:900px){
+ .pc-event{display:flex;justify-content:space-between;gap:5px}
+}
+@container (max-width:899.98px){
+ .pc-event small{display:none}
+}
+@container (min-width:711px){
+ .pc-data button{grid-template-columns:1.15fr 1.2fr 1.05fr .55fr 1fr 1.4fr auto}
+}
+@container (max-width:510px){
+ .pc-data button[data-state]>small span{font-size:11px}
+ .pc-stats>h3 small{margin-left:6px;font-size:11px}
+}
+/* Shared guest navigation and service pages. */
+.gs-wrap{padding-top:clamp(12px,2.3vh,26px)}
+.gs-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;margin:0 auto var(--space);background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 9px #1b203b04}
+.gs-nav button{min-height:49px;font-size:15px;color:#60647e;gap:10px}
+.gs-nav button:hover{background:#f6f5ff}
+.gs-nav button[aria-pressed=true]{background:var(--lav);color:var(--p2)}
+.gs-nav button>span{display:flex;position:relative}
+.gs-nav button b{background:#ce431c;color:white;position:absolute;top:-9px;right:-10px;min-width:18px;height:18px;padding:0 4px;font:700 12px/18px "Segoe UI",sans-serif;border-radius:12px;box-shadow:0 0 0 2px white}
+.gs-prompt{width:100%;margin:0 0 var(--space);padding:11px 15px;background:#fff5dd;color:#894910;border:1px solid #f2dfb6;font-size:14px;gap:8px}
+.gs-prompt strong{display:flex;gap:2px;align-items:center;margin-left:auto;white-space:nowrap}
+.gs-prompt:hover{background:#ffefca}
+.gs-notice,.gs-service{max-width:760px;margin:0 auto}
+.wallet .gs-notice{padding:clamp(24px,4vw,54px) 14px;text-align:center}
+.gs-notice>svg{color:var(--p);margin:0 auto 12px}
+.gs-notice p,.gs-status p{font-size:14px;line-height:1.6;margin:7px 0 0;color:var(--dim)}
+.gs-notice button{margin:18px 5px 0}
+.gs-service header,.gs-guest,.gs-tools,.gs-tools label,.gs-channel,.gs-hero,.gs-facts>div,.gs-status,.gs-amount,.gs-voucher{display:flex;align-items:center;gap:12px}
+.gs-service header,.gs-amount,.gs-voucher,.gs-tools{justify-content:space-between}
+.gs-service header{padding:0 0 14px;border:0;flex-wrap:wrap}
+.gs-service header>b{font-size:14px;color:var(--p)}
+.gs-service small{line-height:1.6;margin-top:4px}
+.gs-guest{border-top:1px solid var(--line);padding:14px 0}
+.gs-guest:last-child{padding-bottom:0}
+.gs-guest>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.gs-guest>span{border-radius:13px;background:#fff4da;color:#ac5b15;display:grid;place-items:center;width:42px;height:42px}
+.gs-guest>.gs-ok{background:#dff9ef;color:#127158}
+.gs-dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:3px 0 12px}
+.gs-dishes button{flex-direction:column;background:#f4f0ff;gap:4px;padding:15px 2px;border:1px solid transparent;border-radius:15px}
+.gs-dishes button:nth-child(2){background:#fff4dc}
+.gs-dishes button:nth-child(3){background:#e1f7f6}
+.gs-dishes button:hover{border-color:var(--p)}
+.gs-dishes svg{width:min(85%,80px);margin-bottom:5px}
+.gs-dishes small{margin:0;color:#595774;font-weight:500}
+
+/* Paired invitation and checkout, stacked as a single mobile page. */
+.gs-booking{max-width:940px;margin:0 auto}
+.gs-tools{margin-bottom:13px;font-size:14px;color:var(--dim);flex-wrap:wrap;gap:5px}
+.gs-tools label{min-width:0}
+.gs-tools .link{font-size:14px;min-height:36px}
+.gs-tools select{border:1px solid #dbddec;border-radius:10px;min-width:0;max-width:280px;color:var(--ink);padding:7px 9px;background:white;font:inherit}
+.gs-book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);background:white;border:1px solid #e7e5f1;border-radius:24px;overflow:hidden;box-shadow:0 8px 28px #33316908}
+.gs-invite,.gs-checkout{padding:clamp(20px,2.6vw,36px);min-width:0;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.gs-invite{background:linear-gradient(148deg,#ece9ff,#f5f3ff);border-right:1px dashed #d8d1f7}
+.gs-hero{justify-content:space-between;gap:0}
+.gs-hero .eyebrow{display:block;font-size:11px;letter-spacing:1px;color:#6454c6}
+.gs-hero h1{font-size:clamp(21px,2vw,27px);line-height:1.3;margin:9px 0 5px}
+.gs-hero>div{min-width:0;overflow-wrap:anywhere}
+.gs-hero span{font-weight:600;color:#5c577f}
+.gs-hero>svg{width:36%;height:auto;min-height:0;max-height:114px;flex-shrink:0}
+.gs-facts{display:grid;gap:15px;color:#353451;font-size:15px;line-height:1.5}
+.gs-facts>div{align-items:flex-start;gap:10px}
+.gs-facts svg{color:#6958cc;flex-shrink:0;margin-top:2px}
+.gs-channel{font-size:13px;color:#5f5b80;gap:7px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.gs-channel span{font-weight:600;min-width:0}
+.gs-invite .gs-channel{padding-top:15px;border-top:1px solid #dcd8f5}
+.gs-status{align-items:flex-start}
+.gs-status>svg{color:var(--p);margin-top:2px;flex-shrink:0}
+.gs-status h2{font-size:21px;line-height:1.4}
+.gs-status p{margin-top:4px;font-size:13px}
+.gs-book:is([data-state=confirmed],[data-state=settled]) .gs-status>svg{color:#07825f}
+.gs-book:is([data-state=expired],[data-state=cancelled]) .gs-status>svg{color:#c5542b}
+.gs-bill{display:grid;gap:8px}
+.gs-bill .pt-line{margin:0;font-size:14px;justify-content:space-between}
+.gs-bill .pt-total{padding:9px 0 0;border-bottom:0;border-top:1px dashed #dcdfef}
+.gs-bill .pt-total strong{font-size:16px}
+.gs-amount{color:var(--p2);margin-top:-10px;font-size:15px;line-height:1.3}
+.gs-amount strong{font-size:26px}
+.gs-voucher{background:#e4f8f0;color:#0b6d53;padding:13px 16px;border-radius:13px;font-size:14px}
+.gs-voucher b{font-size:20px;letter-spacing:1px}
+.gs-cta.primary{width:100%;min-height:49px;font-size:17px}
+.gs-demo{text-align:center;color:var(--dim);margin:-12px 0 0;font-size:12px}
+.gs-examples{display:flex;justify-content:center;margin-top:18px}
+.gs-examples button{min-height:38px;font-size:14px}
+@media(max-width:870px){
+ .gs-booking{max-width:545px}
+ .gs-book{grid-template-columns:minmax(0,1fr);border-radius:20px}
+ .gs-invite,.gs-checkout{padding:19px 23px;gap:15px}
+ .gs-invite{border-right:none;border-bottom:1px dashed #d8d1f7}
+ .gs-hero>svg{max-height:86px}
+ .gs-facts{font-size:14px;gap:7px}
+ .gs-hero h1{margin:4px 0}
+ .gs-channel{font-size:12px}
+ .gs-invite .gs-channel{padding-top:9px}
+ .gs-status h2{font-size:19px}
+ .gs-amount{margin-top:-5px}
+ .gs-demo{margin-top:-5px}
+ .gs-nav button{font-size:14px;gap:7px}
+}
+@media(max-width:620px){
+ .gs-nav{padding:4px;gap:2px;border-radius:15px;margin-bottom:12px}
+ .gs-nav button{font-size:13px;flex-direction:column;gap:4px;min-height:60px}
+ .gs-prompt{padding:10px 8px;gap:4px;font-size:12px}
+ .gs-tools{margin-bottom:8px}
+ .gs-tools label>span{display:none}
+ .gs-tools label{flex:1}
+ .gs-tools select{font-size:13px;padding:7px 4px;width:100%}
+ .gs-tools .link{white-space:nowrap;gap:2px;font-size:13px}
+ .gs-tools .gs-channel{flex:1}
+ .gs-guest{gap:9px}
+ .gs-guest button,.gs-service header button{font-size:14px;padding:0 11px}
+ .gs-service h2{font-size:20px}
+ .gs-dishes{gap:7px}
+ .gs-dishes b{font-size:14px}
+ .gs-dishes small{font-size:12px}
+ .gs-guest small,.gs-service header small{font-size:13px}
+ .gs-invite,.gs-checkout{padding:16px;gap:13px}
+ .gs-invite{gap:10px}
+ .gs-hero>svg{max-height:73px}
+ .gs-hero span{font-size:14px}
+ .gs-status{gap:8px}
+ .gs-status h2{font-size:18px}
+ .gs-status p{line-height:1.5;margin-top:2px}
+ .gs-bill{gap:6px}
+ .gs-amount strong{font-size:23px}
+ .gs-cta.primary{min-height:46px;font-size:16px}
+}
+@media(max-width:385px){
+ .gs-nav button,.gs-tools .link,.gs-tools select,.gs-prompt{font-size:12px}
+ .gs-guest>span,.gs-prompt>svg,.gs-tools .link svg{display:none}
+ .gs-channel{gap:4px}
+ .gs-hero .eyebrow{letter-spacing:.5px}
+ .gs-facts,.gs-bill .pt-line{font-size:13px}
+ .gs-invite,.gs-checkout{padding:13px}
+ .gs-dishes small{font-size:11px}
+}
 </style></head><body><main id="app"></main><dialog id="dialog"></dialog><div id="toaster" role="status"></div><div id="paper"></div><!-- ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
@@ -12952,7 +13215,7 @@ var QRUtil = {
 module.exports = QRUtil;
 
 }},cache={};function load(name){if(cache[name])return cache[name].exports;const mod=cache[name]={exports:{}};modules[name](mod,load);return mod.exports}return load('./index')})();
-const icons={"Utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ChefHat":"<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\"/><path d=\"M6 17h12\"/>","CookingPot":"<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>","BellRing":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>","Phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","FileSignature":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","Cake":"<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"/><path d=\"M2 21h20\"/><path d=\"M7 8v3\"/><path d=\"M12 8v3\"/><path d=\"M17 8v3\"/><path d=\"M7 4h.01\"/><path d=\"M12 4h.01\"/><path d=\"M17 4h.01\"/>","CakeSlice":"<path d=\"M16 13H3\"/><path d=\"M16 17H3\"/><path d=\"m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/>","CalendarClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","Signature":"<path d=\"m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284\"/><path d=\"M3 21h18\"/>","PenLine":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/>","TicketCheck":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"m9 12 2 2 4-4\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","PieChart":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","BadgeDollarSign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","ShoppingBag":"<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","Percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ShoppingCart":"<circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","CreditCard":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","Tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","LogIn":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","ScanBarcode":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 7v10\"/><path d=\"M12 7v10\"/><path d=\"M17 7v10\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","ArrowRightLeft":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","BarChart3":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","HandCoins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","PartyPopper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\"/><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","CircleDollarSign":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","TextSearch":"<path d=\"M21 5H3\"/><path d=\"M10 12H3\"/><path d=\"M10 19H3\"/><circle cx=\"17\" cy=\"15\" r=\"3\"/><path d=\"m21 19-1.9-1.9\"/>","UserRoundCheck":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","User":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","ArrowUpFromLine":"<path d=\"m18 9-6-6-6 6\"/><path d=\"M12 3v14\"/><path d=\"M5 21h14\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","MonitorPlay":"<path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Presentation":"<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>","Hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>","Scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","CircleCheckBig":"<path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/>","ReceiptCent":"<path d=\"M12 7v10\"/><path d=\"M14.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","HelpingHand":"<path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\"/><path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 13 6 6\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","ScanQrCode":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M17 8V7\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M7 17h.01\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/>","QrCode":"<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\"/><path d=\"M21 21v.01\"/><path d=\"M12 7v3a2 2 0 0 1-2 2H7\"/><path d=\"M3 12h.01\"/><path d=\"M12 3h.01\"/><path d=\"M12 16v.01\"/><path d=\"M16 12h1\"/><path d=\"M21 12v.01\"/><path d=\"M12 21v-1\"/>","Camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","ImageUp":"<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\"/><path d=\"m14 19.5 3-3 3 3\"/><path d=\"M17 22v-5.5\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>","CirclePlay":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Gamepad2":"<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","MonitorSmartphone":"<path d=\"M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8\"/><path d=\"M10 19v-3.96 3.15\"/><path d=\"M7 19h5\"/><rect width=\"6\" height=\"10\" x=\"16\" y=\"12\" rx=\"2\"/>","TabletSmartphone":"<rect width=\"10\" height=\"14\" x=\"3\" y=\"8\" rx=\"2\"/><path d=\"M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4\"/><path d=\"M8 18h.01\"/>","SquareArrowOutUpRight":"<path d=\"M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6\"/><path d=\"m21 3-9 9\"/><path d=\"M15 3h6v6\"/>","ExternalLink":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","TicketPlus":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M9 12h6\"/><path d=\"M12 9v6\"/>","Trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","RefreshCcw":"<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/>","Award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","AlarmClock":"<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2\"/><path d=\"M5 3 2 6\"/><path d=\"m22 6-3-3\"/><path d=\"M6.38 18.7 4 21\"/><path d=\"M17.64 18.67 20 21\"/>","TrainFront":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"/><path d=\"m9 15-1-1\"/><path d=\"m15 15 1-1\"/><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"/><path d=\"m8 19-2 3\"/><path d=\"m16 19 2 3\"/>","Watch":"<path d=\"M12 10v2.2l1.6 1\"/><path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\"/><path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","CircleStop":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>","ArrowDownToLine":"<path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/>","ShoppingBasket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","UserCheck":"<path d=\"m16 11 2 2 4-4\"/><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","Goal":"<path d=\"M12 13V2l8 4-8 4\"/><path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\"/><path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","Tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"/>","MousePointer2":"<path d=\"M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","CircleArrowRight":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m12 16 4-4-4-4\"/><path d=\"M8 12h8\"/>","Calendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","Sparkle":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","SmartphoneNfc":"<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"1\"/><path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\"/><path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\"/><path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>"};
+const icons={"Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","Mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","MessageSquare":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","ConciergeBell":"<path d=\"M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z\"/><path d=\"M20 16a8 8 0 1 0-16 0\"/><path d=\"M12 4v4\"/><path d=\"M10 4h4\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ChefHat":"<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\"/><path d=\"M6 17h12\"/>","CookingPot":"<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>","BellRing":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>","Phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","FileSignature":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","Cake":"<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"/><path d=\"M2 21h20\"/><path d=\"M7 8v3\"/><path d=\"M12 8v3\"/><path d=\"M17 8v3\"/><path d=\"M7 4h.01\"/><path d=\"M12 4h.01\"/><path d=\"M17 4h.01\"/>","CakeSlice":"<path d=\"M16 13H3\"/><path d=\"M16 17H3\"/><path d=\"m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/>","CalendarClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","Signature":"<path d=\"m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284\"/><path d=\"M3 21h18\"/>","PenLine":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/>","TicketCheck":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"m9 12 2 2 4-4\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","PieChart":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","BadgeDollarSign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","ShoppingBag":"<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","Percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ShoppingCart":"<circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","CreditCard":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","Tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","LogIn":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","ScanBarcode":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M8 7v10\"/><path d=\"M12 7v10\"/><path d=\"M17 7v10\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","ArrowRightLeft":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","BarChart3":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","HandCoins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","PartyPopper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\"/><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","CircleDollarSign":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","TextSearch":"<path d=\"M21 5H3\"/><path d=\"M10 12H3\"/><path d=\"M10 19H3\"/><circle cx=\"17\" cy=\"15\" r=\"3\"/><path d=\"m21 19-1.9-1.9\"/>","UserRoundCheck":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","User":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","ArrowUpFromLine":"<path d=\"m18 9-6-6-6 6\"/><path d=\"M12 3v14\"/><path d=\"M5 21h14\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","MonitorPlay":"<path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Presentation":"<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>","Hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>","Scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","CircleCheckBig":"<path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/>","ReceiptCent":"<path d=\"M12 7v10\"/><path d=\"M14.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","HelpingHand":"<path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\"/><path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 13 6 6\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","ScanQrCode":"<path d=\"M17 12v4a1 1 0 0 1-1 1h-4\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M17 8V7\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M7 17h.01\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" rx=\"1\"/>","QrCode":"<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\"/><path d=\"M21 21v.01\"/><path d=\"M12 7v3a2 2 0 0 1-2 2H7\"/><path d=\"M3 12h.01\"/><path d=\"M12 3h.01\"/><path d=\"M12 16v.01\"/><path d=\"M16 12h1\"/><path d=\"M21 12v.01\"/><path d=\"M12 21v-1\"/>","Camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","ImageUp":"<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\"/><path d=\"m14 19.5 3-3 3 3\"/><path d=\"M17 22v-5.5\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>","CirclePlay":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","Gamepad2":"<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"/>","Medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","MonitorSmartphone":"<path d=\"M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8\"/><path d=\"M10 19v-3.96 3.15\"/><path d=\"M7 19h5\"/><rect width=\"6\" height=\"10\" x=\"16\" y=\"12\" rx=\"2\"/>","TabletSmartphone":"<rect width=\"10\" height=\"14\" x=\"3\" y=\"8\" rx=\"2\"/><path d=\"M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4\"/><path d=\"M8 18h.01\"/>","SquareArrowOutUpRight":"<path d=\"M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6\"/><path d=\"m21 3-9 9\"/><path d=\"M15 3h6v6\"/>","ExternalLink":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","TicketPlus":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M9 12h6\"/><path d=\"M12 9v6\"/>","Trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","RefreshCcw":"<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/>","Award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","AlarmClock":"<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2\"/><path d=\"M5 3 2 6\"/><path d=\"m22 6-3-3\"/><path d=\"M6.38 18.7 4 21\"/><path d=\"M17.64 18.67 20 21\"/>","TrainFront":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"/><path d=\"m9 15-1-1\"/><path d=\"m15 15 1-1\"/><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"/><path d=\"m8 19-2 3\"/><path d=\"m16 19 2 3\"/>","Watch":"<path d=\"M12 10v2.2l1.6 1\"/><path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\"/><path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","CircleStop":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>","ArrowDownToLine":"<path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/>","ShoppingBasket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","UserCheck":"<path d=\"m16 11 2 2 4-4\"/><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","Goal":"<path d=\"M12 13V2l8 4-8 4\"/><path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\"/><path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","Tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/><line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"/>","MousePointer2":"<path d=\"M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","CircleArrowRight":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m12 16 4-4-4-4\"/><path d=\"M8 12h8\"/>","Calendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","Sparkle":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","SmartphoneNfc":"<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"1\"/><path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\"/><path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\"/><path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>"};
 const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[name]||''}</svg>`;
 const logo=`<svg viewBox="0 0 54 54" width="46" height="46" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="17" fill="#5c48ed"/><g transform="rotate(-10 26 26)"><path fill="#fff" d="M12 32Q12 25 19 22C9 5 23 1 25 21H29C34 0 47 10 36 23Q43 26 42 33C41 47 12 47 12 32Z"/><path stroke="#4938c9" d="M22 30v3M33 30v3" stroke-width="3.3" stroke-linecap="round"/><path d="M25 35q2 3 5 0" stroke="#4938c9" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#ff9b84"><ellipse cx="18" cy="34" rx="3" ry="1.8"/><ellipse cx="37" cy="34" rx="3" ry="1.8"/></g></g></svg>`;
 const stars=(x,y,r,c)=>`<path transform="translate(${x},${y}) scale(${r/10})" fill="${c}" stroke="none" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>`;
@@ -13158,6 +13421,7 @@ function deskNav(){
  ).join('')}</div>`).join('')
 }
 function render(){
+ ptWatchHolds();
  if(terminal!=='desk'){root.innerHTML=terminalBar()+`<section class="terminal-body ${terminal}">${terminalScreen()}</section>`;return}
  root.innerHTML=terminalBar()+`<div class="shell"><aside><nav aria-label="前台业务">${deskNav()}</nav><div class="cashier"><div class="avatar">M</div><small>Mia</small></div></aside>
  <div class="work"><section class="screen ${view}">${({sale:sales,cafe:cafeView,members:membersView,party:partyView,waivers:waiverView,gate:gateView,orders:orderView,prizes:prizeView,shift:shiftView})[view]()}</section></div></div>`;
@@ -13890,7 +14154,7 @@ function ticketProps(product){
  const count=product.id===3?0:product.id===6?3:product.id===1?2:1;
  return {code:randomCode(),adult:!count,train:count,basket:count,jumps:0,stars:0,round:null}
 }
-const modes=[['desk','前台收银','Monitor'],['kiosk','自助终端','Tablet'],['pass','游客票夹','Smartphone'],['scan','入口验票','ScanQrCode'],['play','游玩项目','Gamepad2']];
+const modes=[['desk','前台收银','Monitor'],['kiosk','自助终端','Tablet'],['pass','游客服务','Smartphone'],['scan','入口验票','ScanQrCode'],['play','游玩项目','Gamepad2']];
 const games=[['跳跳蹦床','限时畅玩','入场计时，有效期内不限次数','Zap'],['星光小火车','按次乘坐','每次核销扣 1 次，扣完即止','TrainFront'],['星际投篮','挑战赢星','每局 5 球，投中 1 球赢 10 星','Goal']];
 const gifts=[['星星贴纸',10,3],['彩虹防滑袜',30,7],['火箭玩偶',50,6]];
 const readMode=()=>modes.find(t=>t[0]===location.hash.slice(1).split('/')[0])?.[0]||'desk';
@@ -13902,8 +14166,17 @@ function ticketBy(code){
 function currentTicket(){return ticketBy(activeNo)||ticketBy(db.orders.find(o=>!o.refunded&&o.passes.length)?.passes[0].code)||ticketBy(db.orders.find(o=>o.passes.length).passes[0].code)}
 function focusTicket(code){activeNo=code;feedback=null}
 function logPlay(p,action,text){db.logs.unshift({code:p.code,action,text,time:now()})}
-function setMode(key){if(terminal==='kiosk'&&key!=='kiosk')ksLeaveWaiver();hide();terminal=key;feedback=null;try{history.replaceState(null,'','#'+key)}catch{}}
-function clearTerminals(){resetCafeDesk();resetMembers();resetParty();waiverTab='待签署';waiverQuery='';hide();stopHoops();kioskReset();focusTicket('');ride=2;counted=null;rememberCodes()}
+function setMode(key){if(terminal==='kiosk'&&key!=='kiosk')ksLeaveWaiver();hide();terminal=key;feedback=null;if(key==='pass')gsShowTickets();try{history.replaceState(null,'','#'+key)}catch{}}
+function clearTerminals(){resetCafeDesk();resetMembers();resetParty();ptLinkForm=null;gsReset();waiverTab='待签署';waiverQuery='';hide();stopHoops();kioskReset();focusTicket('');ride=2;counted=null;rememberCodes()}
+function guestRoute(section,key){
+ if(terminal!=='pass')return;
+ if(section==='booking')return ptLinkRoute(key);
+ if(section==='demo'){
+  const id=gsChoices().find(r=>r.id===key)?.id||'invalid';
+  gsShowBooking(id);
+  try{history.replaceState(null,'','#pass/demo/'+id)}catch{}
+ }else if(ticketBy(section))focusTicket(section)
+}
 function getState(){try{return JSON.parse(localStorage.getItem(storeKey))}catch{localOk=false;return null}}
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify(db))}catch{localOk=false}}
 function absorb(next){
@@ -13953,6 +14226,7 @@ function syncFromOther(){
  if(!absorb(next))return;
  if(feedback&&feedback.code&&feedback.code!==activeNo)feedback=null;
  if(feedback?.title==='请先签署电子免责协议'&&ticketBy(feedback.code)?.p.waiver)feedback=null;
+ if(modal.open&&modal.matches('.pl-dialog,.pl-collect')&&ptSelected&&(!ptCurrent()||!ptIsHold(ptCurrent()))){hide();ptLinkForm=null}
  if(modal.open){if(modal.classList.contains('waiverDesk')||modal.classList.contains('wvRoute')){syncWaiverDialog();return}if(modal.classList.contains('receiptDialog')){
  const o=orderBy(modalOrder);if(o?.refunded&&!modal.classList.contains('guestOnly'))receipt(o);else sendPreview()
  }return}
@@ -13964,6 +14238,7 @@ function syncFromOther(){
 window.addEventListener('storage',ev=>{if(ev.key===storeKey)syncFromOther()});
 window.addEventListener('hashchange',()=>{
  const hash=location.hash;setMode(readMode());
+ guestRoute(...hash.split('/').slice(1));
  if(hash==='#desk/cafe')return cafeAction('cfBoard');
  if(hash==='#desk/venue')view='party';
  if(terminal==='kiosk'){
@@ -13976,6 +14251,7 @@ function initPark(){
  const [,code,game]=location.hash.split('/');
  if(terminal==='desk'&&code==='cafe')view='cafe';
  if(terminal==='desk'&&code==='venue')view='party';
+ guestRoute(code,game);
  if(ticketBy(code))focusTicket(code);if(['0','1','2'].includes(game))ride=+game;
  rememberCodes();if(!getState())persist();else syncFromOther();render();startReceipts();upgradePark();startCafeBridge();
  if(terminal==='kiosk'&&code==='sign')ksOpenWaiver(game);
@@ -14174,7 +14450,7 @@ window.addEventListener('message',e=>{
  transact(()=>{
   if(!frame.isConnected||target!==slideToken||!modal.open)return;
   const o=db.orders.find(t=>t.claim===target);
-  const mode=frame.dataset.signMode,source=mode==='manual'?'现场手写':mode==='kiosk'?'Kiosk '+frame.dataset.station:mode==='qr'?'扫码预览':modal.classList.contains('waiverDesk')?(terminal==='pass'?'游客票夹':'现场确认'):'手机预览';
+  const mode=frame.dataset.signMode,source=mode==='manual'?'现场手写':mode==='kiosk'?'Kiosk '+frame.dataset.station:mode==='qr'?'扫码预览':modal.classList.contains('waiverDesk')?(terminal==='pass'?'游客服务':'现场确认'):'手机预览';
   const success=signChildren(o,e.data.form,source);
   if(success){
    const code=e.data.form.codes[0];
@@ -14810,22 +15086,29 @@ function ptPriceLines(r){
 }
 const ptCost=r=>ptPriceLines(r).reduce((s,[,fee])=>s+fee,0);
 function ptOccupancy(day,slot,exceptId){
- const rows=db.parties.filter(r=>r.day===day&&r.slot===slot&&r.id!==exceptId);
- const exclusive=rows.some(r=>ptSpaceOf(r)==='all');
+ // Holds reserve the entire group and its space until the deadline. Keep
+ // released records in the calendar, but never count them against availability.
+ const rows=db.parties.filter(r=>r.day===day&&r.slot===slot&&r.id!==exceptId&&!ptIsReleased(r));
+ const buyout=rows.find(r=>ptSpaceOf(r)==='all');
+ const exclusive=!!buyout;
  const used=rows.reduce((sum,r)=>sum+r.kids,0);
  const free=exclusive?0:Math.max(0,limit-used);
- const taken=key=>exclusive||(key==='all'?rows.length>0:key!=='floor'&&rows.some(r=>ptSpaceOf(r)===key));
- return {rows,exclusive,used,free,taken}
+ const occupant=key=>buyout||(key==='all'?rows[0]:key==='floor'?null:rows.find(r=>ptSpaceOf(r)===key));
+ const taken=key=>!!occupant(key);
+ return {rows,exclusive,used,free,taken,occupant}
 }
 function ptAvailability(r){
  const slot=ptOccupancy(r.day,r.slot,r.id),key=ptSpaceOf(r),space=ptSpaces[key];
- const blocked=slot.exclusive?'本场已整馆包场':key==='all'&&slot.rows.length?'本场已有预约，包场请另选空场':
-  !slot.free?'本场游玩名额已满':slot.taken(key)?space.name+' 已被预订':'';
+ const current=slot.occupant(key);
+ const blocked=key==='all'&&!slot.exclusive&&slot.rows.length?'本场已有预约，包场请另选空场':
+  current&&ptIsHold(current)?(slot.exclusive?'整馆':space.name)+' 已保留至 '+ptDeadline(current):
+  slot.exclusive?'本场已整馆包场':!slot.free?'本场游玩名额已满':current?space.name+' 已被预订':'';
  const max=blocked?0:Math.min(space.max,slot.free);
  const error=blocked||(r.kids>max?(max<space.max?'游乐区本场仅剩 '+max+' 个名额':space.name+' 最多容纳 '+max+' 人'):'');
  return {max,error,slot}
 }
 function ptCheck(r){
+ if(r.id&&ptIsReleased(r))return '该预约已释放，请重新预约';
  if(!ptModes[ptModeOf(r)]?.spaces.includes(ptSpaceOf(r))||!Number.isInteger(r.kids)||r.kids<1||!ptSlots[r.slot])return '请核对场地与人数';
  return ptAvailability(r).error
 }
@@ -14908,12 +15191,21 @@ function ptCalendarControls(){
  </div>`
 }
 function ptBookings(key){
- return db.parties.filter(a=>a.day.startsWith(key)).sort((a,b)=>a.day.localeCompare(b.day)||a.slot-b.slot||a.id.localeCompare(b.id))
+ return db.parties.filter(a=>a.day.startsWith(key)).sort((a,b)=>a.day.localeCompare(b.day)||Number(ptIsReleased(a))-Number(ptIsReleased(b))||a.slot-b.slot||a.id.localeCompare(b.id))
+}
+// A compact calendar has room for four colors. Keep the exact state on each booking.
+const ptCalendarColors={pending:'暂留 / 待付',confirmed:'已付定金',settled:'已结清',expired:'超时 / 取消'};
+function ptCalendarColor(r){
+ const state=ptStatus(r);
+ return state==='held'?'pending':state==='cancelled'?'expired':state
+}
+function ptHoldNote(r){
+ return ptIsHold(r)?'保留至 '+ptDeadline(r):''
 }
 function ptEvent(r){
  const name=ptSlots[r.slot].slice(0,5)+' '+esc(r.family);
- const title=`${name} · ${ptName(r)} · ${ptVenue(r)} · ${r.kids} 人`;
- return `<button class="pc-event pc-${ptModeOf(r)}" data-action="ptJump:${r.day}:${r.id}" title="${title}" aria-label="${title}"><span>${name}</span></button>`
+ const title=[name,ptName(r),ptVenue(r),r.kids+' 人',ptStatusLabel(r),ptHoldNote(r)].filter(Boolean).join(' · ');
+ return `<button class="pc-event" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}" title="${title}" aria-label="${title}"><span>${name}</span><small>${ptStatusLabel(r)}</small></button>`
 }
 function ptMonthGrid(){
  const month=ptDay.slice(0,7),first=month+'-01',today=ptDateKey();
@@ -14929,7 +15221,7 @@ function ptMonthGrid(){
   const day=ptDateKey(i-offset,first),rows=byDay.get(day)||[];
   const outside=!day.startsWith(month),n=rows.length;
   const label=day+'，'+(outside?'切换至当日':n?n+' 笔预约':'无预约');
-  const dots=[...new Set(rows.map(ptModeOf))].map(mode=>`<i class="pc-${mode}"></i>`).join('');
+  const dots=[...new Set(rows.map(ptCalendarColor))].map(state=>`<i data-state="${state}"></i>`).join('');
   return `<div class="pc-day${outside?' pc-out':''}${ptDay===day?' pc-selected':''}">
     <button class="pc-cell" data-action="ptJump:${day}" aria-label="${label}" ${day===today?'aria-current="date"':''} ${day<'2000-01-01'||day>'2099-12-31'?'disabled':''}>
      <span>${+day.slice(-2)}</span>${n?`<small>${n} 笔</small><span class="pc-dots" aria-hidden="true">${dots}</span>`:''}
@@ -14940,16 +15232,18 @@ function ptMonthGrid(){
  }).join('');
  return `<div class="pc-panel">
   <div class="pc-heading"><h2>${+month.slice(0,4)} 年 ${+month.slice(5)} 月</h2>
-   <div class="pc-legend">${Object.entries(ptModes).map(([key,m])=>`<span class="pc-${key}"><i></i>${m.name}</span>`).join('')}</div>
+   <div class="pc-legend">${Object.entries(ptCalendarColors).map(([key,label])=>`<span data-state="${key}"><i></i>${label}</span>`).join('')}</div>
   </div>
   <div class="pc-month" style="--weeks:${count/7}">${[...'一二三四五六日'].map(t=>`<div class="pc-week">周${t}</div>`).join('')}${days}</div>
  </div>`
 }
 function ptReport(){
- const key=ptByMonth()?ptDay.slice(0,7):ptDay,rows=ptBookings(key);
+ const key=ptByMonth()?ptDay.slice(0,7):ptDay,all=ptBookings(key);
+ // A deposit quote is not a payment. Unpaid holds appear only in the detail list.
+ const rows=all.filter(r=>['confirmed','settled'].includes(ptStatus(r))),holds=all.filter(r=>ptIsHold(r)).length;
  const sum=f=>rows.reduce((n,r)=>n+f(r),0);
  // Booked value already includes the deposit, settled extras and any pending meal quote.
- const total=sum(ptTotal),due=sum(r=>r.balanceOrder?0:ptTotal(r)-r.deposit);
+ const total=sum(ptTotal),due=sum(r=>ptStatus(r)==='settled'?0:ptTotal(r)-r.deposit);
  const metrics=[['预约笔数',rows.length+' 笔'],['预约人数',sum(r=>r.kids)+' 人'],['预约总额',money(total)],['已收金额',money(total-due)],['待收尾款',money(due)]];
  const bars=(title,groups)=>`<div class="pc-bars"><h3>${title}</h3>${groups.map(([name,color,n])=>
    `<div class="pc-bar pc-${color}"><span>${name}</span><div><i style="width:${rows.length?n/rows.length*100:0}%"></i></div><b>${n} 笔</b></div>`
@@ -14960,20 +15254,25 @@ function ptReport(){
  return `<div class="pc-panel pc-stats">
   <div class="pc-heading"><h2>${title} · 预约统计</h2>${ptSegment('统计周期','ptRange',[['day','按日'],['month','按月']],ptStatRange)}</div>
   <div class="pc-metrics">${metrics.map(([label,value])=>`<div><span>${label}</span><b>${value}</b></div>`).join('')}</div>
-  <p>按预约到店日期汇总，已收金额含历史定金。交班金额按实际收款班次计算。</p>
+  <p>按到店日期汇总已付定金和已结清的预约，含历史定金。交班金额按实际收款班次计算。</p>
   <div class="pc-charts">${bars('预约类型',modes)}${bars('场次分布',times)}</div>
-  <h3>预约明细</h3>
-  <div class="pc-data">${rows.map(r=>`<button type="button" class="pc-${ptModeOf(r)}" data-action="ptJump:${r.day}:${r.id}">
+  <h3>预约明细${holds?`<small>含 ${holds} 笔暂留或待付预约</small>`:''}</h3>
+  <div class="pc-data">${all.map(r=>`<button type="button" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}">
     <span><i></i>${r.day.slice(5).replace('-','/')}　${ptSlots[r.slot].slice(0,5)}</span>
     <strong>${esc(r.family)}</strong><span>${ptName(r)}</span><span>${r.kids} 人</span>
-    <b>${money(ptTotal(r))}</b><small>${r.balanceOrder?'已结清':'待收 '+money(ptTotal(r)-r.deposit)}</small>${icon('ChevronRight',16)}
+    <b>${ptIsReleased(r)?'—':money(ptTotal(r))}</b>
+    <small>${ptStatusLabel(r)}${ptStatus(r)==='confirmed'?`<span>待收 ${money(ptTotal(r)-r.deposit)}</span>`:ptIsHold(r)?`<span>${ptHoldNote(r)}</span>`:''}</small>${icon('ChevronRight',16)}
    </button>`).join('')||'<p>所选日期内暂无预约</p>'}</div>
  </div>`
+}
+function ptSpaceNote(slot,key){
+ const r=slot.occupant(key);
+ return !r?'':ptIsHold(r)?'暂留中':'已预订'
 }
 function ptSpaceCount(slot,mode,label){
  const keys=ptModes[mode].spaces;
  const count=keys.filter(k=>!slot.taken(k)).length;
- const details=keys.map(k=>ptSpaces[k].name+' · '+ptSpaces[k].max+' 人 · '+(slot.taken(k)?'已预订':'空闲')).join('&#10;');
+ const details=keys.map(k=>ptSpaces[k].name+' · '+ptSpaces[k].max+' 人 · '+(ptSpaceNote(slot,k)||'空闲')).join('&#10;');
  return `<span class="pc-${mode}${count?'':' taken'}" title="${details}">${label} <b>${count}/${keys.length}</b></span>`
 }
 function ptAgenda(){
@@ -14981,18 +15280,21 @@ function ptAgenda(){
  const r=ptCurrent(),past=ptDay<ptDateKey();
  const head=`<div class="pair pt-boardTitle"><h3>${ptDayLabel(ptDay)}</h3><small>${past?'历史场次':'每场 90 分钟 · '+limit+' 个名额'}</small></div>`;
  const slots=ptSlots.map((t,i)=>{
-  const s=ptOccupancy(ptDay,i),status=s.exclusive?'已包场':!s.free?'已满':'余 '+s.free+' 人';
+  const s=ptOccupancy(ptDay,i),buyoutHeld=s.exclusive&&ptIsHold(s.occupant('all'));
+  const status=buyoutHeld?'包场暂留':s.exclusive?'已包场':!s.free?'已满':'余 '+s.free+' 人';
+  const badge=past||(!s.free&&!buyoutHeld)?'pt-past':s.used?'pt-booked':'';
   const chairs=ptSpaceCount(s,'standard','空桌')+ptSpaceCount(s,'deluxe','空房');
   return `<button type="button" data-action="ptSlot:${i}" class="pt-slot" aria-pressed="${ptSlotNo===i}">
     <span class="v-hour"><b class="pt-time">${t}</b><span class="v-meter">${fill(limit-s.free,limit)}<small>${s.exclusive?'全馆独享':s.used+' / '+limit}</small></span></span>
     <span class="v-seats">${chairs}</span>
-    <span class="pt-status ${!s.free||past?'pt-past':s.used?'pt-booked':''}">${past?'已结束':status}</span>
+    <span class="pt-status ${badge}"${buyoutHeld&&!past?' data-state="held"':''}>${past?'已结束':status}</span>
    </button>`
  }).join('');
- const entries=all.map(a=>`<button type="button" class="v-entry pc-${ptModeOf(a)}" data-action="ptOpen:${a.id}" aria-pressed="${a===r}">
+ const entries=all.map(a=>`<button type="button" class="v-entry" data-state="${ptStatus(a)}" data-action="ptOpen:${a.id}" aria-pressed="${a===r}">
     <span class="v-entry-time">${ptSlots[a.slot].slice(0,5)}<small>${a.id}</small></span>
-    <span class="v-owner"><b>${esc(a.family)} · ${a.kids} 人</b><small>${ptName(a)} · ${ptVenue(a)}</small></span>
-    <span class="pt-status ${a.balanceOrder?'pt-ticketed':'pt-booked'}">${a.balanceOrder?'已出票':'已付定金'}</span>${icon('ChevronRight',16)}
+    <span class="v-owner"><b>${esc(a.family)} · ${a.kids} 人</b><small>${ptName(a)} · ${ptVenue(a)}</small>
+     ${ptIsHold(a)?`<small class="v-hold-note">${icon('Clock3',13)}${ptHoldNote(a)}</small>`:''}</span>
+    <span class="pt-status">${ptStatusLabel(a)}</span>${icon('ChevronRight',16)}
    </button>`).join('');
  return `<div class="pt-board">${head}
   <div class="pt-slots">${slots}</div>
@@ -15035,7 +15337,7 @@ function ptSpacePicker(f,status){
  return `<div class="v-tables" role="group" aria-label="${title}">${ptModes[f.mode].spaces.map(k=>{
   const space=ptSpaces[k],taken=status.slot.taken(k);
   const selected=!taken&&k===f.space;
-  const note=taken?'已预订':f.kids>space.max?'超员':'';
+  const note=taken?ptSpaceNote(status.slot,k):f.kids>space.max?'超员':'';
   return `<button type="button" data-action="ptSpace:${k}" ${taken?'disabled':''} aria-pressed="${selected}">
     ${ptSpaceArt(k)}<span><b>${space.name}</b><small>${note?note+' · 限 '+space.max+' 人':'最多 '+space.max+' 人'}</small></span>
     ${selected?icon('CircleCheck',15):''}</button>`
@@ -15191,11 +15493,15 @@ function ptEditor(){
   <div class="pt-price v-price">
     <div class="pt-line pt-newtotal"><strong>${money(total)}</strong><span>${details.join(' · ')}</span></div>
     <div class="v-due">到店尾款 ${money(total-f.deposit)}</div>
-    ${choose(db.closed?'请先开新班':blocked?'当前不可约':'收定金 '+money(f.deposit),'ptBook','primary pt-cta','CreditCard',!!db.closed||blocked)}
+    <div class="pl-book-actions">
+     ${choose(db.closed?'请先开新班':blocked?'当前不可约':'现场收定金 '+money(f.deposit),'ptBook','outline','CreditCard',!!db.closed||blocked)}
+     ${choose('电话预约','ptRemote','primary','Phone',!!db.closed||blocked)}
+    </div>
   </div>
  </div>`
 }
 function ptDetail(r){
+ if(ptIsHold(r)||ptIsReleased(r))return ptHoldDetail(r);
  const done=!!r.balanceOrder,today=ptDateKey();
  const o=done&&orderBy(r.balanceOrder),food=done?o?.food:r.foodDraft;
  const additions=done?ptPartyCharges(r):[],tickets=done&&o?[o,...additions].flatMap(a=>a.passes):[];
@@ -15210,6 +15516,7 @@ function ptDetail(r){
  <div class="pt-hero pt-theme-${ptIsBirthday(r)?r.theme:r.mode==='group'?0:1}">
   <div><div class="pt-family"><h2>${esc(r.family)}</h2><p>${theme[0]?theme[0]+'主题 · ':''}${r.kids} 位儿童</p></div>${meta}</div>${art(theme[1])}
  </div>
+ ${ptContactLine(r)}
  ${ptGatePanel(r)}
  ${!food?ptVenueFacts(r):''}
  ${ptFoodPanel(r,food)}
@@ -15238,7 +15545,8 @@ function ptSelectSlot(i,id){
  ptSlotNo=i;
  if(id)ptCreating=false;
  const list=ptCreating?[]:ptOccupancy(ptDay,i).rows;
- ptSelected=list.find(a=>a.id===id)?.id||list[0]?.id||'';
+ // Released records stay accessible from history without blocking new sales.
+ ptSelected=(id&&db.parties.find(a=>a.id===id&&a.day===ptDay&&a.slot===i)?.id)||list[0]?.id||'';
  if(!ptSelected)ptSuggestSpace();
  ptRepaint(true)
 }
@@ -15286,6 +15594,10 @@ function ptPayDialog(r,deposit){
 }
 function partyAction(cmd,x,y){
  const r=ptCurrent();
+ if(ptLinkCommands.has(cmd))return ptLinkAction(cmd,x,y,r);
+ if(r&&(ptIsHold(r)||ptIsReleased(r))&&/^pt(Guest|Ratio|Edit|Extra|Clear|Food|Arrive|Settle)/.test(cmd)){
+  hide();ptRepaint();return toast('尚未收取定金，请重新核对预约')
+ }
  if(cmd.startsWith('ptGuest')||cmd==='ptRatio')return ptCountAction(cmd,x,r);
  switch(cmd){
  case 'ptClear':case 'ptClearOK':return ptReviewVisitors(r,cmd==='ptClearOK');
@@ -15540,6 +15852,215 @@ function ptAddGuests(r,d){
  }
  r.kids=d.kids;r.total=total;
  hide();ptRepaint(true);receipt(o,true)
+}
+
+// Reservation holds are inventory, not sales. Only a successful deposit writes
+// to the shift ledger. Legacy bookings have no expiry and are already paid.
+function ptStatus(r){
+ if(r.balanceOrder)return 'settled';
+ if(r.cancelledAt)return 'cancelled';
+ if(r.depositOrder||r.expiresAt==null)return 'confirmed';
+ if(r.expiresAt<=now())return 'expired';
+ return r.linkToken?'pending':'held'
+}
+const ptStatusLabel=r=>({held:'暂时保留',pending:'待付定金',confirmed:'已付定金',settled:'已结清',expired:'已超时',cancelled:'已取消'})[ptStatus(r)];
+const ptIsReleased=r=>['expired','cancelled'].includes(ptStatus(r));
+const ptIsHold=r=>['held','pending'].includes(ptStatus(r));
+const ptDeadline=r=>new Date(r.expiresAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+const ptHoldEnd=day=>Math.min(now()+86400000,new Date(day+'T23:59:59').getTime());
+const ptById=id=>db.parties.find(a=>a.id===id);
+const ptLinkCommands=new Set(['ptRemote','ptSample','ptChannel','ptHold','ptSend','ptPreview','ptReturn','ptPayRemote','ptRebook','ptCancel','ptCancelOK','ptDeskCollect','ptDeskConfirm','ptExpire']);
+function ptLinkRoute(token){
+ const r=token&&db.parties.find(a=>a.linkToken===token);
+ gsShowBooking(r?.id||'invalid');
+ if(terminal==='pass')try{history.replaceState(null,'','#pass/booking/'+(r?.linkToken||'invalid'))}catch{}
+}
+let ptHoldTimer,ptLinkForm=null;
+function ptWatchHolds(){
+ clearTimeout(ptHoldTimer);
+ const end=Math.min(...(db.parties||[]).filter(ptIsHold).map(a=>a.expiresAt));
+ if(!Number.isFinite(end))return;
+ ptHoldTimer=setTimeout(()=>{
+  // Deadlines are also checked inside every payment/booking transaction.
+  if(terminal==='desk'&&view==='party'||terminal==='pass'){
+   if(modal.open&&ptCurrent()&&ptIsReleased(ptCurrent())&&modal.matches('.pl-dialog,.pl-collect')){hide();ptLinkForm=null;toast('预留时间已到，请重新核对场次')}
+   if(terminal==='desk')ptRepaint();else render()
+  }else ptWatchHolds()
+ },Math.max(0,end-now())+50)
+}
+function ptContactLine(r){
+ const c=r.contact;
+ if(!c)return '';
+ const preview=r.linkToken&&r.depositOrder?choose('查看游客预约','ptPreview:'+r.id,'link','Smartphone'):'';
+ return `<div class="pl-contact">${icon('Phone',15)}<span>${esc([c.firstName,r.family].filter(Boolean).join(' '))}</span>${esc(mbDisplayPhone(c.phone))}${c.email?`<span>${esc(c.email)}</span>`:''}${preview}</div>`
+}
+function ptRemoteDialog(r){
+ if(db.closed||ptDay<ptDateKey()||r&&!ptIsHold(r))return toast('当前预约或班次已变更，请重新核对');
+ const f=r||ptNewQuote(),issue=ptCheck(f);
+ if(issue){ptRepaint();return toast(issue)}
+ const c=f.contact||{},resend=!!f.linkToken;
+ const channel=f.channel||'sms';
+ ptLinkForm={id:f.id,epoch:db.epoch,shift:db.shift,quote:ptPartyQuoteKey(f),token:f.linkToken,channel};
+ const when=r?ptDeadline(r):ptDeadline({expiresAt:ptHoldEnd(f.day)});
+ const field=(id,label,val,type='text',hint='',max=30)=>`<label class="pl-field">${label}<input type="${type}" id="pt-${id}" value="${esc(val)}" maxlength="${max}" autocomplete="off" placeholder="${hint}"></label>`;
+ dialog(resend?'重发定金链接':r?'发送定金链接':'电话预约',`<div class="pl-form">
+   <div class="pl-summary">
+    <div>${icon('CalendarDays',19)}<b>${ptDayLabel(f.day)}　${ptSlots[f.slot]}</b></div>
+    <p>${ptName(f)} · ${ptVenue(f)} · ${f.kids} 人</p>
+    <div class="pl-quote"><span>预约总额 <b>${money(ptTotal(f))}</b></span><span>定金 <b>${money(f.deposit)}</b></span><span>到店尾款 <b>${money(ptTotal(f)-f.deposit)}</b></span></div>
+   </div>
+   <div class="pair pl-heading"><h3>预约联系人</h3>${choose('填入示例','ptSample','link','UserRound')}</div>
+   <div class="pl-fields">
+    ${field('first','名 · First Name',c.firstName||'','text','Alex')}
+    ${field('last','姓 · Last Name',f.family,'text','Morgan')}
+    ${field('phone','手机号 · +1',mbDisplayPhone(c.phone),'tel','(415) 555-0148',24)}
+    ${field('email','邮箱 <small id="pl-email-need">选填</small>',c.email||'','email','alex@example.com',100)}
+   </div>
+   <div class="pl-heading"><h3>定金链接发送方式</h3></div>
+   <div class="pl-channels" role="group" aria-label="发送方式">
+    <button data-action="ptChannel:sms">${icon('MessageSquare',18)}短信 SMS</button>
+    <button data-action="ptChannel:email">${icon('Mail',18)}电子邮件</button>
+   </div>
+   <div class="pl-limit">${icon('Clock3',16)}<span>保留至 ${when}，逾期自动释放场地与名额。${resend?'重发不延长保留时间。':''}</span></div>
+   <div class="pl-actions">${r?choose('返回','close','outline'):choose('仅暂时保留','ptHold','outline','Clock3')}${choose((resend?'重发链接':'发链接收定金')+' '+money(f.deposit),'ptSend','primary','Send')}</div>
+   <p class="pl-demo">仅作演示，请用示例信息。不会实际发信或扣款。</p>
+ </div>`,'pl-dialog');
+ ptChooseChannel(channel)
+}
+function ptChooseChannel(channel){
+ if(!ptLinkForm||!['sms','email'].includes(channel))return;
+ ptLinkForm.channel=channel;
+ for(const btn of modal.querySelectorAll('.pl-channels button'))btn.setAttribute('aria-pressed',btn.dataset.action==='ptChannel:'+channel);
+ $('#pl-email-need').textContent=channel==='email'?'邮件发送时必填':'选填'
+}
+function ptReadContact(send){
+ const get=k=>$('#pt-'+k).value.trim();
+ const firstName=get('first'),family=get('last'),phone=mbPhoneNumber(get('phone')),email=get('email');
+ function invalid(k,msg){$('#pt-'+k).focus();toast(msg);return null}
+ if(!firstName)return invalid('first','请填写预约人的名');
+ if(!family)return invalid('last','请填写预约人的姓');
+ if(!phone||!/^[\d\s()+.-]+$/.test(get('phone')))return invalid('phone','请填写 10 位美国手机号，可带 +1');
+ if((email||send&&ptLinkForm.channel==='email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return invalid('email','请填写有效的邮箱地址');
+ return {family,contact:{firstName,phone,email}}
+}
+function ptSaveLink(send,r){
+ const form=ptLinkForm;
+ if(!form||!modal.open||!modal.classList.contains('pl-dialog'))return;
+ const data=ptReadContact(send);
+ if(!data)return;
+ const f=r||ptNewQuote();
+ if(db.closed||form.shift!==db.shift||form.epoch!==db.epoch||form.id!==f.id||form.token!==f.linkToken||f.day<ptDateKey()||form.quote!==ptPartyQuoteKey(f)||r&&(!send||!ptIsHold(r))){
+  hide();ptRepaint();return toast('预约状态已变更，本次未提交')
+ }
+ const issue=ptCheck(f);
+ if(issue){hide();ptRepaint();return toast(issue)}
+ if(!r){
+  f.id='P'+(201+db.parties.length);
+  f.expiresAt=ptHoldEnd(f.day);
+  f.depositOrder=0;f.balanceOrder=0;
+  db.parties.push(f);ptDraft=ptDefaults()
+ }
+ const recipient=(c,via)=>via==='sms'?c?.phone:c?.email;
+ if(send&&f.linkToken&&(f.channel!==form.channel||recipient(f.contact,form.channel)!==recipient(data.contact,form.channel)))delete f.linkToken;
+ Object.assign(f,data);
+ if(send){
+  f.linkToken??=newClaim();f.channel=form.channel;f.sentAt=now()
+ }
+ ptSelected=f.id;ptCreating=false;ptLinkForm=null;hide();ptRepaint(true);
+ toast(send?'已模拟发送'+(f.channel==='sms'?'短信':'邮件')+'，等待支付定金':'已暂留场地和名额，尚未收款')
+}
+
+function ptHoldDetail(r){
+ const released=ptIsReleased(r),sent=!!r.linkToken,sms=r.channel==='sms';
+ const title=ptStatusLabel(r),cost=ptTotal(r);
+ const address=sms?'+1 '+mbDisplayPhone(r.contact.phone):r.contact.email;
+ const message=`Sunny Bay · ${r.family} 家庭，您预约了 ${r.day} ${ptSlots[r.slot].slice(0,5)} 的${ptVenue(r)}（${r.kids} 人）。请于 ${ptDeadline(r)} 前支付 ${money(r.deposit)} 定金以确认预约。`;
+ return `<div class="pt-detail pl-reservation">
+  <div class="pair pt-cap"><h2>${ptName(r)}</h2><b>${r.id} · ${title}</b></div>
+  <div class="pl-ticket">
+    <div class="pair"><h3>${esc(r.contact.firstName)} ${esc(r.family)}</h3><strong>${r.kids} 人</strong></div>
+    <div>${icon('CalendarDays',16)}${r.day}　${ptSlots[r.slot]}</div>
+    <div>${icon('MapPin',16)}${ptVenue(r)}${ptIsBirthday(r)?' · '+ptPlans[r.plan][0]+' · '+ptThemes[r.theme][0]:''}</div>
+    ${r.foodDraft?`<div>${icon('Utensils',16)}${ptCartLabel(r.foodDraft.cart)} · ${esc(r.foodDraft.time)} 送达</div>`:''}
+  </div>
+  ${ptContactLine(r)}
+  <div class="pl-amounts"><div>预约总额<b>${money(cost)}</b></div><div>应付定金<b>${money(r.deposit)}</b></div><div>付款后尾款<b>${money(cost-r.deposit)}</b></div></div>
+  ${released?`<div class="pl-expired">${icon('CircleX',22)}<div><b>预约${title}</b><p>未收取定金。场地和游玩名额已释放。${sent?'原付款链接已失效。':''}</p></div></div>
+   ${choose('重新选场预约','ptRebook','primary pt-cta','CalendarDays')}
+   `:`<div class="pl-timer">${icon('Clock3',17)}保留至 ${ptDeadline(r)} · 到期自动释放${choose('模拟超时','ptExpire','link')}</div>
+   ${sent?`<div class="pl-message">
+     <div class="pl-to">${icon(sms?'MessageSquare':'Mail',17)}<b>模拟${sms?'短信':'邮件'}已发送</b><span>${esc(address)}</span></div>
+     <p>${esc(message)}</p>
+     ${choose('游客服务 · 打开付款链接','ptPreview:'+r.id,'primary','Smartphone')}
+    </div>`:`<div class="pl-wait">${icon('Clock3',20)}已为本组暂留场地，尚未发送付款链接。</div>`}
+   <div class="pl-tools">
+    ${choose(sent?'重发链接':'发送定金链接','ptRemote',sent?'outline':'primary','Send',!!db.closed)}
+    ${choose('现场收定金','ptDeskCollect','outline','CreditCard',!!db.closed)}
+    ${choose('取消预约','ptCancel','link')}
+   </div>`}
+ </div>`
+}
+// Both the simulated H5 checkout and the register run inside transact().
+// Read the current reservation again so a second tab can't charge the same hold.
+function ptCollectHold(id,token){
+ const r=ptById(id),online=!!token;
+ if(online&&(!r||r.linkToken!==token||terminal!=='pass'))return toast('付款链接已失效');
+ if(!online&&(!modal.open||ptCurrent()!==r||!modal.classList.contains('pl-collect')))return;
+ hide();
+ if(!r||!ptIsHold(r)||online&&ptStatus(r)!=='pending'){
+  render();return toast(r?.depositOrder?'定金已付，无需重复付款':'预约已失效，未收款')
+ }
+ if(db.closed||r.day<ptDateKey()||ptCheck(r)){
+  render();return toast(db.closed?'当前已交班，请在开新班后重试':'场次已变更，未收款')
+ }
+ const o=parkSale({title:(online?'线上定金':'预约定金')+' · '+id,amount:r.deposit,kind:'partyDeposit',meta:{...ptOrderMeta(r,id),paymentChannel:online?r.channel:'desk'}});
+ if(!o)return;
+ r.depositOrder=o.id;r.paidAt=o.time;
+ if(online){gsShowBooking(id);render()}else ptRepaint(true);
+ toast('定金已收，预约 '+id+' 已确认')
+}
+function ptLinkAction(cmd,x,y,r){
+ switch(cmd){
+ case 'ptRemote':return ptRemoteDialog(r);
+ case 'ptSample':
+  $('#pt-first').value='Alex';
+  if(!$('#pt-last').value.trim())$('#pt-last').value='Morgan';
+  $('#pt-phone').value='(415) 555-0148';$('#pt-email').value='alex@example.com';return;
+ case 'ptChannel':return ptChooseChannel(x);
+ case 'ptSend':case 'ptHold':return ptSaveLink(cmd==='ptSend',r);
+ case 'ptPreview':{
+  const a=ptById(x);if(!a?.linkToken)return toast('尚未发送付款链接');
+  setMode('pass');ptLinkRoute(a.linkToken);return render()
+ }
+ case 'ptReturn':{
+  const a=ptById(x);
+  if(!a)return go('party');
+  setMode('desk');view='party';ptView='day';ptCreating=false;
+  return ptChooseDay(a.day,x)
+ }
+ case 'ptPayRemote':return ptCollectHold(x,y);
+ case 'ptDeskConfirm':return ptCollectHold(x);
+ case 'ptRebook':
+  if(!r||!ptIsReleased(r))return;
+  ptDraft={mode:r.mode,space:r.space,family:r.family,kids:r.kids,theme:r.theme,plan:r.plan,contact:{...r.contact}};
+  if(r.foodDraft)ptDraft.foodDraft=ptPortions(r.foodDraft,r.kids,r.kids);
+  ptSelected='';ptCreating=true;
+  if(ptDay<ptDateKey())return ptChooseDay(ptDateKey());
+  ptSuggestSpace();return ptRepaint(true);
+ }
+ if(!r||!ptIsHold(r)){hide();render();return toast('预约状态已更新，请重新核对')}
+ switch(cmd){
+ case 'ptDeskCollect':
+  return dialog('现场收取定金',`<p class="message">${esc(r.family)} · ${r.id} · ${ptVenue(r)}<br>收款后确认预约，线上链接将停止收款。</p>
+    <div class="buttonrow">${choose('返回','close','outline')}${choose('模拟刷卡 '+money(r.deposit),'ptDeskConfirm:'+r.id,'primary')}</div>`,'pl-collect');
+ case 'ptCancel':
+  return confirmBox('取消这笔预约？',esc(r.family)+' · '+r.id+'，取消后释放场地与名额，未付链接失效。','确认取消','ptCancelOK:'+r.id,true);
+ case 'ptCancelOK':
+  if(!modal.open||x!==r.id)return;
+  r.cancelledAt=now();hide();ptRepaint();return toast('预约已取消，场地和名额已释放');
+ case 'ptExpire':
+  r.expiresAt=now();ptRepaint();return toast('已模拟超时，场地和名额已释放')
+ }
 }
 
 // Only the unsubmitted basket and current selection belong to this register.
@@ -15847,7 +16368,7 @@ function thermalReceipt(o){
  <strong>扫码领票 · 点餐 · 查进度</strong>
  <div class="rolleng">SCAN FOR PASSES & FOOD ORDERS</div>${qrCode(receiptValue(o))}
  <b>本单共 ${s.people} 张票 · 一人一码</b>
- <p>${ticketHost?.lan?'手机与前台电脑连接同一局域网后扫码':ticketHost?'本机演示 · 在本机打开领票链接':'离线演示 · 在游客票夹中读取小票'}</p>
+ <p>${ticketHost?.lan?'手机与前台电脑连接同一局域网后扫码':ticketHost?'本机演示 · 在本机打开领票链接':'离线演示 · 在游客服务中读取小票'}</p>
  <p>儿童票请先签署协议，再逐一验票</p></div>`:''}
  ${!o.refunded&&s.tokens?`<div class="rolltokens">实体代币 × ${s.tokens}　${o.issued?'已领取':'凭订单到前台领取'}</div>`:''}
  ${!o.refunded&&!valid?barCode(o.id):''}
@@ -15889,7 +16410,7 @@ function receipt(o,paid=false,onlyGuest=false,openCafe=false){
  dialog(head+memberRef,`${!onlyGuest?`<div class="rcpSummary">${paid?icon('CircleCheck',22):''}<strong>${money(o.total)}</strong>${badge(o)}<span>${o.refunded?'已原路退回（模拟）':(o.passes.length?pending+' 张待入场':'')+(o.tokens?'　'+(o.issued?0:o.tokens)+' 枚待发放':'')}</span></div>`:''}
  ${onlyGuest?'':`<div id="dining-status">${cafeReceiptLinks(o)}</div>`}
  <div class="rcpGrid">${onlyGuest?'':first}${valid?phone:''}</div>
- ${onlyGuest?choose('返回游客票夹','close','outline wide'):cta}`,'receiptDialog '+(onlyGuest?'guestOnly':valid?'withPhone':'singleSlip'));
+ ${onlyGuest?choose('返回游客服务','close','outline wide'):cta}`,'receiptDialog '+(onlyGuest?'guestOnly':valid?'withPhone':'singleSlip'));
  if(valid)$('#guest-preview').srcdoc=receiptTemplate;
  updateLinkState();
  if(ticketHost&&issuePending)publishGuest()
@@ -15979,10 +16500,10 @@ function terminalBar(){return `<div class="tbar">
 function terminalScreen(){
  if(terminal==='kiosk')return kioskView();
  const row=currentTicket();
- return terminal==='pass'?walletView(row):stationView(row)
+ return terminal==='pass'?gsView(row):stationView(row)
 }
-function ticketSelect({p}){
- return `<select id="ticketChoose" aria-label="切换演示票">${db.orders.flatMap(o=>o.passes.map((r,i)=>`<option value="${r.code}" ${p.code===r.code?'selected':''}>#${o.id} · ${esc(guestName(o,r))}　${!o.refunded&&needsWaiver(r)?'待签署':passState(o,r)}　${r.code}</option>`)).join('')}</select>`
+function ticketSelect({p},orders=db.orders){
+ return `<select id="ticketChoose" aria-label="切换演示票">${orders.flatMap(o=>o.passes.map((r,i)=>`<option value="${r.code}" ${p.code===r.code?'selected':''}>#${o.id} · ${esc(guestName(o,r))}　${!o.refunded&&needsWaiver(r)?'待签署':passState(o,r)}　${r.code}</option>`)).join('')}</select>`
 }
 function people({p,o}){
  return `<div class="ticketpeople">${o.passes.map((r,i)=>choose(`${esc(guestName(o,r))} <em>${!o.refunded&&needsWaiver(r)?'待签署':passState(o,r)}</em>`,'focus:'+r.code,p===r?'on':'',r.start?'UserRoundCheck':'Ticket')).join('')}</div>`
@@ -15992,35 +16513,13 @@ function historyRows(p,count=4){
  const logs=db.logs.filter(t=>t.code===p.code).slice(0,count);
  return `<div class="historyrows">${logs.map(l=>`<div><time>${fmt(l.time)}</time><b>${l.action}</b><span>${l.text}</span></div>`).join('')||`<p class="small">${p.start?fmt(p.start)+' 已验票入场':'首次验票后，这里将显示入场、游玩和兑奖记录。'}</p>`}</div>`
 }
-function walletView(t){
- const {o,p,i}=t,can=!o.refunded&&!p.end,active=can&&p.start;
- return `<div class="pwrap wallet">
-  <div class="ptop"><div><div class="eyebrow">SUNNY BAY　/　MY PASSES</div><h1>我的电子票</h1></div><div class="tswitch">${choose('读取小票图片','claimFile','outline','ImageUp')}<input id="claim-file" type="file" hidden accept="image/*"><span>切换演示票</span>${ticketSelect(t)}</div></div>
-  <div class="walletgrid">
-  <div class="stub"><div class="stubhead"><div><span>${sourceLabel(o)}　#${o.id}　·　${esc(guestName(o,p))}</span><h2>${p.name}</h2></div>${art(2)}</div>
-   ${bookingLines(o)}<div class="stubmain">
-   <div class="stubstate">${icon('TicketCheck',18)}${passState(o,p)}　·　${timed(p)}</div>
-   ${qrCode(p.code)}<strong>${p.code.slice(0,4)} ${p.code.slice(4)}</strong>
-   <p>${can?needsWaiver(p)?'请监护人先签署协议，再出示此码':'请在入口及游玩项目出示此码':'本张票已失效'}</p></div>
-   <div class="stubfoot">${choose('保存票码','download:'+p.code,'outline','ArrowDownToLine',!can)}${choose(active?'去游玩项目':'去入口验票',active?'mode:play':'mode:scan','primary','ArrowRight',!can||active&&p.adult)}</div>
-  </div>
-  <div class="passinfo">
-   ${walletWaiver(t)}
-   <div class="whitecard family"><div class="pair"><h3>同行游客 · ${o.passes.length} 人</h3>${choose('小票与领票码','detail:'+o.id,'link','ReceiptText')}</div>${people(t)}${cafeWallet(o)}</div>
-   <div class="whitecard benefits"><div class="pair"><h2>我的游玩权益</h2>${choose(icon('Star',18)+p.stars+' 星 · 去兑奖','go:prizes','mycoins')}</div>
-    ${games.map(([name,rule,explain,ic],j)=>`<button class="benefit" data-action="visit:${j}" ${!can||p.adult?'disabled':''}><span class="passtile c${j}">${playArt(j)}</span><span><b>${name}</b><small>${j===0?'入场后限时畅玩':j===1?'每次乘坐扣 1 次':'每局 5 球，命中赢星星'}</small></span><strong>${balance(p,j)}</strong>${icon('ChevronRight',17)}</button>`).join('')}
-    ${o.tokens?`<div class="tokennote">${icon('Coins',18)}全单共 ${o.tokens} 枚实体代币　·　${o.issued?'已领取':o.refunded?'已失效':'请到前台领取'}${!o.issued&&!o.refunded?choose('前台发币','serve:'+o.id,'link'):''}</div>`:''}
-   </div>
-   <div class="whitecard recent"><div class="pair"><h3>最近动态</h3>${choose('全部记录','log:'+p.code,'link','History')}</div>${historyRows(p,3)}</div>
-  </div></div></div>`
-}
 function scanTools(){
  return `<form class="handcode" id="readcode"><input id="ticketno" inputmode="numeric" placeholder="扫描或输入 8 位个人票码" aria-label="个人票码" required autocomplete="off" maxlength="150"><button class="outline" type="submit">${terminal==='play'?'核销':terminal==='scan'?'验票':'查票'}</button></form>
  <div class="srcbtns">${choose('摄像头扫码','camera','','Camera')}${choose('读取票码图片','upload','','ImageUp')}<input id="qrfile" type="file" hidden accept="image/*"></div>`
 }
 function replyView(t){
  const {p,o}=t,f=feedback,state=passState(o,p),gate=terminal==='scan';
- if(f&&!f.code)return `<div class="whitecard response"><div class="reply bad" role="status"><div class="statusico">${icon('X',32)}</div><div><h2>${f.title}</h2><p>${f.note}</p></div></div><div class="who"><h3>未匹配到个人票</h3><p class="small">请改用游客票夹中的个人二维码，或请前台协助查票。</p></div></div>`;
+ if(f&&!f.code)return `<div class="whitecard response"><div class="reply bad" role="status"><div class="statusico">${icon('X',32)}</div><div><h2>${f.title}</h2><p>${f.note}</p></div></div><div class="who"><h3>未匹配到个人票</h3><p class="small">请出示「游客服务」中电子票的个人二维码，或请前台协助查票。</p></div></div>`;
  const action=gate?needsWaiver(p)&&!o.refunded?choose('现场签署','wvOpen:'+p.code,'primary','FileSignature'):p.start&&!p.end&&!p.adult?choose('去游玩项目','mode:play','primary','Gamepad2'):'':!p.start&&!o.refunded?choose('去入口验票','mode:scan','primary','ScanQrCode'):p.stars>=10&&!p.end?choose('前台兑奖','go:prizes','primary','Gift'):'';
  return `<div class="whitecard response">
   <div class="reply ${!f?'wait':f.ok?'good':'bad'}" role="status"><div class="statusico">${icon(!f?'ScanLine':f.ok?'Check':'X',32)}</div>
@@ -16030,7 +16529,7 @@ function replyView(t){
   ${gate?bookingLines(o):''}
   ${gate&&!p.adult&&!o.refunded?`<div class="wvFlag ${p.waiver?'ok':''}">${icon(p.waiver?'FileCheck2':'FileSignature',16)}${p.waiver?'已签署 · '+esc(p.waiver.source)+' · '+fmt(p.waiver.at):p.start?'历史入场票':'需监护人签署'}</div>`:''}${gate&&needsWaiver(p)&&!o.refunded?waiverOptions(p.code):''}${gate?people(t):`<div class="leftgrid">${['蹦床','小火车','投篮','星星'].map((n,i)=>`<div><small>${n}</small><strong>${i===3?p.stars:balance(p,i)}</strong></div>`).join('')}</div>`}
   </div>
-  <div class="opactions">${choose('游客票夹','mode:pass','outline','QrCode')}${gate&&p.start&&!p.end?choose('办理离场','out:'+p.code,'outline','LogOut'):''}${action}</div>
+  <div class="opactions">${choose('游客服务','mode:pass','outline','QrCode')}${gate&&p.start&&!p.end?choose('办理离场','out:'+p.code,'outline','LogOut'):''}${action}</div>
   </div>`
 }
 function stationView(t){
@@ -16067,12 +16566,14 @@ function rulesDialog(){
  <div class="hint">${icon('Info',18)}每位游客首次验票后独立计时。实体代币由前台发放，投币机自行运行。</div><div class="buttonrow">${choose('知道了','close','outline')}${choose('体验游玩项目','mode:play','primary','Gamepad2')}</div>`)
 }
 function parkAction(cmd,x,y){
+ if(cmd.startsWith('gs'))return gsAction(cmd,x,y);
  if(cmd.startsWith('ks'))return kioskAction(cmd,x,y);
  switch(cmd){
  case 'mode':setMode(x);if(x==='desk')view='sale';mobileCart=false;render();break;
  case 'visit':ride=+x;setMode('play');render();break;
  case 'pop':{
   const fragment=terminal==='kiosk'?(ksWaiver?'#kiosk/sign/'+ksWaiver.station:'#kiosk'):
+   terminal==='pass'&&gsBookingFragment()?gsBookingFragment():
    terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue':'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
   window.open(location.href.split('#')[0]+fragment,'_blank','noopener');break
  }
@@ -16107,6 +16608,211 @@ document.addEventListener('change',async e=>{
  }catch{toast('无法读取此图片，请换一张票码图片')}
 });
 
+function walletView(t){
+ const {o,p,i}=t,can=!o.refunded&&!p.end,active=can&&p.start;
+ return `<div class="walletgrid">
+  <div class="stub"><div class="stubhead"><div><span>${sourceLabel(o)}　#${o.id}　·　${esc(guestName(o,p))}</span><h2>${p.name}</h2></div>${art(2)}</div>
+   ${bookingLines(o)}<div class="stubmain">
+   <div class="stubstate">${icon('TicketCheck',18)}${passState(o,p)}　·　${timed(p)}</div>
+   ${qrCode(p.code)}<strong>${p.code.slice(0,4)} ${p.code.slice(4)}</strong>
+   <p>${can?needsWaiver(p)?'请监护人先签署协议，再出示此码':'请在入口及游玩项目出示此码':'本张票已失效'}</p></div>
+   <div class="stubfoot">${choose('保存票码','download:'+p.code,'outline','ArrowDownToLine',!can)}${choose(active?'去游玩项目':'去入口验票',active?'mode:play':'mode:scan','primary','ArrowRight',!can||active&&p.adult)}</div>
+  </div>
+  <div class="passinfo">
+   ${walletWaiver(t)}
+   <div class="whitecard family"><div class="pair"><h3>同行游客 · ${o.passes.length} 人</h3>${choose('小票与领票码','detail:'+o.id,'link','ReceiptText')}</div>${people(t)}${cafeWallet(o)}</div>
+   <div class="whitecard benefits"><div class="pair"><h2>我的游玩权益</h2>${choose(icon('Star',18)+p.stars+' 星 · 去兑奖','go:prizes','mycoins')}</div>
+    ${games.map(([name,rule,explain,ic],j)=>`<button class="benefit" data-action="visit:${j}" ${!can||p.adult?'disabled':''}><span class="passtile c${j}">${playArt(j)}</span><span><b>${name}</b><small>${j===0?'入场后限时畅玩':j===1?'每次乘坐扣 1 次':'每局 5 球，命中赢星星'}</small></span><strong>${balance(p,j)}</strong>${icon('ChevronRight',17)}</button>`).join('')}
+    ${o.tokens?`<div class="tokennote">${icon('Coins',18)}全单共 ${o.tokens} 枚实体代币　·　${o.issued?'已领取':o.refunded?'已失效':'请到前台领取'}${!o.issued&&!o.refunded?choose('前台发币','serve:'+o.id,'link'):''}</div>`:''}
+   </div>
+   <div class="whitecard recent"><div class="pair"><h3>最近动态</h3>${choose('全部记录','log:'+p.code,'link','History')}</div>${historyRows(p,3)}</div>
+  </div></div>`
+}
+
+// The selected reservation belongs to this guest window, never to the POS cart.
+const gsSections=[
+ ['bookings','我的预约','CalendarCheck','MY BOOKINGS'],
+ ['tickets','电子票','Ticket','MY PASSES'],
+ ['waiver','免责签署','FileSignature','WAIVERS'],
+ ['food','餐饮加点','Utensils','FOOD & DRINKS']
+];
+let gsSection='tickets',gsBookingId='';
+function gsShowTickets(){gsBookingId='';gsSection='tickets'}
+function gsShowBooking(id){gsBookingId=id;gsSection='bookings'}
+function gsReset(){
+ // An open invitation can outlive a reset in another register window.
+ if(gsDirect())gsShowBooking('invalid');else gsShowTickets()
+}
+const gsDirect=()=>location.hash.startsWith('#pass/booking/');
+function gsReservation(){
+ const r=db.parties.find(r=>r.id===gsBookingId);
+ if(gsDirect()&&r?.linkToken!==location.hash.split('/')[2])return;
+ return r
+}
+function gsBookingFragment(){
+ if(!gsBookingId)return '';
+ const r=gsReservation();
+ if(!r)return '#pass/booking/invalid';
+ return r.linkToken?'#pass/booking/'+r.linkToken:'#pass/demo/'+r.id
+}
+function gsChoices(){
+ if(gsDirect())return db.parties.filter(r=>r.id===gsBookingId);
+ return db.parties.filter(r=>r.linkToken||['confirmed','settled'].includes(ptStatus(r))||r.id===gsBookingId)
+  .sort((a,b)=>(b.sentAt||0)-(a.sentAt||0))
+}
+function gsOrders(r){
+ if(!r)return db.orders;
+ if(ptStatus(r)!=='settled')return [];
+ return [orderBy(r.balanceOrder),...ptPartyCharges(r)].filter(o=>o&&!o.refunded&&o.passes.length)
+}
+function gsAction(cmd,x,y){
+ if(cmd==='gsExample'&&!gsDirect()){
+  gsShowTickets();
+  try{history.replaceState(null,'','#pass')}catch{}
+ }else if(cmd==='gsTab'&&gsSections.some(([key])=>key===x)){
+  if(x==='bookings'){
+   const choices=gsChoices(),id=y||gsBookingId;
+   const r=id?choices.find(b=>b.id===id):
+    choices.find(b=>ptStatus(b)==='pending')||choices.find(b=>b.id===currentTicket().o.meta?.partyId)||choices[0];
+   if(!r&&id)return;
+   if(r){
+    gsShowBooking(r.id);
+    if(!gsDirect())try{history.replaceState(null,'','#pass/demo/'+r.id)}catch{}
+   }else gsSection=x
+  }else{
+   gsSection=x;
+   if(gsBookingId){
+    const r=gsReservation(),orders=r?gsOrders(r):[];
+    if(orders.length&&!orders.includes(currentTicket().o))focusTicket(orders[0].passes[0].code)
+   }
+  }
+ }else return;
+ render()
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='gs-booking')gsAction('gsTab','bookings',e.target.value)
+});
+function gsNav(){
+ const pending=gsChoices().filter(r=>r.linkToken&&ptStatus(r)==='pending');
+ return `<nav class="gs-nav" aria-label="游客服务">${gsSections.map(([key,title,ico])=>
+  `<button type="button" data-action="gsTab:${key}" aria-pressed="${gsSection===key}">
+   <span>${icon(ico,20)}${key==='bookings'&&pending.length?`<b aria-label="${pending.length} 笔待付款">${pending.length}</b>`:''}</span>${title}
+  </button>`).join('')}</nav>`+
+ (!gsBookingId&&pending.length?`<button type="button" class="gs-prompt" data-action="gsTab:bookings:${pending[0].id}">
+  ${icon('Clock3',17)}<span>预约 #${pending[0].id} 待付定金 <b>${money(pending[0].deposit)}</b></span>
+  <strong>去付款${icon('ChevronRight',16)}</strong></button>`:'')
+}
+function gsNotice(title,detail,action=''){
+ return `<div class="gs-notice whitecard" role="status">${icon('CircleAlert',27)}<h2>${title}</h2><p>${detail}</p>${action}</div>`
+}
+function gsView(ticket){
+ const r=gsReservation();
+ if((gsDirect()||gsBookingId)&&!r)return `<div class="pwrap wallet gs-wrap">${gsNotice('预约链接已失效','未找到对应预约，请联系 Sunny Bay 前台重新获取链接。')}</div>`;
+ const page=gsSection==='bookings'?gsBookings(r):gsTicketPage(ticket,r);
+ return `<div class="pwrap wallet gs-wrap">${gsNav()}${page}</div>`
+}
+function gsTicketPage(ticket,r){
+ const orders=gsOrders(r);
+ if(r&&!orders.length){
+  const released=['expired','cancelled'].includes(ptStatus(r));
+  return gsNotice('预约 #'+r.id+(released?' 已失效':' 尚未出票'),released?'本次预约已释放，请联系前台重新预约。':
+   '到店结清尾款后，可在这里查看电子票、签署免责协议和加点餐饮。',
+   choose('返回我的预约','gsTab:bookings','primary','CalendarCheck')+gsExampleButton())
+ }
+ const t=orders.includes(ticket.o)?ticket:ticketBy(orders[0].passes[0].code);
+ const [,title,,label]=gsSections.find(([key])=>key===gsSection);
+ const tools=r?gsExampleButton():`${choose('读取小票图片','claimFile','outline','ImageUp')}<input id="claim-file" type="file" hidden accept="image/*">`;
+ return `<div class="ptop"><div><div class="eyebrow">SUNNY BAY　/　${label}</div><h1>${gsSection==='tickets'?'我的电子票':title}</h1></div>
+  <div class="tswitch">${tools}<span>${r?'预约 #'+r.id:'切换演示票'}</span>${ticketSelect(t,orders)}</div></div>
+  ${gsSection==='tickets'?walletView(t):gsSection==='waiver'?gsWaiver(t.o):gsFood(t.o)}`
+}
+function gsExampleButton(){
+ return gsDirect()?'':choose('切换至演示票','gsExample','outline','Ticket')
+}
+function gsWaiver(o){
+ const kids=o.passes.filter(p=>!p.adult&&(p.waiver||needsWaiver(p)));
+ if(o.refunded||!kids.length)return gsNotice(o.refunded?'本单已退款':'本单无需签署','请选择其他有效儿童票。',choose('查看电子票','gsTab:tickets','outline','Ticket'));
+ const signed=kids.filter(p=>!needsWaiver(p)).length;
+ return `<div class="gs-service whitecard">
+  <header><div><h2>电子免责协议</h2><small>订单 #${o.id}　·　由监护人为每位儿童签署，可分批入场</small></div><b>${signed} / ${kids.length} 已签</b></header>
+  ${kids.map(p=>{
+   const pending=needsWaiver(p);
+   return `<div class="gs-guest"><span class="${pending?'':'gs-ok'}">${icon(pending?'FileSignature':'FileCheck2',21)}</span>
+    <div><b>${esc(guestName(o,p))}</b><small>${pending?'待签署':'已签署'}　·　${p.code}</small></div>
+    ${pending?choose('签署协议','wvOpen:'+p.code,'primary'):choose('签署记录','wvProof:'+p.code,'outline')}</div>`
+  }).join('')}</div>`
+}
+function gsFood(o){
+ const rows=cafeOrders(o.id),open=cafeCanOrder(o);
+ return `<div class="gs-service whitecard">
+  <header><div><h2>Sunny Bay Café</h2><small>订单 #${o.id}　·　${open?'手机点餐，查看备餐进度':'当前订单已停止加点'}</small></div>
+  ${open||rows.length?choose(open?'打开菜单':'查看餐单','foodWallet:'+o.id,'primary','Utensils'):''}</header>
+  ${open?`<div class="gs-dishes">${Object.values(cafeMenu()).map(dish=>
+   `<button type="button" data-action="foodWallet:${o.id}">${dish.art}<b>${dish.name}</b><small>${money(dish.price)} / ${dish.unit}</small></button>`).join('')}</div>`:''}
+  ${rows.map(({food:f})=>`<div class="gs-guest"><div><b>${esc(f.number)}　·　${cafeStages(f)[f.stage]}</b>
+   <small>${cafeLines(f).map(l=>esc(l.name)+' × '+l.n).join('、')}</small></div><b>${money(f.amount)}</b></div>`).join('')}
+ </div>`
+}
+function gsChannel(r){
+ if(!r.linkToken)return '';
+ const sms=r.channel==='sms',contact=r.contact||{};
+ const address=sms?'+1 ••• ••• '+String(contact.phone||'').slice(-4):
+  String(contact.email||'').replace(/^(.).*@/,'$1•••@');
+ return `<div class="gs-channel">${icon(sms?'MessageSquare':'Mail',16)}模拟${sms?'短信':'邮件'}邀请 <span>${esc(address)}</span></div>`
+}
+function gsBookings(r){
+ if(!r)return gsNotice('暂无预约','通过前台提供的短信或邮件链接，查看预约、支付定金。');
+ const status=ptStatus(r),choices=gsChoices(),birthday=ptIsBirthday(r);
+ const contact=[r.contact?.firstName,r.family].filter(Boolean).join(' ');
+ const selector=gsDirect()?'':`<label for="gs-booking"><span>切换演示预约</span>
+  <select id="gs-booking" aria-label="切换演示预约">${choices.map(b=>`<option value="${b.id}" ${b.id===r.id?'selected':''}>#${b.id} · ${esc(b.family)} · ${ptStatusLabel(b)}</option>`).join('')}</select></label>`;
+ return `<div class="gs-booking">
+  <div class="gs-tools">${selector||gsChannel(r)}${choose('返回前台预约','ptReturn:'+r.id,'link','ArrowLeft')}</div>
+  <article class="gs-book" data-state="${status}">
+   <div class="gs-invite">
+    <div class="gs-hero">
+     <div><div class="eyebrow">SUNNY BAY　/　#${r.id}</div><h1>${ptName(r)}</h1>
+      <span>${esc(contact)}${!r.contact?.firstName?' 家庭':''}</span></div>
+     ${birthday?ptCake():art(2)}
+    </div>
+    <div class="gs-facts">
+     <div>${icon('CalendarCheck',18)}<b>${ptDayLabel(r.day)} · ${ptSlots[r.slot]}</b></div>
+     <div>${icon('MapPin',18)}${ptVenue(r)}${birthday?' · '+ptThemes[r.theme][0]:''}</div>
+     <div>${icon('Users',18)}${r.kids} 位儿童${birthday?' · '+ptPlans[r.plan][0]:''}</div>
+     ${r.foodDraft?`<div>${icon('Utensils',18)}${esc(ptCartLabel(r.foodDraft.cart))} · ${esc(r.foodDraft.time)} 送达</div>`:''}
+    </div>
+    ${selector?gsChannel(r):''}
+   </div>
+   <section class="gs-checkout">${gsCheckout(r,status)}</section>
+  </article>
+  ${gsDirect()?'':`<div class="gs-examples">${gsExampleButton()}</div>`}
+ </div>`
+}
+function gsCheckout(r,status){
+ const total=ptTotal(r),paid=status==='confirmed'||status==='settled',released=ptIsReleased(r);
+ const [title,note]={
+  pending:['支付定金，确认预约','请在 '+ptDeadline(r)+' 前支付，超时将释放场地。'],
+  held:['场地已暂留','请联系前台，在 '+ptDeadline(r)+' 前获取付款链接。'],
+  confirmed:['预约已确认','到店出示预约号，结清尾款后领取电子票。'],
+  settled:['已结清，电子票已生成','请监护人为儿童签署免责协议后，出示电子票入场。'],
+  expired:['预约已超时','场地已释放，付款链接已失效。请联系前台重新预约。'],
+  cancelled:['预约已取消','本次未收取定金。如需重新预约，请联系前台。']
+ }[status];
+ const heading=`<div class="gs-status" role="status">${icon(released?'CircleAlert':paid?'CircleCheck':'Clock3',24)}<div><h2>${title}</h2><p>${note}</p></div></div>`;
+ if(released)return heading;
+ if(status==='settled')return `${heading}<div class="gs-amount"><b>预约合计 · 已付清</b><strong>${money(total)}</strong></div>
+  ${choose('查看电子票','gsTab:tickets','primary gs-cta','TicketCheck')}`;
+ const amount=paid?total-r.deposit:r.deposit;
+ const bill=`<div class="gs-bill">${ptSummary(r,ptFoodAmount(r.foodDraft))}
+  <div class="pt-line"><span>${paid?'已付定金':'到店付尾款'}</span><b>${money(paid?r.deposit:total-r.deposit)}</b></div></div>
+  <div class="gs-amount"><b>${paid?'到店付尾款':'应付定金'}</b><strong>${money(amount)}</strong></div>`;
+ if(paid)return `${heading}${bill}<div class="gs-voucher">预约号 <b>#${r.id}</b></div>`;
+ if(status!=='pending'||!r.linkToken)return heading+bill;
+ return `${heading}${bill}
+  ${choose('模拟支付 '+money(r.deposit),'ptPayRemote:'+r.id+':'+r.linkToken,'primary gs-cta','CreditCard',!!db.closed)}
+  <small class="gs-demo">${db.closed?'门店正在交班，请稍后重试':'演示支付，无需输入卡号，不会实际扣款'}</small>`
+}
+
 let counted=null,countedAtVersion=-1;
 function guide(){
  const routes=[
@@ -16114,6 +16820,7 @@ function guide(){
   ['FileSignature','入口补签与验票','选择 Kiosk、现场手写或手机扫码，签完重新验票。','flow:scan'],
   ['Gamepad2','一张票玩多个项目','小火车按次核销，投篮得星，星星能兑换奖品。','flow:play'],
   ['ShoppingBag','游玩中随时加点','餐费关联原单，吧台按单制作，家长扫码查进度。','flow:orders'],
+  ['Phone','电话预约与远程定金','选择场地，模拟发出付款链接，在游客服务里支付定金。','flow:booking'],
   ['CalendarDays','派对临时加人','核对场地余量，补齐门票和配餐，只收新增差额。','go:party']
  ];
  dialog('核心流程与亮点',`<div class="guidehead">${logo}<div><h2>一次购票，凭个人码畅玩</h2><p>购票 → 扫码领票 → 入场 → 游玩兑奖</p></div></div>
@@ -16121,6 +16828,10 @@ function guide(){
  <div class="buttonrow">${choose('从收银开始','go:sale','primary','MonitorPlay')}</div>`,'guideModal')
 }
 function openFlow(scene){
+ if(scene==='booking'){
+  setMode('desk');view='party';ptView='day';ptCreating=true;
+  return ptChooseDay(ptDateKey())
+ }
  const orders=db.orders.filter(o=>!o.refunded&&o.passes.length);
  if(scene==='orders'){
   const open=orders.find(o=>cafeCanOrder(o)&&o.passes.some(p=>p.start&&!p.end))||orders.find(cafeCanOrder);
