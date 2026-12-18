@@ -1916,8 +1916,27 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
 .vc-balance b{font-size:44px;line-height:1.2}
 .vc-balance span,.vc-owner{font-size:14px}
 .vc-balance .link{display:inline-flex;flex-direction:row-reverse;font-size:14px;margin-top:5px;border-radius:20px;background:#fff;padding:7px 13px;color:#844601}
-.vc-owner{display:flex;align-items:center;gap:7px;color:#565975;margin-bottom:18px;overflow-wrap:anywhere}
+.vc-owner{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#565975;margin-bottom:14px;overflow-wrap:anywhere}
 .vc-owner svg{color:var(--p);flex:none}
+.vc-owner b{color:var(--ink)}
+.vc-owner .link{font-size:inherit;margin-left:auto;white-space:nowrap}
+.vc-owner span{font-size:13px}
+.vc-profile-actions,.vc-profile-count{display:flex;align-items:center}
+.vc-profile-actions{flex-wrap:wrap;gap:10px 14px;margin-top:14px}
+.vc-profile-actions .mb-issue{margin:0}
+.vc-profile-count{gap:6px;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;background:#ffffff1a;color:#fff}
+.vc-profile-count.has-coupons{background:#fff0c4;color:#804209}
+@media(max-width:600px){
+ .vc-profile-actions{gap:7px;margin-top:11px}
+ .vc-profile-count{font-size:12px;gap:4px;padding:7px}
+ .vc-owner span{font-size:12px}
+ .prize #ticketChoose{font-size:13px;padding-inline:8px}
+}
+@media(max-width:360px){
+ .vc-profile-actions .mb-issue{font-size:13px;gap:4px;padding-inline:7px}
+ .vc-profile-count{padding-inline:6px}
+ .vc-profile-count svg{display:none}
+}
 .vc-heading{gap:8px;margin:18px 0 12px}
 .gifts .vc-heading{margin-top:7px;padding-top:17px;border-top:1px solid var(--line)}
 .vc-prizes,.vc-options{display:grid;gap:9px}
@@ -13746,11 +13765,24 @@ const vcOffers={
  play:{name:'儿童游玩券',item:'儿童 60 分钟票 1 张',stars:80,fulfill:'核销后生成儿童票，按正常流程签署、验票入场。'}
 };
 const vcDays=30;
+// Apply this demo allowance once, including on upgrades from the original sample.
+function vcSeedRewards(o,members,logs=[]){
+ const p=o?.passes?.[0],m=members.find(a=>a.id==='M1001'&&a.name==='Avery Chen');
+ if(!m||o?.id!==1044||o.passes.length!==1||o.cart?.[0]!==1||o.cart?.[4]!==1||!vcEligible({o,p})||
+    p.rewardSeeded||p.stars||o.meta?.memberId||logs.some(l=>l.code===p.code&&l.action.startsWith('兑换')))return false;
+ o.meta={...o.meta,memberId:m.id};
+ p.rewardSeeded=true;p.stars=200;
+ return true
+}
 function vcStatus(a){
  return a.usedAt?'已核销':now()>=a.until?'已过期':'可使用'
 }
 function vcAvailable(m){
- return m.assets.filter(a=>a.kind==='voucher'&&vcStatus(a)==='可使用').length
+ return m.assets?.filter(a=>a.kind==='voucher'&&vcStatus(a)==='可使用').length||0
+}
+function vcCouponLabel(m){
+ const n=vcAvailable(m);
+ return n?`可用优惠券 ${n} 张`:'暂无可用优惠券'
 }
 function vcGrant(m,key,time,code=''){
  const offer=vcOffers[key];
@@ -13782,16 +13814,46 @@ function vcGiftOptions(m){
 function vcEligible(t){
  return t&&!t.o.refunded&&t.p.start&&!t.p.end&&!t.p.adult
 }
+function vcSample(){
+ const o=orderBy(1044),p=o?.passes[0];
+ return p?.rewardSeeded&&vcEligible({o,p})?{o,p}:null
+}
+function vcPhone(m){
+ return m.phone?esc(mbDisplayPhone(m.phone)):'未留手机号'
+}
+function vcTicketLabel({o,p}){
+ const m=db.members?.find(a=>a.id===o.meta?.memberId);
+ return (m?vcPhone(m)+' · 儿童 ':'')+esc(guestName(o,p))
+}
+function vcTickets(){
+ return db.orders.flatMap(o=>o.passes.map(p=>({o,p}))).filter(vcEligible)
+}
+function vcTicketSelect(t){
+ const tickets=vcTickets();
+ if(!vcEligible(t))tickets.unshift(t);
+ return `<select id="ticketChoose" aria-label="选择兑奖人">${tickets.map(row=>
+  `<option value="${row.p.code}" ${row.p===t.p?'selected':''}>${vcTicketLabel(row)} · ${row.p.stars} 星</option>`).join('')}</select>`
+}
+function vcFindPhone(value){
+ const digits=mbDigits(value);
+ if(/^\d{8}$/.test(value.trim()))return useCode(value);
+ if(digits.length!==4&&digits.length!==10)return toast('请输入完整手机号或后 4 位');
+ const ids=new Set(db.members.filter(m=>m.phone?.endsWith(digits)).map(m=>m.id));
+ const found=vcTickets().filter(t=>ids.has(t.o.meta?.memberId));
+ if(!found.length)return toast('未找到在场儿童票，请核对手机号或扫描儿童票');
+ if(found.length===1){focusTicket(found[0].p.code);return render()}
+ dialog('选择兑奖人',found.map(t=>choose(`<span>${vcTicketLabel(t)}<small>${t.p.name} · ${t.p.stars} 星</small></span>${icon('ChevronRight',17)}`,'vcChoose:'+t.p.code,'vc-pick')).join(''))
+}
 function vcBalance({o,p}){
  const member=db.members?.find(m=>m.id===o.meta?.memberId);
- const sample=orderBy(1042)?.passes[0];
- const suggest=p.stars<vcOffers.juice.stars&&sample?.stars>=vcOffers.juice.stars&&vcEligible(ticketBy(sample.code));
+ const sample=vcSample()?.p;
+ const suggest=sample&&sample!==p&&sample.stars>=vcOffers.juice.stars&&sample.stars>p.stars;
  return `<div class="vc-balance">
   <div class="bigstar">${icon('Star',36)}<b>${p.stars}</b> 星可用</div>
-  <span>${p.adult?'陪同票不参与兑奖':p.end||o.refunded?'该票已失效':!p.start?'儿童票入场后可参与兑奖':'投篮每命中 1 球获得 10 星'}</span>
+  <span>${p.adult?'陪同票不参与兑奖':p.end||o.refunded?'该票已失效':!p.start?'儿童票入场后可参与兑奖':p.rewardSeeded?'示例账户 · 可直接兑换奖品和优惠券':'投篮每命中 1 球获得 10 星'}</span>
   ${suggest?choose('切换到 '+sample.stars+' 星示例票','focus:'+sample.code,'link','ArrowRight'):''}
  </div>
- <div class="vc-owner">${icon('BadgeCheck',18)}${member?`<b>${esc(member.name)}</b>${member.id}`:'未关联会员，兑换券时可按手机号查找'}</div>`
+ <div class="vc-owner">${icon('BadgeCheck',18)}${member?`<b>${esc(member.name)}</b><span>${vcCouponLabel(member)}</span>${choose('会员档案','vcAccount:'+member.id,'link')}`:'未关联会员，兑换券时可按手机号查找'}</div>`
 }
 function vcPrizeOptions(t){
  return `<div class="pair vc-heading"><h2>会员兑换券</h2><small>${db.closed?'已交班，暂停发券':`存入会员资产 · ${vcDays} 天有效`}</small></div>
@@ -13802,7 +13864,7 @@ function vcPrizeOptions(t){
   </div>`).join('')}</div>`
 }
 function vcMemberRows(query){
- return mbFindMembers(query).map(m=>choose(`<span><b>${esc(m.name)}</b><small>${m.id} · ${m.phone?'手机尾号 '+esc(m.phone.slice(-4)):'未留手机号'}</small></span>${icon('ChevronRight',17)}`,'vcPick:'+m.id,'vc-pick')).join('')||
+ return mbFindMembers(query).map(m=>choose(`<span><b>${esc(m.name)}</b><small>${vcPhone(m)}</small></span>${icon('ChevronRight',17)}`,'vcPick:'+m.id,'vc-pick')).join('')||
   '<p class="small">未找到会员，请核对号码或先前往会员中心建档。</p>'
 }
 document.addEventListener('input',e=>{
@@ -13811,7 +13873,7 @@ document.addEventListener('input',e=>{
 function vcPickMember(key){
  const v=vcOffers[key];
  dialog('选择收券会员',`<div class="vc-offer vc-${key}">${vcArt(key)}<div><b>${v.name}</b><small>${v.item} · ${v.stars} 星</small></div></div>
-  <label class="search">${icon('Search',17)}<input type="search" id="vcMemberQuery" placeholder="手机号、尾号、姓名或会员号" aria-label="搜索收券会员" autocomplete="off"></label>
+  <label class="search">${icon('Search',17)}<input type="search" id="vcMemberQuery" placeholder="手机号、后 4 位或姓名" aria-label="搜索收券会员" autocomplete="off"></label>
   <div id="vcMatches">${vcMemberRows('')}</div>`,'vc-search');
  $('#vcMemberQuery').focus()
 }
@@ -13824,10 +13886,10 @@ function vcReview(m,key,code='',asset=null){
  const time=now(),until=asset?.until||mbMidnight(time,vcDays);
  vcPending={epoch:db.epoch,shift:db.shift,memberId:m.id,phone:m.phone,key,until,assetId:asset?.id,code,stars:t?.p.stars};
  const title=asset?'核销兑换券':code?'确认兑换':'赠送兑换券';
- const note=asset?offer.fulfill:code?`儿童票 ${code} 扣 ${offer.stars} 星，剩余 ${t.p.stars-offer.stars} 星。`:'免费赠送 1 张，直接存入该会员名下。';
+ const note=asset?offer.fulfill:code?`从 ${esc(guestName(t.o,t.p))} 的儿童票扣除 ${offer.stars} 星，剩余 ${t.p.stars-offer.stars} 星。`:'免费赠送 1 张，直接存入该会员名下。';
  const back=code&&!t.o.meta?.memberId?choose('重选会员','vcRedeem:'+code+':'+key,'outline'):choose('取消','close','outline');
  dialog(title,`<div class="vc-offer vc-${key}">${vcArt(key)}<div><b>${offer.name}</b><small>${offer.item}</small></div></div>
-  <div class="vc-recipient"><strong>${esc(m.name)}</strong><span>${m.id}${m.phone?' · 手机尾号 '+esc(m.phone.slice(-4)):''}</span></div>
+  <div class="vc-recipient"><strong>${code?'收券会员 · ':''}${esc(m.name)}</strong><span>${vcPhone(m)}</span></div>
   <div class="pair vc-date"><span>${asset?'券号 '+asset.id:'有效期 '+vcDays+' 天'}</span><span>有效至 ${mbDay(until-1)}</span></div>
   <div class="hint">${icon(code?'Star':'Info',17)}<span>${note}</span></div>
   <div class="buttonrow">${back}${choose(asset?'确认核销':code?'确认兑换':'确认赠送','vcConfirm','primary',asset?'TicketCheck':'Gift')}</div>`,'vc-confirm')
@@ -13858,17 +13920,22 @@ function vcConfirm(){
   const t=ticketBy(q.code);
   if(!vcEligible(t)||t.p.stars!==q.stars||t.p.stars<offer.stars||t.o.meta?.memberId&&t.o.meta.memberId!==m.id)return vcChanged();
   t.p.stars-=offer.stars;
-  logPlay(t.p,'兑换'+offer.name,'扣除 '+offer.stars+' 星 · 已存入 '+m.id);
+  logPlay(t.p,'兑换'+offer.name,'扣除 '+offer.stars+' 星 · 已存入会员资产');
   focusTicket(q.code)
  }
  const a=vcGrant(m,q.key,time,q.code);
  hide();render();
  if(!q.code)return toast('已赠送'+offer.name+' · '+m.id);
- dialog('已存入会员资产',`<div class="vc-offer vc-${q.key}">${vcArt(q.key)}<div><b>${offer.name}</b><small>${a.id} · 有效至 ${mbUntil(a)}</small></div></div>
-  <p class="message">${esc(m.name)} · ${m.id}　已扣 ${offer.stars} 星，剩余 ${q.stars-offer.stars} 星。</p>
+ dialog('已存入会员资产',`<div class="vc-offer vc-${q.key}">${vcArt(q.key)}<div><b>${offer.name}</b><small>有效至 ${mbUntil(a)}</small></div></div>
+  <div class="vc-recipient"><strong>${esc(m.name)}</strong><span>${vcPhone(m)}</span></div>
+  <p class="message">已扣 ${offer.stars} 星，剩余 ${q.stars-offer.stars} 星。</p>
   <div class="buttonrow">${choose('继续兑奖','close','outline')}${choose('查看会员资产','vcAccount:'+m.id,'primary','Wallet')}</div>`,'vc-done')
 }
 function vcAction(cmd,x,y){
+ if(cmd==='vcChoose'){
+  if(!vcEligible(ticketBy(x)))return vcChanged();
+  hide();focusTicket(x);return render()
+ }
  if(cmd==='vcConfirm')return vcConfirm();
  if(cmd==='vcAccount'){resetMembers();mbId=x;return go('members')}
  if(db.closed)return vcChanged();
@@ -13946,7 +14013,9 @@ function fresh(){
  b.passes.forEach(p=>p.start=mins(50));b.issued=mins(51);
  c.passes.forEach(p=>p.start=mins(32));d.passes[0].start=mins(12);
  b.passes[0].stars=20;[a,b,c,d,e].forEach(waiverSeed);
- return {members:freshMembers(),parties:freshParties(),epoch:randomCode(),version:0,logs:[],stock:[18,12,6],orders:[e,d,c,b,a,...seedPastOrders()],seq:1046,cart:{2:1,7:2},discount:0,shift:1,opened:mins(110),float:10000,closed:null,reports:[]};
+ const members=freshMembers();
+ vcSeedRewards(d,members);
+ return {members,parties:freshParties(),epoch:randomCode(),version:0,logs:[],stock:[18,12,6],orders:[e,d,c,b,a,...seedPastOrders()],seq:1046,cart:{2:1,7:2},discount:0,shift:1,opened:mins(110),float:10000,closed:null,reports:[]};
 }
 function loadLocal(){
  try{const s=JSON.parse(localStorage.getItem(storeKey));if(s&&s.orders&&s.seq)return s}catch{}
@@ -15105,7 +15174,7 @@ function redeem(code,index,confirm){
  const {o,p}=t,[name,price]=gift;
  if(o.refunded||!p.start||p.end||p.adult){hide();return toast('请出示已入场、未离场的儿童票')}
  if(price>p.stars||db.stock[index]<1){hide();return toast('星星不足或奖品已兑完')}
- if(!confirm)return confirmBox('确认发放'+name+'？','票码 '+code+' 将扣除 '+price+' 星，兑换后还剩 '+(p.stars-price)+' 星。','确认兑换','redeemOK:'+code+':'+index);
+ if(!confirm)return confirmBox('确认发放'+name+'？',vcTicketLabel(t)+' 将扣除 '+price+' 星，兑换后还剩 '+(p.stars-price)+' 星。','确认兑换','redeemOK:'+code+':'+index);
  if(!modal.open)return;
  p.stars-=price;db.stock[index]--;logPlay(p,'兑换'+name,'扣除 '+price+' 星');focusTicket(code);hide();render();toast('已兑换'+name+'，余额 '+p.stars+' 星')
 }
@@ -15153,11 +15222,12 @@ function upgradePark(){
  transact(()=>{
   db.members??=freshMembers();db.parties??=freshParties();
   migrateMembers();
+  const addedStars=vcSeedRewards(orderBy(1044),db.members,db.logs);
   ptUpdateDestinations();
   ptUpgradeHolds();
   migrateOrderSamples();
   const seeded=ptSeedVenue();
-  if(terminal==='desk'&&view==='members'||seeded&&(terminal==='desk'&&view==='party'||terminal==='pass'))render();
+  if(terminal==='desk'&&(view==='members'||addedStars&&view==='prizes'||seeded&&view==='party')||seeded&&terminal==='pass')render();
  });
  if(ticketHost){setInterval(readMobileSignatures,1500);readMobileSignatures()}
 }
@@ -15452,8 +15522,11 @@ function mbHero(m){
   <div class="mb-contact">${icon('Phone',16)}<span>${m.phone?'+1 '+esc(mbDisplayPhone(m.phone)):'未留手机号'}</span>
    ${choose(m.phone?'修改':'补录手机号','mbEditPhone:'+m.id,'mb-phone-edit','Pencil',!!db.closed)}
   </div>
-  <div class="mb-info"><span>${joined} 加入</span><span>名下资产 ${m.assets.length} 项</span>${usable?`<span>可用券 ${usable} 张</span>`:''}</div>
-  ${choose('为会员购票','mbSale:'+m.id,'mb-issue','ShoppingBag',!!db.closed)}
+  <div class="mb-info"><span>${joined} 加入</span><span>名下资产 ${m.assets.length} 项</span></div>
+  <div class="vc-profile-actions">
+   ${choose('为会员购票','mbSale:'+m.id,'mb-issue','ShoppingBag',!!db.closed)}
+   <span class="vc-profile-count${usable?' has-coupons':''}">${icon('Ticket',17)}${vcCouponLabel(m)}</span>
+  </div>
  </div>`
 }
 function mbAssetRow(m,c){
@@ -17544,11 +17617,15 @@ function people({p,o}){
 function balance(p,id){return p.adult?'不包含':id===0?'不限次':id===1?p.train+' 次':p.basket+' 局'}
 function historyRows(p,count=4){
  const logs=db.logs.filter(t=>t.code===p.code).slice(0,count);
- return `<div class="historyrows">${logs.map(l=>`<div><time>${fmt(l.time)}</time><b>${l.action}</b><span>${l.text}</span></div>`).join('')||`<p class="small">${p.start?fmt(p.start)+' 已验票入场':'首次验票后，这里将显示入场、游玩和兑奖记录。'}</p>`}</div>`
+ return `<div class="historyrows">${logs.map(l=>`<div><time>${fmt(l.time)}</time><b>${esc(l.action)}</b><span>${esc(l.text.replace(/已存入 M\d+$/,'已存入会员资产'))}</span></div>`).join('')||`<p class="small">${p.start?fmt(p.start)+' 已验票入场':'首次验票后，这里将显示入场、游玩和兑奖记录。'}</p>`}</div>`
 }
-function scanTools(){
+function scanTools(prizes=false){
+ if(prizes)return `<form class="handcode" id="vcFind"><input id="vcPhone" type="tel" placeholder="手机号或后 4 位" aria-label="按手机号查找在场儿童票" autocomplete="off" required maxlength="24"><button class="outline" type="submit">查找</button></form>${scanButtons()}`;
  return `<form class="handcode" id="readcode"><input id="ticketno" inputmode="numeric" placeholder="扫描或输入 8 位个人票码" aria-label="个人票码" required autocomplete="off" maxlength="150"><button class="outline" type="submit">${terminal==='play'?'核销':terminal==='scan'?'验票':'查票'}</button></form>
- <div class="srcbtns">${choose('摄像头扫码','camera','','Camera')}${choose('读取票码图片','upload','','ImageUp')}<input id="qrfile" type="file" hidden accept="image/*"></div>`
+ ${scanButtons()}`
+}
+function scanButtons(){
+ return `<div class="srcbtns">${choose('摄像头扫码','camera','','Camera')}${choose('读取票码图片','upload','','ImageUp')}<input id="qrfile" type="file" hidden accept="image/*"></div>`
 }
 function replyView(t){
  const {p,o}=t,f=feedback,state=passState(o,p),gate=terminal==='scan';
@@ -17581,12 +17658,16 @@ function stationView(t){
   <div class="whitecard recent stationlog"><div class="pair"><h3>${esc(guestName(o,p))} · 最近动态</h3>${choose('全部记录','log:'+p.code,'link','History')}</div>${historyRows(p,2)}</div></div>`
 }
 function prizeView(){
+ if(!activeNo){
+  const sample=vcSample();
+  if(sample)focusTicket(sample.p.code)
+ }
  const t=currentTicket(),{o,p}=t;
  return `<div class="pane"><div class="pwrap prize">
  <div class="ptop"><div><div class="eyebrow">SUNNY BAY　/　REWARDS</div><h1>星星兑奖台</h1></div>${choose('去玩星际投篮','visit:2','primary','Gamepad2')}</div>
  <div class="stationgrid"><div class="whitecard scanpanel">
- <div class="pair"><h3>选择儿童票</h3>${choose('查看电子票','mode:pass','link','QrCode')}</div>${ticketSelect(t)}
- ${vcBalance(t)}${scanTools()}
+ <div class="pair"><h3>选择兑奖人</h3>${choose('查看电子票','mode:pass','link','QrCode')}</div>${vcTicketSelect(t)}
+ ${vcBalance(t)}${scanTools(true)}
  </div><div class="whitecard gifts"><div class="pair"><h2>实物奖品</h2><small>离场前兑换</small></div>
  ${gifts.map(([n,c,id],j)=>`<div class="giftline"><div class="passtile c${j}">${art(id)}</div><div><b>${n}</b><small>库存 ${db.stock[j]} 件</small></div>${choose(c+' 星兑换','redeem:'+p.code+':'+j,'primary','Gift',p.stars<c||!db.stock[j]||!p.start||!!p.end||!!o.refunded)}</div>`).join('')}
  ${vcPrizeOptions(t)}</div></div>
@@ -17897,7 +17978,9 @@ function action(a){
  if(cmd.startsWith('pt'))return partyAction(cmd,x,y);
  if(cmd.startsWith('wv'))return waiverAction(cmd,x,y);
  switch(cmd){
- case 'go':go(x);break;
+ case 'go':
+  if(terminal==='pass'&&x==='prizes')focusTicket(currentTicket().p.code);
+  go(x);break;
  case 'venue':go('party');break;
  case 'pending':view='orders';orderKind=orderKinds[0];filter='待办理';q='';render();break;
  case 'saleFlavor':{
@@ -17956,6 +18039,7 @@ document.addEventListener('click',e=>{
  if(e.target===modal){const box=modal.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)hide()}
 });
 document.addEventListener('submit',e=>{
+ if(e.target.id==='vcFind'){e.preventDefault();const phone=$('#vcPhone').value;transact(()=>vcFindPhone(phone));return}
  if(e.target.id==='readcode'){e.preventDefault();const v=$('#ticketno').value;transact(()=>useCode(v));return}
  if(e.target.id==='lookup'){e.preventDefault();entry=$('#ticketinput').value.trim().replace(/^#/,'');entry=String(ticketBy(entry)?.o.id||entry);selected=0;render()}
 });
