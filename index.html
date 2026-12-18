@@ -1968,10 +1968,10 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
 .rw-catalog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:15px}
 .rw-catalog>div{display:flex;align-items:center;gap:9px;min-width:0;font-weight:600;font-size:15px}
 .rw-catalog small{display:block;margin:2px 0 0;color:#86500a;font-size:14px}
-.rw-catalog>div:nth-child(2) .rw-art{background:#daf5ee}
-.rw-catalog>div:nth-child(3) .rw-art{background:#ffeadb}
-.rw-catalog>div:nth-child(4) .rw-art{background:#fff2ce}
-.rw-catalog>div:nth-child(5) .rw-art{background:#e0f1ff}
+:is(.rw-catalog,.rw-quick)>:nth-child(2) .rw-art{background:#daf5ee}
+:is(.rw-catalog,.rw-quick)>:nth-child(3) .rw-art{background:#ffeadb}
+:is(.rw-catalog,.rw-quick)>:nth-child(4) .rw-art{background:#fff2ce}
+:is(.rw-catalog,.rw-quick)>:nth-child(5) .rw-art{background:#e0f1ff}
 .rw-panel>.pair{margin-bottom:8px}
 .rw-panel h2{font-size:20px}
 .rw-panel>.pair span,.rw-receipt .pair>span{color:var(--dim);font-size:14px}
@@ -2009,15 +2009,34 @@ button.rw-record:hover{background:#faf9ff}
 .rw-entries .rw-art svg{max-height:34px}
 .rw-entries .rw-name b,.rw-entries .rw-stars{font-size:13px}
 .rw-entries small{font-size:12px;margin:0}
-dialog.rw-form{width:min(488px,94vw)}
+dialog.rw-form{width:min(790px,95vw)}
 .rw-owner{background:var(--lav);padding:13px 14px;border-radius:12px;flex-wrap:wrap;gap:2px 10px;margin-bottom:17px}
 .rw-owner b{color:var(--p2)}
-.rw-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.rw-quick button{min-height:33px;padding:0 11px;color:var(--p2);background:#fbfaff;border-color:#dedaf8;font-size:13px}
-.rw-quick button:hover,.rw-quick button:focus{background:var(--lav);border-color:var(--p)}
-.rw-numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 10px}
-.rw-form .field,.rw-form .field input{min-width:0;width:100%}
-.rw-form .small{margin:14px 0 0;line-height:1.6}
+.rw-owner .rw-stars{background:#fff9e7}
+.rw-heading{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:9px}
+.rw-heading small,.rw-form .small{font-size:13px;color:var(--dim)}
+.rw-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rw-option{display:flex;flex-direction:column;gap:8px;padding:6px 6px 11px;border:1px solid #dedfeb;border-radius:15px;min-width:0}
+.rw-option:hover{background:#fafaff;border-color:#aba4fb}
+.rw-option[aria-pressed=true]{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);background:#f6f5ff}
+.rw-option .rw-art{width:100%;height:88px}
+.rw-option .rw-art svg{height:100%;max-height:76px}
+.rw-desc small{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;color:#676982;margin-top:2px;font-weight:500}
+.rw-desc svg{fill:#ffcb4d;color:#c2850d}
+.rw-stock{color:#007464;background:#e1f7ef;border-radius:7px;padding:3px 10px;font-size:14px}
+.rw-stock.rw-unlimited{color:var(--p2);background:var(--lav)}
+.rw-stock.rw-empty{color:#676982;background:#f1f2f6}
+.rw-numbers{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:18px 0 0}
+.rw-form .field,.rw-form .field input{margin:0;min-width:0;width:100%}
+.rw-form .field input,.rw-step{height:44px;margin-top:6px;font-size:16px;font-weight:500;color:var(--ink)}
+.rw-form .field input{padding:0 12px}
+.rw-step{display:flex;align-items:center;border-radius:10px;border:1px solid #d8dbeb;overflow:hidden}
+.rw-step .iconbtn{width:36px;height:100%;flex:none;color:var(--p2);border-radius:0}
+.rw-step .iconbtn:focus-visible,.rw-form .rw-step input:focus-visible{outline-offset:-3px}
+.rw-form .rw-step input{text-align:center;appearance:textfield;margin:0;padding:0;border:0;border-radius:0;height:100%}
+.rw-step input::-webkit-inner-spin-button,.rw-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rw-form .small{margin:12px 0 0;line-height:1.6}
+.rw-form .buttonrow{margin-top:16px}
 @media(max-width:1100px){
  .rw-layout{gap:14px}
  .rw-panel{padding:15px}
@@ -2030,6 +2049,25 @@ dialog.rw-form{width:min(488px,94vw)}
 @media(max-width:880px){
  .rw-layout{grid-template-columns:minmax(0,1fr)}
  .rw-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:715px){
+ .rw-form .inside{padding:4px 16px 16px}
+ .rw-form .dialogTitle{padding:14px 16px 8px}
+ .rw-owner{margin-bottom:10px;padding:9px 10px;gap:5px}
+ .rw-owner small{margin:1px 0 0;font-size:12px}
+ .rw-heading{margin-bottom:6px}
+ .rw-quick{grid-template-columns:1fr;gap:6px}
+ .rw-option{display:grid;grid-template-columns:auto 1fr auto;gap:10px;border-radius:11px;padding:5px 10px 5px 5px;text-align:left}
+ .rw-option .rw-art{width:68px;height:46px;border-radius:8px}
+ .rw-desc{font-size:14px}
+ .rw-desc small{justify-content:flex-start;font-size:12px;margin:0}
+ .rw-stock{font-size:13px;padding:3px 7px}
+ .rw-numbers{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+ .rw-numbers>.field:first-child{grid-column:1/-1}
+ .rw-form .field input,.rw-step{height:39px;margin-top:3px}
+ .rw-form .rw-step input{margin-top:0}
+ .rw-form .buttonrow{margin-top:11px}
+ .rw-form .small{margin-top:7px}
 }
 @media(max-width:630px){
  .rw-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2045,8 +2083,14 @@ dialog.rw-form{width:min(488px,94vw)}
  .rw-receipt .pair{gap:5px}
  .rw-receipt .pair>b,.rw-receipt .pair button,.rw-tools button{font-size:13px}
  .rw-receipt .pair>span{order:3;flex-basis:100%}
- .rw-quick button{padding-inline:8px;font-size:12px}
  .rw-owner b{font-size:14px}
+}
+@media(max-width:360px){
+ .rw-form .inside{padding-inline:11px}
+ .rw-option{gap:0 6px;padding-right:6px}
+ .rw-option .rw-art{width:55px;height:44px}
+ .rw-step .iconbtn{width:32px}
+ .rw-form .small,.rw-heading small{font-size:12px}
 }
 </style></head><body><main id="app"></main><dialog id="dialog"></dialog><div id="toaster" role="status"></div><div id="paper"></div><!-- ISC License
 
@@ -13686,7 +13730,14 @@ const imgs=[
 `<g transform="rotate(7 90 55)">${[[62,32],[90,22],[118,33],[84,38],[105,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="#ffcd3a"/><circle cx="${x}" cy="${y}" r="9" fill="#ffe982" stroke="#fda633"/>`).join('')}<path d="M47 40h86l-9 44q-36 14-68 0Z" fill="#ff856a"/><path d="M57 45h17l4 42-14-4ZM105 45h17l-8 39-13 3Z" fill="#fff7e1" stroke="none"/><rect x="41" y="33" width="98" height="12" rx="6" fill="#ffb18f"/><circle cx="90" cy="65" r="17" fill="#ffdf65"/><g transform="translate(90 65) scale(.72)">${goldstar}</g></g>`,
 `<g transform="translate(92 49) rotate(30)"><path d="M-11 29q10 34 22 0" fill="#ffb839"/><path d="M-14 7Q-37 9-32 39L-10 26M14 7Q37 9 32 39L10 26" fill="#fd8e70"/><path d="M0-47Q28-23 15 30H-15Q-28-23 0-47Z" fill="#faffff"/><path d="M0-47Q11-37 15-22H-15Q-10-38 0-47Z" fill="#8f7cec"/><circle cy="-3" r="12" fill="#6ccbf3"/><path d="M-6-5l5-5" stroke="white" stroke-width="4"/><rect x="-14" y="25" width="28" height="8" rx="3" fill="#9e8aef"/></g>${stars(48,25,10,'#f7b028')}${stars(132,62,9,'white')}`,
 `${[0,1].map(i=>`<g transform="translate(${i?93:60} ${i?56:48}) rotate(${i?14:-12})"><path d="M-5-31H23v44Q22 34-16 34Q-39 33-33 18Q-33 9-6 6Z" fill="${i?'#bcabff':'#fffbe8'}"/><rect x="-9" y="-36" width="35" height="14" rx="4" fill="${i?'#8a73ed':'#65d4c2'}"/><path d="M-33 18Q-40 34-15 34Q-6 20-23 12Z" fill="${i?'#ffd459':'#ff9e77'}"/><path d="M0-12h16" stroke="#fff" stroke-width="4"/><path d="M17 13Q17 19 13 20" stroke="#fff" stroke-width="3" fill="none"/></g>`).join('')}`,
-`<g transform="translate(88 50) rotate(13)"><path d="M-12-28v-7h24v7q12 7 12 21l-3 8 3 8v24q0 7-9 7h-30q-9 0-9-7V9l3-8-3-8q0-14 12-21Z" fill="#a6e8ff"/><rect x="-15" y="-42" width="30" height="13" rx="4" fill="#568bf3"/><path d="M-15-14q0-4 5-6M-15 26v6" stroke="white" stroke-width="5"/><rect x="-26" y="-6" width="52" height="27" rx="4" fill="#fff"/><g transform="translate(0 7)">${eyes}</g></g>`
+`<g transform="translate(88 50) rotate(13)"><path d="M-12-28v-7h24v7q12 7 12 21l-3 8 3 8v24q0 7-9 7h-30q-9 0-9-7V9l3-8-3-8q0-14 12-21Z" fill="#a6e8ff"/><rect x="-15" y="-42" width="30" height="13" rx="4" fill="#568bf3"/><path d="M-15-14q0-4 5-6M-15 26v6" stroke="white" stroke-width="5"/><rect x="-26" y="-6" width="52" height="27" rx="4" fill="#fff"/><g transform="translate(0 7)">${eyes}</g></g>`,
+`<g transform="translate(90 51) rotate(-9)">
+ <rect x="-35" y="-41" width="70" height="82" rx="10" fill="#b6a6ff" transform="rotate(21)"/>
+ <rect x="-36" y="-42" width="72" height="82" rx="10" fill="#fffaf1"/>
+ <g transform="translate(0 -9) scale(1.75)">${goldstar}</g><g transform="translate(0 -7) scale(.74)">${eyes}</g>
+ <g transform="translate(-17 25) scale(.68)">${goldstar.replace('#ffe052','#ff9eb5')}</g>
+ <g transform="translate(10 25) scale(.68)">${goldstar.replace('#ffe052','#82e4cf')}</g>
+ <path d="M19 40q17 0 17-17H23q-4 0-4 4Z" fill="#eadfff"/></g>`
 ];
 function art(id) {
 return `<svg class="art" viewBox="0 0 180 104" aria-hidden="true"><ellipse cx="90" cy="91" rx="51" ry="5" fill="#373063" opacity=".10"/>${stars(26,41,7,'white')}${stars(148,23,6,'white')}<circle cx="155" cy="64" r="3" fill="#fff"/><circle cx="36" cy="16" r="3.5" fill="#fff" opacity=".82"/><path d="M27 72l-6-6m122-27 7-5" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g stroke-linejoin="round" stroke-linecap="round" stroke="#393656" stroke-width="2.6">${imgs[id]}</g></svg>`;
@@ -14483,32 +14534,64 @@ function rwRefreshReceipt(o){
 }
 let rwDraft=null;
 function rwPresets(){
- return [...gifts.map(([item,stars],i)=>({key:String(i),item,stars})),
-  ...Object.entries(vcOffers).map(([key,v])=>({key,item:v.name,stars:v.stars}))]
+ return [...gifts.map(([item,stars,,unit],i)=>({key:String(i),item,stars,unit,stockIndex:i})),
+  ...Object.entries(vcOffers).map(([key,v])=>({key,item:v.name,stars:v.stars,unit:'张'}))]
+}
+// Reference only. Earlier versions already reduced stock for imported entries.
+function rwOptions(){
+ const issued=new Map();
+ for(const order of db.orders)for(const r of order.redemptions||[]){
+  if(!r.legacy)issued.set(r.item,(issued.get(r.item)||0)+r.qty)
+ }
+ return rwPresets().map(v=>{
+  const base=db.stock?.[v.stockIndex];
+  const stock=Number.isInteger(base)?Math.max(0,base-(issued.get(v.item)||0)):null;
+  const label=v.stockIndex==null?'不限量':stock==null?'库存未知':`剩余 ${stock} ${v.unit}`;
+  return `<button type="button" class="rw-option" data-action="rwPreset:${v.key}" aria-pressed="${rwDraft.key===v.key}">
+   <span class="rw-art">${rwIcon(v.item)}</span>
+   <span class="rw-desc"><b>${v.item}</b><small>${icon('Star',14)}${v.stars} 星 / ${v.unit}</small></span>
+   <span class="rw-stock${stock===0?' rw-empty':v.stockIndex==null?' rw-unlimited':''}">${label}</span></button>`
+ }).join('')
+}
+function rwRefreshForm(){
+ const o=orderBy(rwDraft.id);
+ if(!o||o.refunded||db.epoch!==rwDraft.epoch){hide();rwDraft=null;return toast('订单已变化，请重新核对')}
+ const {earned,rows,label}=rwInfo(o);
+ $('.rw-owner').innerHTML=`<div><b>${label}</b><small>${orderTime(o.time)} 购票 · 已登记 ${rows.length} 笔</small></div>
+  <strong class="rw-stars">${icon('Star',17)}儿童票合计 ${earned} 星</strong>`;
+ $('.rw-quick').innerHTML=rwOptions()
 }
 function rwOpen(id){
  const o=rwRoot(orderBy(id));
  if(!o||o.refunded)return toast('这笔订单无法登记兑奖');
- const {label,rows,earned}=rwInfo(o);
- rwDraft={id:o.id,epoch:db.epoch,count:rows.length,back:modal.open&&modal.classList.contains('receiptDialog')?modalOrder:null};
- dialog('记录兑换',`<div class="rw-owner"><b>${label}</b><small>${orderTime(o.time)} 购票 · 儿童票合计 ${earned} 星</small></div>
-  <label class="field">奖品名称<input id="rwItem" placeholder="输入名称或点选常用奖品" maxlength="50" autocomplete="off"></label>
-  <div class="rw-quick">${rwPresets().map(v=>choose(v.item+' · '+v.stars+' 星','rwPreset:'+v.key,'outline')).join('')}</div>
-  <div class="rw-numbers"><label class="field">数量<input id="rwQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-  <label class="field">本次登记星数<input id="rwStars" type="number" min="0" step="1" placeholder="0" inputmode="numeric"></label></div>
-  <p class="small">记录保存在主订单下，不会扣星、扣库存或发券。</p>
+ rwDraft={id:o.id,epoch:db.epoch,count:o.redemptions?.length||0,back:modal.open&&modal.classList.contains('receiptDialog')?modalOrder:null};
+ dialog('记录兑换',`<div class="rw-owner"></div>
+  <div class="rw-heading"><b>常用奖品</b><small>实物余量按门店登记记录估算</small></div>
+  <div class="rw-quick"></div>
+  <div class="rw-numbers">
+   <label class="field">奖品名称<input id="rwItem" placeholder="点选奖品或输入名称" maxlength="50" autocomplete="off"></label>
+   <div class="field"><label for="rwQty">数量</label><div class="rw-step">
+    ${tool('Minus','减少数量','rwStep:down')}<input id="rwQty" type="number" min="1" step="1" value="1" inputmode="numeric">${tool('Plus','增加数量','rwStep:up')}
+   </div></div>
+   <label class="field">本次登记星数<input id="rwStars" type="number" min="0" step="1" placeholder="0" inputmode="numeric"></label></div>
+  <p class="small">仅记录到主单，不扣星、不减库存、不发券。</p>
   <div class="buttonrow">${choose('取消','rwCancel','outline')}${choose('保存记录','rwSave','primary','Check')}</div>`,'rw-form');
- $('#rwItem').focus()
+ rwRefreshForm();rwTotal()
 }
 function rwTotal(){
  const n=Number($('#rwQty').value);
- if(rwDraft?.preset&&Number.isSafeInteger(n)&&n>0)$('#rwStars').value=String(n*rwDraft.preset.stars)
+ if(rwDraft.preset)$('#rwStars').value=Number.isSafeInteger(n)&&n>0?String(n*rwDraft.preset.stars):'';
+ $('.rw-step button').disabled=!(n>1)
 }
 document.addEventListener('input',e=>{
  if(!rwDraft||!e.target.closest('.rw-form'))return;
  if(e.target.id==='rwQty')rwTotal();
  if(e.target.id==='rwStars'||e.target.id==='rwItem'){
-  if(e.target.id==='rwItem'&&rwDraft.preset)$('#rwStars').value='';
+  if(e.target.id==='rwItem'){
+   rwDraft.key=null;
+   if(rwDraft.preset)$('#rwStars').value='';
+   $('.rw-quick [aria-pressed="true"]')?.setAttribute('aria-pressed','false')
+  }
   rwDraft.preset=null
  }
 });
@@ -14522,9 +14605,16 @@ function rwAction(cmd,key){
  if(cmd==='rwOpen')return rwOpen(key);
  if(!rwDraft||!modal.open||!modal.classList.contains('rw-form'))return;
  if(cmd==='rwCancel')return rwReturn();
+ if(cmd==='rwStep'){
+  const field=$('#rwQty');
+  if(key==='up')field.stepUp();else field.stepDown();
+  rwTotal();return
+ }
  if(cmd==='rwPreset'){
   const v=rwPresets().find(a=>a.key===key);if(!v)return;
-  rwDraft.preset=v;$('#rwItem').value=v.item;rwTotal();return
+  rwDraft.key=key;rwDraft.preset=v;
+  for(const b of modal.querySelectorAll('.rw-option'))b.setAttribute('aria-pressed',b.dataset.action==='rwPreset:'+key);
+  $('#rwItem').value=v.item;rwTotal();return
  }
  if(cmd!=='rwSave')return;
  const item=$('#rwItem').value.trim(),qty=Number($('#rwQty').value),stars=Number($('#rwStars').value);
@@ -15070,7 +15160,7 @@ function ticketProps(product){
 }
 const modes=[['desk','前台收银','Monitor'],['kiosk','自助终端','Tablet'],['pass','游客服务','Smartphone'],['scan','入口验票','ScanQrCode'],['play','游玩项目','Gamepad2']];
 const games=[['跳跳蹦床','限时畅玩','入场计时，有效期内不限次数','Zap'],['星光小火车','按次乘坐','每次核销扣 1 次，扣完即止','TrainFront'],['星际投篮','挑战赢星','每局 5 球，投中 1 球赢 10 星','Goal']];
-const gifts=[['星星贴纸',10,3],['彩虹防滑袜',30,7],['火箭玩偶',50,6]];
+const gifts=[['星星贴纸',10,9,'张'],['彩虹防滑袜',30,7,'双'],['火箭玩偶',50,6,'个']];
 const readMode=()=>modes.find(t=>t[0]===location.hash.slice(1).split('/')[0])?.[0]||'desk';
 let terminal=readMode(),activeNo='',ride=2,feedback=null,localOk=true,stream=null;
 function rememberCodes(){randomCode.used??=new Set();for(const o of db.orders)for(const p of o.passes)randomCode.used.add(p.code)}
@@ -15141,7 +15231,8 @@ function syncFromOther(){
  if(feedback&&feedback.code&&feedback.code!==activeNo)feedback=null;
  if(feedback?.title==='请先签署电子免责协议'&&ticketBy(feedback.code)?.p.waiver)feedback=null;
  if(modal.open&&modal.matches('.pl-dialog,.pl-collect')&&ptSelected&&(!ptCurrent()||!ptIsHold(ptCurrent()))){hide();ptLinkForm=null}
- if(modal.open){if(modal.classList.contains('waiverDesk')||modal.classList.contains('wvRoute')){syncWaiverDialog();return}if(modal.classList.contains('receiptDialog')){
+ if(modal.open){if(modal.classList.contains('rw-form')){rwRefreshForm();return}
+ if(modal.classList.contains('waiverDesk')||modal.classList.contains('wvRoute')){syncWaiverDialog();return}if(modal.classList.contains('receiptDialog')){
  const o=orderBy(modalOrder);if(o?.refunded&&!modal.classList.contains('guestOnly'))receipt(o);else{rwRefreshReceipt(o);sendPreview()}
  }return}
  if(terminal==='play'&&$('#hoop-shot'))return;
