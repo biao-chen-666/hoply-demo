@@ -375,6 +375,20 @@ dialog.receiptDialog{width:min(824px,96vw);max-height:96dvh;padding:0;background
 .stub .booking-lines,.who .booking-lines{background:#f2f0ff;color:#4f4494;font-size:14px;padding:9px 14px}
 .stub .booking-lines b span{display:none}
 .who .booking-lines{margin-top:10px;border-radius:11px}
+.rcp-meal{display:flex;align-items:center;gap:12px;flex:none;font-size:13px;color:#804817}
+.rcp-meal .link:first-child{text-decoration:underline;text-underline-offset:3px}
+.rcpSummary{flex-wrap:wrap}
+@media(max-width:740px){
+ .singleSlip .rcpActions .rcpText{grid-area:auto;margin:0;min-height:38px}
+ .singleSlip .rcpActions .primary:nth-child(odd),.rcpActions:has(.dining-add) .primary:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:400px){
+ .rcp-meal{gap:7px}
+ .rcp-meal .link{font-size:12px}
+ .rcp-meal svg{display:none}
+ .singleSlip .rcpActions button{padding-inline:4px}
+ .singleSlip .rcpActions button svg{display:none}
+}
 @media print{
  @page{margin:4mm}
  #paper{width:100%;max-width:72mm;margin:0 auto;text-align:center}#paper .roll{color:#000;box-shadow:none;width:100%;margin:0;padding:1mm 1mm 2mm;break-inside:avoid;font-size:9.5pt}
@@ -1139,6 +1153,8 @@ dialog.mb-log{width:min(710px,96vw)}
 .cf-line.cf-due{padding-top:13px;margin-top:14px;border-top:1px solid var(--line);font-size:18px;color:var(--ink);font-weight:650}
 .cf-due b{font-size:31px;letter-spacing:-1px;color:var(--p2);line-height:1.24;font-weight:750}
 .cf-cta{width:100%;min-height:51px;margin-top:var(--cf-gap);font-size:17px;gap:10px;border-radius:13px}
+.cf-separate{margin:6px 0 0;color:var(--dim);font-size:13px;line-height:1.55}
+.cf-ticket>span{min-width:0}
 .cf-board{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);align-items:start}
 .cf-queue>.pair{margin-bottom:var(--cf-gap)}
 .cf-queue small{font-size:14px;margin:0}
@@ -1293,24 +1309,10 @@ dialog.mb-log{width:min(710px,96vw)}
 .order-tools,.order-actions{display:flex;align-items:center;gap:16px;justify-content:flex-end}
 .orders .order-tools .search{width:clamp(214px,20vw,265px);max-width:none;height:44px}
 .orders .board-link{min-height:44px;white-space:nowrap;color:var(--p);border-color:#d9d6f8}
-.orders .history{padding:0}
-.order-actions .add-to-order{gap:3px;flex-direction:row;background:var(--lav);padding:0 11px;min-height:35px;border-radius:10px;font-size:14px}
-.order-actions .link:not(.add-to-order){font-size:14px;gap:3px;min-height:36px}
-.orders tbody td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
 @media(max-width:1120px){
- .orders :is(th,td){padding:12px}
  .order-actions{gap:10px}
 }
 @media(max-width:930px){
- .orders .history{border:0;background:none;box-shadow:none}
- .orders table,.orders tbody{display:block}
- .orders thead{display:none}
- .orders .history tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:15px 17px;background:white;border:1px solid var(--line);border-radius:17px;margin-bottom:10px}
- .orders .history td{padding:0;white-space:normal;border:0}
- .orders .history td:nth-child(3){display:none}
- .orders .history td:nth-child(5){grid-area:1/2;text-align:right}
- .orders .history td:nth-child(4){grid-area:2/2;text-align:right}
- .orders .history td:last-child{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
  .orders .order-actions{gap:22px}
 }
 @media(max-width:640px){
@@ -1323,9 +1325,6 @@ dialog.mb-log{width:min(710px,96vw)}
  .orders .tabs button{font-size:13px;padding:8px 10px}
  .cf-head .outline{min-height:36px;font-size:13px;padding-inline:8px}
  .cf-head h1{font-size:21px}
-}
-@media(max-width:374px){
- .orders .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 }
 
 
@@ -1592,6 +1591,132 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
  .gs-facts,.gs-bill .pt-line{font-size:13px}
  .gs-invite,.gs-checkout{padding:13px}
  .gs-dishes small{font-size:11px}
+}
+/* The price is always the value of this transaction. Fulfilment has its own column. */
+.oh-page{display:flex;flex-direction:column;gap:19px;min-width:0}
+.oh-page .titlebar,.oh-filters{flex:none}
+.oh-page .order-tools .search{width:clamp(285px,25vw,370px);height:44px}
+.oh-page .search input{font-size:14px;min-width:0}
+.oh-filters,#oh-queues,.oh-kind,#oh-queues button,.oh-number,.oh-number i,.oh-state{display:flex;align-items:center}
+.oh-filters{justify-content:space-between;gap:12px}
+#oh-queues{gap:4px;background:#eaeaf6;border-radius:14px;padding:4px}
+#oh-queues button{padding:10px 16px;border-radius:11px;gap:8px;font-size:14px;color:#545c76;white-space:nowrap;font-weight:600}
+#oh-queues span{font-size:12px;border-radius:7px;min-width:22px;line-height:21px;padding:0 6px;background:#dcdfee;color:#515876;font-variant-numeric:tabular-nums}
+#oh-queues [aria-pressed=true]{background:white;color:var(--p2);box-shadow:0 2px 4px #1b193016}
+#oh-queues [aria-pressed=true] span{background:var(--lav);color:var(--p)}
+.oh-kind{border:1px solid #dcdeea;gap:6px;padding:0 11px;background:white;border-radius:11px;color:#555e7a;min-height:42px}
+.oh-kind select{height:40px;border:none;font-size:14px;font-weight:600;background:transparent;color:var(--ink);cursor:pointer;outline-offset:3px}
+.oh-page .history{padding:0;min-height:0;overscroll-behavior:contain}
+.oh-page table{table-layout:fixed;line-height:1.45;white-space:normal}
+.oh-page th,.oh-page td{padding:13px 16px;overflow-wrap:anywhere}
+.oh-page th{font-size:13px;font-weight:600;position:sticky;top:0;background:#fafbff;z-index:1;box-shadow:0 1px 0 var(--line)}
+.oh-page th:first-child{width:16%}
+.oh-page th:nth-child(2){width:14%}
+.oh-page th:nth-child(4){width:14%}
+.oh-page th:nth-child(5){width:17%}
+.oh-page th:last-child{width:16%;text-align:right;padding-right:27px}
+.oh-page td b{font-size:15px;font-weight:650}
+.oh-page td small{margin-top:4px;font-size:13px;color:#666e88;line-height:1.45}
+.oh-number{gap:12px;white-space:nowrap}
+.oh-number b,.oh-amount strong{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.oh-number i{justify-content:center;height:38px;width:38px;border-radius:12px;flex-shrink:0}
+.oh-sky{background:#eaf2ff;color:#2a63c7}
+.oh-violet{background:var(--lav);color:var(--p)}
+.oh-orange{background:#fff0d9;color:#a55013}
+.oh-mint{background:#dcf8f2;color:#0c7764}
+.oh-ref{color:var(--p2)}
+.oh-items{font-weight:550;line-height:1.55}
+.oh-amount{white-space:nowrap}
+.oh-refunded strong{color:#975064;text-decoration:line-through}
+.oh-state{display:inline-flex;gap:6px;border-radius:9px;font-size:13px;font-weight:600;padding:5px 9px;text-align:left}
+.oh-state:before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.oh-todo{background:#fff2d9;color:#965111}
+.oh-live{background:#dcf7ef;color:#097053}
+.oh-booking{background:#ebf2ff;color:#255fb9}
+.oh-done{background:#eff1f6;color:#59637b}
+.oh-refund{background:#ffedf0;color:#a4314a}
+.oh-page .order-actions{gap:11px;white-space:nowrap}
+.oh-page .order-actions button{font-size:14px;min-height:36px;gap:3px}
+.oh-page .oh-work{background:var(--lav);color:var(--p2);padding:0 12px;border-radius:10px}
+.oh-page .oh-work:hover{background:#dfdaff}
+.oh-page .oh-details{color:#535b76}
+.oh-page .oh-details svg{height:16px;width:16px}
+.oh-clear{margin:0 auto 30px;color:var(--p2);padding:8px 16px}
+@media(max-width:1220px){
+ .oh-page th,.oh-page td{padding:12px 11px}
+ .oh-page .order-actions{gap:7px}
+ .oh-number{gap:8px}
+ .oh-page td small{font-size:12px}
+ .oh-page .order-actions button{font-size:13px}
+ .oh-page .oh-work{padding-inline:9px}
+ #oh-queues button{padding:9px 12px}
+}
+@media(min-width:931px) and (max-width:1070px){
+ .oh-number i{display:none}
+ .oh-page th:first-child{width:13%}
+ .oh-page th:last-child{width:17%}
+ .oh-page th,.oh-page td{padding:12px 8px}
+ .oh-page td b,.oh-amount strong{font-size:14px}
+ .oh-page table{font-size:13px}
+ .oh-state{padding:5px 7px;font-size:12px}
+}
+@media(max-width:930px){
+ .oh-page{gap:14px}
+ .orders .oh-page .history{border:0;background:none;box-shadow:none;border-radius:0}
+ .oh-page table,.oh-page tbody{display:block}
+ .oh-page thead{display:none}
+ .oh-page .history tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:15px 18px;background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+ .oh-page .history td,.oh-page .history td:nth-child(3){display:block;padding:0;border:0;min-width:0}
+ .oh-page .history td:first-child{grid-area:1/1}
+ .oh-page .history td:nth-child(2){grid-area:2/1;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+ .oh-page .history td:nth-child(2) small{margin:0}
+ .oh-page .history td:nth-child(3){grid-area:3/1/4/-1}
+ .oh-page .history td:nth-child(4){grid-area:1/2;text-align:right}
+ .oh-page .history td:nth-child(5){grid-area:4/1}
+ .oh-page .history td:last-child{grid-area:4/2}
+ .oh-page .history td:nth-child(3){padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .oh-page td small{margin-top:2px}
+ .oh-page .order-tools .search{width:260px}
+ #oh-queues{gap:2px}
+ #oh-queues button{padding:9px 8px;font-size:13px;gap:5px}
+ .oh-page .order-actions{gap:16px}
+}
+@media(max-width:780px){
+ .oh-kind{padding:0 6px}
+ .oh-kind svg{display:none}
+ .oh-kind select{font-size:13px}
+ .oh-page .order-tools{gap:8px}
+ .oh-page .titlebar h1{font-size:22px}
+ #oh-queues span{padding:0 3px;min-width:16px}
+}
+@media(max-width:640px){
+ .oh-page{gap:10px}
+ .orders .oh-page .order-tools .search{width:100%;height:40px}
+ .oh-filters{display:grid;grid-template-columns:1fr auto;gap:8px}
+ #oh-queues{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ #oh-queues:has([data-action="filter:待办理"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #oh-queues button{padding:7px 1px;gap:3px;font-size:12px;justify-content:center}
+ .oh-page .oh-kind{grid-area:1/2;min-height:36px}
+ .oh-kind select{height:34px}
+ .oh-kind svg{display:block}
+ .oh-page .titlebar{grid-template-columns:1fr auto;gap:8px}
+ .oh-page .titlebar .board-link{min-height:36px;padding:0 9px}
+ .oh-page .titlebar .search{grid-area:2/1/3/3}
+ .oh-filters:before{content:'筛选订单';font-size:13px;color:var(--dim);padding-left:2px}
+ .oh-page .history tbody tr{padding:13px;gap:7px}
+ .oh-page .order-actions{gap:8px}
+ .oh-page td b{font-size:14px}
+ .oh-state{font-size:12px;padding:5px 7px}
+}
+@media(max-width:410px){
+ #oh-queues button{flex-direction:column;gap:2px;padding:4px 1px}
+ #oh-queues span{display:block;font-size:11px;line-height:17px}
+ .oh-page .search input{font-size:13px}
+ .oh-page .history tbody tr{padding:11px}
+ .oh-page .oh-details svg{display:none}
+ .oh-page .oh-work{padding-inline:7px}
+ .oh-number i{height:31px;width:31px}
+ .oh-page .order-actions button{font-size:12px}
 }
 </style></head><body><main id="app"></main><dialog id="dialog"></dialog><div id="toaster" role="status"></div><div id="paper"></div><!-- ISC License
 
@@ -13383,10 +13508,11 @@ function fresh(){
  const t=now(), mins=n=>t-n*60000;
  const a=order(1041,{0:2,7:2},'cash',mins(95),0,5000),b=order(1042,{2:1,3:1},'card',mins(53)),c=order(1043,{1:2},'card',mins(35)),d=order(1044,{0:1,4:1},'cash',mins(14),0,2500),e=order(1045,{0:2},'card',mins(3));
  a.passes.forEach(p=>{p.start=mins(90);p.end=mins(30)});
+ c.source='kiosk';
  b.passes.forEach(p=>p.start=mins(50));b.issued=mins(51);
  c.passes.forEach(p=>p.start=mins(32));d.passes[0].start=mins(12);
  b.passes[0].stars=20;[a,b,c,d,e].forEach(waiverSeed);
- return {members:freshMembers(),parties:freshParties(),epoch:randomCode(),version:0,logs:[],stock:[18,12,6],orders:[e,d,c,b,a],seq:1046,cart:{2:1,7:2},discount:0,shift:1,opened:mins(110),float:10000,closed:null,reports:[]};
+ return {members:freshMembers(),parties:freshParties(),epoch:randomCode(),version:0,logs:[],stock:[18,12,6],orders:[e,d,c,b,a,...seedPastOrders()],seq:1046,cart:{2:1,7:2},discount:0,shift:1,opened:mins(110),float:10000,closed:null,reports:[]};
 }
 function loadLocal(){
  try{const s=JSON.parse(localStorage.getItem(storeKey));if(s&&s.orders&&s.seq)return s}catch{}
@@ -13401,6 +13527,8 @@ function timeLeft(end){const mins=Math.ceil((end-now())/60000);return mins>0?'�
  setInterval(()=>{for(let el of document.querySelectorAll('[data-until]'))el.textContent=timeLeft(+el.dataset.until)},10000);
 function label(o){
  if(o.refunded)return ['已退款','muted'];
+ if(o.kind==='partyDeposit')return ['已收定金','mint'];
+ if(o.kind==='memberPlan')return ['权益已入账','mint'];
  if(o.food?.stage<3)return [cafeStages(o.food)[o.food.stage],o.food.stage===2?'mint':'gold'];
  if(o.passes.some(p=>!p.start))return [o.passes.some(p=>p.start)?'部分入场':'待入场','gold'];
  if(o.tokens&&!o.issued)return ['待发币','gold'];
@@ -13428,7 +13556,7 @@ function render(){
  <div class="work"><section class="screen ${view}">${({sale:sales,cafe:cafeView,members:membersView,party:partyView,waivers:waiverView,gate:gateView,orders:orderView,prizes:prizeView,shift:shiftView})[view]()}</section></div></div>`;
  save()
 }
-function go(k){setMode('desk');if(k==='waivers'){waiverTab='待签署';waiverQuery=''}view=k;entry='';filter='全部';mobileCart=false;selected=0;q='';category=0;hide();render()}
+function go(k){setMode('desk');orderKind=orderKinds[0];if(k==='waivers'){waiverTab='待签署';waiverQuery=''}view=k;entry='';filter='全部';mobileCart=false;selected=0;q='';category=0;hide();render()}
 function toast(s){clearTimeout(msgTimer);
  if(modal.open){let h=$('#dialogHint');if(!h){h=document.createElement('div');h.id='dialogHint';h.setAttribute('role','alert');modal.querySelector('.inside').append(h)}h.textContent=s;h.scrollIntoView({block:'nearest'});return}const t=$('#toaster');t.textContent=s;t.classList.add('show');msgTimer=setTimeout(()=>t.classList.remove('show'),2550)}
 function dialog(title,content,wide=''){
@@ -13589,15 +13717,6 @@ function processTicket(action,id,i){
  const y=$('.gategrid')?.scrollTop||0;const sy=$('.queues')?.scrollTop||0;
  selected=o.id;render();$('.gategrid').scrollTop=y;$('.queues').scrollTop=sy;
 }
-function orderView(){
- return `<div class="pane">${top('订单记录',`<div class="order-tools"><label class="search">${icon('Search',18)}<input id="ordersearch" aria-label="查找订单" placeholder="订单号、取餐号或商品" value="${esc(q)}"></label>${choose(boardLabel(),'cfBoard','outline board-link','ChefHat')}</div>`)}
- <div class="filters"><div class="tabs">${['全部','待办理','游玩中','待出餐','已完成','已退款'].map(c=>choose(c,'filter:'+c,c===filter?'active':'')).join('')}</div></div>
- <div class="panel history"><div id="list">${orderRows()}</div></div></div>`
-}
-function orderRows(){
- const data=db.orders.filter(o=>(filter==='全部'||(filter==='待出餐'?pendingMeal(o):filter==='待办理'?unsettled(o):filter==='游玩中'?!o.refunded&&o.passes.some(p=>p.start&&!p.end):filter===label(o)[0]))&&(!q||('#'+o.id).includes(q)||o.food&&('#'+o.food.parentId+' '+o.food.number).includes(q.toUpperCase())||orderSummary(o).lines.some(p=>p.name.includes(q))));
- return data.length?`<table><thead><tr><th>订单号</th><th>票品 / 商品</th><th>支付方式</th><th>订单金额</th><th>状态</th><th></th></tr></thead><tbody>${data.map(o=>`<tr data-action="detail:${o.id}"><td><b>#${o.id}</b><small>${fmt(o.time)} · ${sourceLabel(o)} · 班次 ${o.shift}</small></td><td>${orderSummary(o).lines.map(p=>esc(p.name)+' × '+p.n).join('<br>')}${cafeReference(o)}</td><td>${types[o.method]}</td><td><strong>${money(o.total)}</strong></td><td>${badge(o)}</td><td><div class="order-actions">${cafeCanOrder(o)?choose('加点','cfOpen:'+o.id,'link add-to-order','Plus'):''}${choose('详情','detail:'+o.id,'link','ChevronRight')}</div></td></tr>`).join('')}</tbody></table>`:empty('TextSearch','没有找到订单','试试其他订单号或筛选条件')
-}
 function refund(o,ok){
  if(!o||o.refunded)return;
  if(o.food||cafeExtras(o).length)return toast('含餐饮的订单暂不支持整单退款');
@@ -13629,6 +13748,195 @@ function shiftView(){
  ${db.reports.length?choose('查看交班历史','history','refundlink'):''}</div></div></div>`
 }
 const signed=v=>v===0?'账实一致':(v>0?'多出 ':'短少 ')+money(Math.abs(v));
+
+// A completed business day precedes the sample register shift. Use local
+// clock times so resetting the demo late at night or across DST stays coherent.
+function seedPastOrders(day=ptDateKey()){
+ const previous=new Date(ptDateKey(-1,day)+'T12:00:00');
+ const at=(hour,minute)=>previous.setHours(hour,minute,0,0);
+ const paid=(id,amount,time)=>Object.assign(order(id,{},'card',time,0,amount,0),{sub:amount,total:amount});
+ function departed(o,start,end){
+  for(const p of o.passes){p.start=start;p.end=end}
+  waiverSeed(o);
+  return o
+ }
+
+ const visit=departed(order(1036,{0:1,7:1},'cash',at(10,4),0,2500,0),at(10,8),at(11,6));
+ // fresh() runs before the venue constants are initialized. Mirror the
+ // original P201 quote, even if the party size changes after the deposit.
+ const deposit=Object.assign(paid(1037,5000,at(11,22)),{
+  kind:'partyDeposit',source:'party',specialTitle:'预约定金 · P201',
+  meta:{partyId:'P201',date:day,slot:'14:00 – 15:30',kids:8,mode:'deluxe',modeLabel:'豪华生日派对',venue:'彩虹派对房'}
+ });
+ const family=departed(order(1038,{1:2,3:1},'card',at(13,8),0,null,0),at(13,13),at(15,5));
+ const cart={coffee:1,pizza:1,juice:2,flavor:0};
+ const meal=Object.assign(paid(1039,cafeTotal(cart),at(13,31)),{
+  kind:'cafe',source:'cafe',specialTitle:'餐饮加点 · 原单 #1038',meta:{parentId:family.id}
+ });
+ const food=cafeAttach(meal,cart,{parentId:family.id,origin:'guest',requestId:newClaim()});
+ food.stage=3;
+ food.history.push(at(13,32),at(13,41),at(13,43));
+
+ const refund=order(1040,{0:1},'card',at(16,46),0,null,0);
+ refund.source='kiosk';refund.refunded=at(16,49);
+ return [refund,meal,family,deposit,visit]
+}
+
+function migrateOrderSamples(){
+ // Only augment the original demo ledger. Leave imported ledgers and any
+ // pre-existing historical orders untouched, including on subsequent loads.
+ if(!db.orders.some(o=>o.id===1041)||!db.orders.some(o=>o.id===1045)||db.orders.some(o=>o.id<1041))return;
+ const kiosk=db.orders.find(o=>o.id===1043);
+ if(kiosk&&!kiosk.source&&kiosk.cart?.[1]===2)kiosk.source='kiosk';
+ const party=db.parties.find(r=>r.id==='P201'&&r.family==='Parker'&&r.deposit===5000&&!r.expiresAt);
+ const rows=seedPastOrders(party?.day);
+ if(party&&!party.depositOrder)party.depositOrder=1037;
+ db.orders.push(...rows.filter(o=>o.kind!=='partyDeposit'||party?.depositOrder===o.id));
+ if(terminal==='desk'&&['orders','cafe','party'].includes(view))render()
+}
+
+// A payment is a separate record from the work that still needs to happen
+// at the entrance or café. A mixed purchase may be in several work queues.
+let orderKind='全部类型';
+const orderKinds=['全部类型','门票','场地预约','餐饮','会员','商品与代币'];
+const orderQueues={
+ 全部:()=>true,
+ 待验票:o=>!o.refunded&&o.passes.some(p=>!p.start),
+ 待发币:o=>!o.refunded&&o.tokens&&!o.issued,
+ 待出餐:o=>pendingMeal(o),
+ 已退款:o=>!!o.refunded,
+ 待办理:o=>unsettled(o)
+};
+function orderKindOf(o){
+ if(o.source==='party')return '场地预约';
+ if(o.source==='member')return '会员';
+ if(o.passes.length)return '门票';
+ if(o.food)return '餐饮';
+ return '商品与代币'
+}
+function orderTime(at){
+ const key=mbDay(at).replaceAll('/','-');
+ const date=key===ptDateKey()?'今天':key===ptDateKey(-1)?'昨天':key.slice(0,4)===ptDateKey().slice(0,4)?key.slice(5).replace('-','/'):key;
+ return date+' '+fmt(at)
+}
+function orderChannel(o){
+ if(o.meta?.paymentChannel==='sms'||o.meta?.paymentChannel==='email')return '在线支付';
+ if(o.food?.origin==='guest')return '游客手机';
+ return o.source==='kiosk'?'自助终端':'前台收银'
+}
+function orderRecord(o){
+ const parent=o.kind==='cafe'?orderBy(o.food.parentId)||o:o;
+ const r=db.parties?.find(a=>a.id===parent.meta?.partyId);
+ const member=db.members?.find(m=>m.id===parent.meta?.memberId);
+ const people=parent.passes.map(p=>guestName(parent,p));
+ const name=member?.name||(r?(r.contact?.firstName?r.contact.firstName+' '+r.family:r.family+' 家庭'):
+  people.length>1?guestProfile(parent,parent.passes[0]).lastName+' 家庭':people[0]||'散客');
+ const kind=orderKindOf(o),channel=orderChannel(o);
+ const items=orderSummary(o).lines.map(l=>l.name+(l.n>1?' × '+l.n:''));
+ const extras=cafeExtras(o);
+ const related=[];
+ const payment={partyDeposit:'预约定金',partyBalance:'到店尾款',partyExtra:'派对加人'}[o.kind];
+ if(payment&&r){
+  items[0]=payment+' · '+ptName(r);
+  related.push(r.id+' · '+ptVenue(r));
+  if(o.kind==='partyExtra')related.push('原单 #'+o.meta.baseOrder)
+ }
+ if(o.kind==='cafe')related.push('加点 · 原单 #'+o.food.parentId);
+ if(o.food)related.push(o.food.number);
+ if(extras.length)related.push('另有 '+extras.length+' 笔加点 '+money(extras.reduce((n,a)=>n+a.total,0)));
+ if(member&&o.kind!=='cafe')related.push('会员 '+member.id);
+ const search=['#'+o.id,name,member?.name,member?.id,channel,kind,r?.id,r?.family,types[o.method],o.specialTitle,
+  ...items,...related,...people].join(' ').toLowerCase();
+ return {o,r,name,kind,channel,items,related,search,ticketCodes:parent.passes.map(p=>p.code)}
+}
+function orderProgress({o,r}){
+ const pending=o.passes.filter(p=>!p.start).length,inside=o.passes.filter(p=>p.start&&!p.end).length;
+ const todo=[],notes=[];
+ let action='',cta='',color='done';
+ if(o.refunded){
+  return {title:'已退款',note:orderTime(o.refunded),color:'refund'}
+ }
+ if(pending){
+  todo.push('待验 '+pending+' 张');
+  const n=pendingSign(o).length;
+  if(n)notes.push(n+' 张待签署')
+ }
+ if(orderQueues.待发币(o))todo.push('待发 '+o.tokens+' 枚代币');
+ if(inside)notes.push(inside+' 人在场');
+ if(todo.length){
+  action='serve:'+o.id;
+  cta=filter==='待发币'||!pending?'去发币':'去验票'
+ }
+ if(pendingMeal(o)){
+  const meal=cafeStages(o.food)[o.food.stage];
+  if(todo.length)notes.push(meal);else todo.push(meal);
+  if(!action||filter==='待出餐'){action='cfBoard:'+o.id;cta='去出餐'}
+ }
+ if(todo.length)return {title:todo.join(' · '),note:notes.join(' · '),color:'todo',action,cta};
+ if(o.kind==='partyDeposit'&&r){
+  const settled=!!r.balanceOrder;
+  return {title:settled?'已结清':'已收定金',note:settled?'尾款 #'+r.balanceOrder:'尾款 '+money(ptTotal(r)-r.deposit),color:'booking',action:'ptReturn:'+r.id,cta:'看预约'}
+ }
+ if(inside){
+  const expired=o.passes.filter(p=>p.start&&!p.end&&now()>=until(p)).length;
+  return {title:inside+' 人在场',note:expired?expired+' 人已到时':o.issued?'已发 '+o.tokens+' 枚代币':'',color:'live'}
+ }
+ if(o.passes.length)return {title:o.passes.length+' 人已离场',note:fmt(Math.max(...o.passes.map(p=>p.end))),color};
+ if(o.food)return {title:cafeStages(o.food)[o.food.stage],note:fmt(o.food.history?.at(-1)||o.time),color};
+ if(o.kind==='memberPlan')return {title:'权益已入账',color:'booking'};
+ return {title:o.issued?'已发币':'已交付',color}
+}
+function orderRow(record){
+ const {o,name,channel,items,related,kind}=record,progress=orderProgress(record);
+ const [symbol,tone]={'场地预约':['CalendarDays','violet'],'会员':['BadgeCheck','violet'],'门票':['Ticket','sky'],'餐饮':['Coffee','orange'],'商品与代币':['ShoppingBag','mint']}[kind];
+ const lines=items.join(' · '),info=related.join(' · ');
+ const payment=o.refunded?types[o.method]+' · 全额退回':o.method==='member'?'会员抵扣':!o.total?'无需补款':types[o.method]+' · 已收款';
+ const cta=progress.action?choose(progress.cta,progress.action,'link oh-work'):'';
+ return `<tr data-action="detail:${o.id}">
+  <td><div class="oh-number"><i class="oh-${tone}">${icon(symbol,20)}</i><div><b>#${o.id}</b><small>${orderTime(o.time)}</small></div></div></td>
+  <td><b>${esc(name)}</b><small>${channel}</small></td>
+  <td><div class="oh-items" title="${esc(lines)}">${esc(lines)}</div>${info?`<small class="oh-ref">${esc(info)}</small>`:''}</td>
+  <td class="oh-amount ${o.refunded?'oh-refunded':''}"><strong>${money(o.total)}</strong><small>${payment}</small></td>
+  <td><span class="oh-state oh-${progress.color}">${esc(progress.title)}</span>${progress.note?`<small>${esc(progress.note)}</small>`:''}</td>
+  <td><div class="order-actions">${cta}${choose('详情','detail:'+o.id,'link oh-details','ChevronRight')}</div></td>
+ </tr>`
+}
+function orderResults(){
+ const needle=q.trim().toLowerCase();
+ const ticket=needle.replace(/\s/g,'');
+ const records=db.orders.map(orderRecord).filter(a=>(orderKind===orderKinds[0]||a.kind===orderKind)&&
+  (!needle||a.search.includes(needle)||a.ticketCodes.includes(ticket)));
+ const keys=Object.keys(orderQueues).filter(k=>k!=='待办理'||filter===k);
+ const filters=keys.map(k=>{
+  const count=records.filter(a=>orderQueues[k](a.o)).length;
+  return `<button type="button" data-action="filter:${k}" aria-pressed="${k===filter}">${k==='全部'?'全部订单':k==='待办理'?'跨班待办':k}<span>${count}</span></button>`
+ }).join('');
+ const matches=records.filter(a=>orderQueues[filter](a.o));
+ const hints={待验票:'所有入场票均已核验',待发币:'代币已全部发放',待出餐:'没有待交付的餐品',已退款:'暂无退款记录',待办理:'待办已清空'};
+ const table=matches.length?`<table><thead><tr><th>订单号 / 时间</th><th>顾客 / 来源</th><th>消费明细</th><th>本笔金额</th><th>办理进度</th><th>操作</th></tr></thead><tbody>${matches.map(orderRow).join('')}</tbody></table>`:
+  (q||orderKind!==orderKinds[0]?empty('TextSearch','没有匹配的订单','请更换关键词或筛选条件')+choose('清空筛选','go:orders','outline oh-clear'):
+  empty('ReceiptText',hints[filter]||'暂无订单','')+choose('查看全部订单','filter:全部','outline oh-clear'));
+ return {filters,table}
+}
+function orderView(){
+ const {filters,table}=orderResults();
+ const tools=`<div class="order-tools"><label class="search">${icon('Search',18)}<input id="ordersearch" type="search" aria-label="查找订单" placeholder="姓名、订单号、票码或取餐号" value="${esc(q)}" autocomplete="off"></label>${choose(boardLabel(),'cfBoard','outline board-link','ChefHat')}</div>`;
+ return `<div class="pane oh-page">${top('订单记录',tools)}
+  <div class="oh-filters">
+   <div id="oh-queues" role="group" aria-label="按待办或退款筛选">${filters}</div>
+   <label class="oh-kind">${icon('ListFilter',17)}<select id="oh-kind" aria-label="订单类型">${orderKinds.map(k=>`<option ${orderKind===k?'selected':''}>${k}</option>`).join('')}</select></label>
+  </div>
+  <div class="panel history"><div id="list">${table}</div></div></div>`
+}
+function refreshOrderRows(){
+ if(!$('#list')||!$('#oh-queues'))return;
+ const {filters,table}=orderResults();
+ $('#oh-queues').innerHTML=filters;
+ $('#list').innerHTML=table
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='oh-kind'){orderKind=e.target.value;refreshOrderRows()}
+});
 
 
 // Hoply · single-session basketball attraction
@@ -14241,6 +14549,7 @@ window.addEventListener('hashchange',()=>{
  const hash=location.hash;setMode(readMode());
  guestRoute(...hash.split('/').slice(1));
  if(hash==='#desk/cafe')return cafeAction('cfBoard');
+ if(hash==='#desk/orders'){view='orders';q='';filter='全部';orderKind=orderKinds[0];try{history.replaceState(null,'',hash)}catch{}}
  if(hash==='#desk/venue')view='party';
  if(terminal==='kiosk'){
   ksLeaveWaiver();
@@ -14251,6 +14560,7 @@ window.addEventListener('hashchange',()=>{
 function initPark(){
  const [,code,game]=location.hash.split('/');
  if(terminal==='desk'&&code==='cafe')view='cafe';
+ if(terminal==='desk'&&code==='orders')view='orders';
  if(terminal==='desk'&&code==='venue')view='party';
  guestRoute(code,game);
  if(ticketBy(code))focusTicket(code);if(['0','1','2'].includes(game))ride=+game;
@@ -14404,6 +14714,7 @@ function upgradePark(){
   migrateMembers();
   ptUpdateDestinations();
   ptUpgradeHolds();
+  migrateOrderSamples();
  });
  if(ticketHost){setInterval(readMobileSignatures,1500);readMobileSignatures()}
 }
@@ -14992,26 +15303,24 @@ function cafeNav(k,n){
  const count=cafeOutstanding().length;
  return `<span class="dining-name">${n}</span>${count?`<em class="dining-alert" aria-label="待出餐 ${count} 单">${count}</em>`:''}`
 }
-function cafeReference(o){
- if(o.food)return `<small class="dining-ref">${o.kind==='cafe'?'原单 #'+o.food.parentId+' · ':''}${o.food.number} · ${cafeStages(o.food)[o.food.stage]}</small>`;
- const extra=cafeExtras(o);
- return extra.length?`<small class="dining-ref">另有 ${extra.length} 笔加点 · 共付 ${money(o.total+extra.reduce((s,x)=>s+x.total,0))}</small>`:''
-}
 function cafeReceiptInfo(o){
  if(o.refunded)return '';
  const f=o.food,extra=cafeExtras(o),deposit=cafeDeposit(o);
  if(!f&&!extra.length&&!deposit)return '';
- if(o.kind==='cafe')return `<div class="rolltokens"><b>原单 #${f.parentId}　·　取餐号 ${f.number}</b><p>扫原小票二维码查看出餐进度</p></div>`;
+ if(o.kind==='cafe')return `<div class="rolltokens"><b>原单 #${f.parentId}　·　取餐号 ${f.number}</b><p>仅收餐费 · 扫原小票查进度</p></div>`;
  return `<div class="rolltokens">${f?.room?`<b>${f.origin==='partyExtra'?'追加配餐':'配餐'} ${f.number} · ${esc(f.time)} 送至${esc(f.room)}</b>`:f?`<b>吧台取餐号 ${f.number} · 餐费已含在本单</b>`:''}
  ${deposit?`<div class="pair"><span>此前已付定金</span><b>${money(deposit)}</b></div>
  <div class="pair"><b>本单已付（含定金）</b><b>${money(o.total+deposit)}</b></div>`:''}
- ${extra.map(x=>`<div class="pair"><span>加点 ${x.food.number} · ${types[x.method]}已付</span><b>${money(x.total)}</b></div>`).join('')}
- ${extra.length&&!deposit&&o.kind!=='partyExtra'?`<div class="pair"><b>本单含加点共付</b><b>${money(o.total+extra.reduce((n,x)=>n+x.total,0))}</b></div>`:''}</div>`
+ ${extra.map(x=>`<div class="pair"><span>加点 ${x.food.number} · 已付</span><b>${money(x.total)}</b></div>`).join('')}
+ ${extra.length?`<div class="pair"><b>${o.kind==='partyExtra'?'补差单':'本票单'}含加点共付</b><b>${money(o.total+deposit+extra.reduce((n,x)=>n+x.total,0))}</b></div>`:''}</div>`
 }
 function cafeReceiptLinks(o){
  const rows=cafeOrders(o.id);
  if(!rows.length||o.refunded)return '';
- return `<div class="dining-links">${rows.map(({food:f,id})=>choose(f.number+' · '+cafeStages(f)[f.stage]+'　'+money(f.amount),'cfBoard:'+id,'link','ChefHat')).join('')}</div>`
+ return `<div class="dining-links">${rows.map(({food:f,id})=>{
+  const ref=id!==o.id?choose('餐单 #'+id,'detail:'+id,'link'):`<b>${f.room?'配餐':'本单餐饮'}</b>`;
+  return `<div class="rcp-meal">${ref}${choose(f.number+' · '+cafeStages(f)[f.stage]+'　'+money(f.amount),'cfBoard:'+id,'link','ChefHat')}</div>`
+ }).join('')}</div>`
 }
 function cafeRefreshDesk(){
  if(terminal==='pass')return render();
@@ -15026,7 +15335,7 @@ function cafeRefreshDesk(){
   if(focused)$('#counted').focus()
  }else if(view==='cafe'||view==='orders'||view==='members'||view==='sale'||view==='party'||view==='gate'){
   if(view==='orders'&&$('#list')){
-   $('#list').innerHTML=orderRows();
+   refreshOrderRows();
    $('.orders .board-link').innerHTML=icon('ChefHat',18)+boardLabel()
   }
   else if(view==='sale'&&$('.carthead .subtle'))$('.carthead .subtle').textContent='#'+db.seq;
@@ -15392,7 +15701,7 @@ function ptDateKey(delta=0,base=''){
 function freshParties(){
  // These deposits were collected before the sample shift, not by today's till.
  return [
-  {id:'P201',mode:'deluxe',space:'room',day:ptDateKey(),slot:2,family:'Parker',theme:0,plan:1,kids:8,total:28500,deposit:5000,depositOrder:0,balanceOrder:0},
+  {id:'P201',mode:'deluxe',space:'room',day:ptDateKey(),slot:2,family:'Parker',theme:0,plan:1,kids:8,total:28500,deposit:5000,depositOrder:1037,balanceOrder:0},
   {id:'P202',mode:'standard',space:'tableA',day:ptDateKey(1),slot:1,family:'Garcia',theme:1,plan:0,kids:6,total:14900,deposit:5000,depositOrder:0,balanceOrder:0},
   {id:'P203',mode:'private',space:'all',day:ptDateKey(1),slot:3,family:'Bennett',theme:2,plan:0,kids:7,total:39900,deposit:5000,depositOrder:0,balanceOrder:0},
   {id:'P204',mode:'group',space:'floor',day:ptDateKey(3),slot:0,family:'Rivera',theme:0,plan:0,kids:10,total:18000,deposit:1000,depositOrder:0,balanceOrder:0},
@@ -16118,7 +16427,7 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
  const line=(name,value,style='')=>`<div class="pair cf-line ${style}"><span>${name}</span><b>${money(value)}</b></div>`;
  function cafeView(){
   return `<div class="cf-wrap">
-   <div class="cf-head"><div><div class="eyebrow">SUNNY BAY　/　ORDERS</div><h1>${board?'吧台出餐':'订单 #'+parentId+' 加点'}</h1></div>
+   <div class="cf-head"><div><div class="eyebrow">SUNNY BAY　/　ORDERS</div><h1>${board?'吧台出餐':'代客点餐'}</h1></div>
     ${choose('返回订单','go:orders','outline','ArrowLeft')}
    </div>
    ${board?dispatch(kitchen()):sale()}
@@ -16131,7 +16440,7 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
  function pick(){
   const choices=eligible();
   if(!choices.length){hide();return render()}
-  dialog('选择加点票单',`<div class="cf-picker">${choices.map(o=>`<button type="button" data-action="cfOpen:${o.id}" aria-pressed="${parentId===o.id}">
+  dialog('选择关联票单',`<div class="cf-picker">${choices.map(o=>`<button type="button" data-action="cfOpen:${o.id}" aria-pressed="${parentId===o.id}">
     <span class="cf-choice"><b>#${o.id}</b> <span>${fmt(o.time)} · ${o.passes.length} 张票</span><small>${orderText(o)}</small></span>
     <span class="cf-cost">${money(paid(o))}<small>${label(o)[0]}</small></span>
     ${icon(parentId===o.id?'CircleCheck':'ChevronRight',18)}
@@ -16179,9 +16488,9 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
   const total=cafeTotal(cart),past=cafeExtras(parent),original=paid(parent);
   const previous=past.reduce((v,o)=>v+o.food.amount,0);
   return `<div class="cf-panel cf-bill">
-   <div class="pair"><h2>本次加点</h2>${choose('清空','cfClear','textlink','Trash2',!total)}</div>
+   <div class="pair"><h2>新餐单</h2>${choose('清空','cfClear','textlink','Trash2',!total)}</div>
    <button type="button" class="cf-ticket" data-action="cfPick">
-    <span><b>票单 #${parent.id}</b>　${fmt(parent.time)} · ${parent.passes.length} 张票<small>${orderText(parent)}</small></span>
+    <span><b>关联票单 #${parent.id}</b>　${fmt(parent.time)} · ${parent.passes.length} 张票<small>${orderText(parent)}</small></span>
     <strong>换单 ${icon('ChevronDown',16)}</strong>
    </button>
    <div class="cf-basket">${dishes(cart).map(([key,item])=>`<div class="cf-row">${thumb(key,item)}
@@ -16191,10 +16500,10 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
    <div class="cf-ledger" aria-live="polite">
     ${line(parent.kind==='partyExtra'?'补差单已付':partyOf(parent)?'预约原单已付（含定金）':'原单已付',original)}
     ${past.length?line('此前加点已付',previous):''}
-    ${line('本次餐饮小计',total)}
-    ${line(parent.kind==='partyExtra'?'补差单含加点合计':'本次到店合计',original+previous+total,'cf-total')}
+    ${line(parent.kind==='partyExtra'?'补差单合计（含本次）':'票单合计（含本次）',original+previous+total,'cf-total')}
     ${line('本次只收餐费',total,'cf-due')}
    </div>
+   <p class="cf-separate">餐费单独收取，取餐号关联原票。游玩时间和次数不变。</p>
    ${choose('模拟刷卡　'+money(total),'cfPay','primary cf-cta','CreditCard',!total)}
   </div>`
  }
@@ -16204,10 +16513,10 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
  function partyDestination(f){
   return esc(f.room)+' · '+(f.origin==='partyExtra'?'新增 ':'')+f.kids+' 位儿童'
  }
- function queueRow(o){
+ function queueRow(o,currentId){
   const f=o.food,party=!!f.room;
   const origin=party?partyDestination(f)+' · '+esc(f.number):f.origin==='counter'?'前台点餐 · 订单 #'+f.parentId:'家庭自取 · 票单 #'+f.parentId+' · '+fmt(o.time);
-  return `<button type="button" class="cf-job" data-action="cfBoard:${o.id}" aria-pressed="${focusId===o.id}">
+  return `<button type="button" class="cf-job" data-action="cfBoard:${o.id}" aria-pressed="${currentId===o.id}">
    <span class="pair"><b>${icon(party?'CalendarClock':'Coffee',19)}${esc(party?f.time:f.number)}</b>${tag(f)}</span>
    <span class="cf-origin">${f.origin==='partyExtra'?esc(o.meta.partyId)+' 追加配餐 · ':''}${origin}</span>
    <small>${dishes(f.cart).map(([key,item])=>item.name+' × '+f.cart[key]).join('　')}</small>
@@ -16218,12 +16527,13 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
     choose('去收银','go:sale','primary','Ticket')+choose('场地预约','go:party','outline','CalendarDays'))}</div>`;
   const todo=rows.filter(o=>o.food.stage<3).reverse(),done=rows.filter(o=>o.food.stage===3);
   const o=rows.find(r=>r.id===focusId)||todo[0]||done[0];
-  focusId=o.id;
+  // Keep automatic selection live so a new meal takes priority over history.
+  const job=row=>queueRow(row,o.id);
   return `<div class="cf-board">
    <div class="cf-panel cf-queue">
     <div class="pair"><h2>出餐队列</h2><small>待处理 ${todo.length} 单</small></div>
-    <div class="cf-list">${todo.map(queueRow).join('')}
-     ${done.length?`<div class="cf-finished">已完成 · ${done.length}</div>${done.map(queueRow).join('')}`:''}
+    <div class="cf-list">${todo.map(job).join('')}
+     ${done.length?`<div class="cf-finished">已完成 · ${done.length}</div>${done.map(job).join('')}`:''}
     </div>
    </div>
    ${detail(o)}
@@ -16428,19 +16738,18 @@ function receipt(o,paid=false,onlyGuest=false,openCafe=false){
  ${valid?`<div class="previewNote" id="claim-state" role="status"></div>`:''}</section>`;
  const phone=`<section class="phone-side"><div class="paper-label">${icon('Smartphone',16)} 家长扫码后 <span>仅本单</span></div><div class="miniPhone"><iframe title="家长手机电子票" id="guest-preview" data-cafe="${openCafe?'1':'0'}" sandbox="allow-scripts"></iframe></div></section>`;
  const cta=`<div class="rcpActions">
- ${!paid&&!o.refunded&&!o.kind&&!cafeExtras(o).length?choose('整单退款','refund:'+o.id,'rcpText'):paid?choose(o.kind?'完成':'继续收银','close','rcpText'):''}
+ ${!paid&&!o.refunded&&!o.kind&&!o.food&&!cafeExtras(o).length?choose('整单退款','refund:'+o.id,'rcpText'):paid?choose(o.kind?'完成':'继续收银','close','rcpText'):''}
  ${original?choose('原单 #'+original,'detail:'+original,'outline','Ticket'):''}
  ${o.kind==='cafe'?choose('吧台出餐','cfBoard:'+o.id,'outline','ChefHat'):''}
- ${cafeCanOrder(o)?choose('原单加点','cfOpen:'+o.id,'outline dining-add','Coffee'):''}
+ ${cafeCanOrder(o)?choose('代客点餐','cfOpen:'+o.id,'outline dining-add','Coffee'):''}
  ${valid?choose('另打个人票','slips:'+o.id,'outline','Ticket'):''}
  ${valid?choose('查看电子票','wallet:'+o.id,'outline','Smartphone'):''}
  ${!o.refunded&&(o.passes.length||o.tokens)?choose('验票与发币','serve:'+o.id,'outline','ScanLine'):''}
  ${choose('打印小票','print:'+o.id,'primary','Printer')}</div>`;
- const pending=o.passes.filter(p=>!p.start).length;
- const success=o.kind==='memberVisit'?'会员权益出票成功':o.kind==='partyExtra'&&!o.total?'补票成功':'收款成功';
- const head=onlyGuest?(openCafe?'订单加点 · #'+o.id:'我的电子票'):(paid?success:'订单 #'+o.id);
+ const success=o.kind==='memberVisit'?'会员权益出票成功':o.kind==='partyExtra'&&!o.total?'补票成功':o.kind==='cafe'?'餐费已收 · '+o.food.number:'收款成功';
+ const head=onlyGuest?(openCafe?'餐饮加点 · #'+o.id:'我的电子票'):(paid?success:(o.kind==='cafe'?'餐单 #':'订单 #')+o.id);
  const memberRef=!onlyGuest&&o.meta?.memberId?`<small class="mb-order-ref">会员 ${esc(o.meta.memberId)}${o.meta.assetId?'　·　资产 '+esc(o.meta.assetId):''}</small>`:'';
- dialog(head+memberRef,`${!onlyGuest?`<div class="rcpSummary">${paid?icon('CircleCheck',22):''}<strong>${money(o.total)}</strong>${badge(o)}<span>${o.refunded?'已原路退回（模拟）':(o.passes.length?pending+' 张待入场':'')+(o.tokens?'　'+(o.issued?0:o.tokens)+' 枚待发放':'')}</span></div>`:''}
+ dialog(head+memberRef,`${!onlyGuest?`<div class="rcpSummary">${paid?icon('CircleCheck',22):''}<strong>${money(o.total)}</strong>${badge(o)}<span>${receiptSummaryNote(o)}</span></div>`:''}
  ${onlyGuest?'':`<div id="dining-status">${cafeReceiptLinks(o)}</div>`}
  <div class="rcpGrid">${onlyGuest?'':first}${valid?phone:''}</div>
  ${onlyGuest?choose('返回游客服务','close','outline wide'):cta}`,'receiptDialog '+(onlyGuest?'guestOnly':valid?'withPhone':'singleSlip'));
@@ -16448,15 +16757,22 @@ function receipt(o,paid=false,onlyGuest=false,openCafe=false){
  updateLinkState();
  if(ticketHost&&issuePending)publishGuest()
 }
+function receiptSummaryNote(o){
+ if(o.refunded)return '已原路退回（模拟）';
+ if(o.kind==='cafe')return '关联票单 #'+o.food.parentId;
+ const pending=o.passes.filter(p=>!p.start).length;
+ return [pending&&pending+' 张待入场',o.tokens&&!o.issued&&o.tokens+' 枚待发放'].filter(Boolean).join(' · ')
+}
 function refreshCafeReceipt(){
  if(!modal.open||!modal.classList.contains('receiptDialog')||!$('#dining-status'))return;
  const o=orderBy(modalOrder);if(!o)return;
  const links=cafeReceiptLinks(o);
  if($('#dining-status').innerHTML!==links)$('#dining-status').innerHTML=links;
+ const tag=$('.rcpSummary .badge');if(tag)tag.outerHTML=badge(o);
+ const note=$('.rcpSummary > span:last-child');if(note)note.textContent=receiptSummaryNote(o);
  if(o.food||cafeExtras(o).length){
   const roll=$('.receipt-side .roll-surface');
   if(roll)roll.innerHTML=thermalReceipt(o);
-  const tag=$('.rcpSummary .badge');if(tag)tag.outerHTML=badge(o);
   modal.querySelector('[data-action^="refund:"]')?.remove()
  }
  if(!cafeCanOrder(o))modal.querySelector('.dining-add')?.remove()
@@ -16607,7 +16923,7 @@ function parkAction(cmd,x,y){
  case 'pop':{
   const fragment=terminal==='kiosk'?(ksWaiver?'#kiosk/sign/'+ksWaiver.station:'#kiosk'):
    terminal==='pass'&&gsBookingFragment()?gsBookingFragment():
-   terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue':'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
+   terminal==='desk'&&view==='orders'?'#desk/orders':terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue':'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
   window.open(location.href.split('#')[0]+fragment,'_blank','noopener');break
  }
  case 'wallet':focusTicket(orderBy(x).passes[0].code);setMode('pass');render();break;
@@ -16897,7 +17213,7 @@ function action(a){
  switch(cmd){
  case 'go':go(x);break;
  case 'venue':go('party');break;
- case 'pending':view='orders';filter='待办理';q='';render();break;
+ case 'pending':view='orders';orderKind=orderKinds[0];filter='待办理';q='';render();break;
  case 'saleFlavor':{
   if(!cafeFlavors()[+x])return;
   db.coffeeFlavor=+x;
@@ -16962,7 +17278,7 @@ document.addEventListener('input',e=>{
  case 'cash':refreshCash();break;
  case 'counted':{let n=parseAmount(e.target.value.trim());$('#closeShift').disabled=n===null;$('#delta').textContent=n===null?'请输入金额':signed(n-calc().expect);break}
  case 'search':q=e.target.value.trim();$('.products').innerHTML=tiles();break;
- case 'ordersearch':q=e.target.value.trim();$('#list').innerHTML=orderRows();break
+ case 'ordersearch':q=e.target.value.trim();refreshOrderRows();break
  }
 });
 document.addEventListener('keydown',e=>{
