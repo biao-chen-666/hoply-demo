@@ -1900,6 +1900,108 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
  .pc-switch .outline{padding-inline:8px;white-space:nowrap;font-size:13px}
  .pc-switch .pc-segment button{font-size:13px}
 }
+/* Voucher rewards and their member assets use the same swatches. */
+.vc-juice{--mb-tint:#fff4dc;--mb-tone:#a25408;--vc-line:#f4ddb0}
+.vc-play{--mb-tint:#efedff;--mb-tone:#5141bd;--vc-line:#ded9ff}
+.prize .scanpanel,.prize .gifts{min-width:0;padding:clamp(16px,1.8vw,26px)}
+.prize .gifts{container-type:inline-size}
+.prize .gifts .pair{gap:8px}
+.prize .gifts h2{font-size:19px;flex:none}
+.prize .pair small,.vc-heading small{font-size:13px;margin:0;text-align:right}
+.prize .giftline{padding:10px 0}
+.prize .giftline .passtile{height:49px}
+.prize .giftline .primary,.vc-offer .primary{min-width:130px;font-size:14px;min-height:40px;padding-inline:12px}
+.vc-balance{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:#fff5dc;color:#845016;margin:14px 0;min-height:154px;padding:16px;text-align:center}
+.vc-balance .bigstar{flex:none;min-height:0;margin:0;background:none}
+.vc-balance b{font-size:44px;line-height:1.2}
+.vc-balance span,.vc-owner{font-size:14px}
+.vc-balance .link{display:inline-flex;flex-direction:row-reverse;font-size:14px;margin-top:5px;border-radius:20px;background:#fff;padding:7px 13px;color:#844601}
+.vc-owner{display:flex;align-items:center;gap:7px;color:#565975;margin-bottom:18px;overflow-wrap:anywhere}
+.vc-owner svg{color:var(--p);flex:none}
+.vc-heading{gap:8px;margin:18px 0 12px}
+.gifts .vc-heading{margin-top:7px;padding-top:17px;border-top:1px solid var(--line)}
+.vc-prizes,.vc-options{display:grid;gap:9px}
+.vc-offer{background:var(--mb-tint);display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:12px;padding:10px 14px;border:1px solid var(--vc-line);border-radius:13px;min-width:0;color:var(--ink)}
+.vc-offer b{font-size:16px;line-height:1.3}
+.vc-offer small{display:block;font-weight:500;font-size:13px;line-height:1.4;margin:3px 0 0;color:var(--mb-tone)}
+.vc-offer>.primary,.vc-offer>svg{margin-left:auto;flex:none;white-space:nowrap}
+.vc-offer>.primary:disabled{color:#65657f;background:#ffffffbd;opacity:1}
+.vc-art{display:grid;place-items:center;width:70px;height:50px;flex:none;border-right:1.5px dashed var(--vc-line);padding-right:8px}
+.vc-art svg{width:100%;height:100%;max-height:50px}
+.vc-options{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}
+.vc-options .vc-offer{gap:6px;padding:12px 8px}
+.vc-options .vc-art{width:45px;padding:0;height:38px;border:0}
+.vc-options b{font-size:15px}
+.vc-options small{font-size:12px}
+.vc-options .vc-offer:hover{border-color:var(--mb-tone)}
+.vc-options .vc-offer>svg{color:var(--mb-tone)}
+.vc-count{display:inline-flex;vertical-align:middle;align-items:center;gap:3px;padding:1px 6px;margin-left:6px;border-radius:7px;color:#6046b8;background:#eeeaff;font-size:12px;font-weight:600}
+.mb-catalog{width:min(528px,94vw)}
+.mb-catalog .mb-options{gap:8px;margin:10px 0}
+.mb-catalog .mb-option{padding-block:10px}
+.mb-info{flex-wrap:wrap}
+.vc-asset .mb-asset-name small{font-size:12px}
+.vc-asset .mb-actions{white-space:nowrap}
+.vc-search .search{margin:17px 0 9px}
+#vcMatches{max-height:40dvh;overflow:auto}
+.vc-pick,.vc-recipient{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:12px 8px;overflow-wrap:anywhere}
+.vc-pick small,.vc-recipient span{display:block;color:var(--dim);font-size:13px;font-weight:500;line-height:1.45}
+.vc-pick small{margin-top:4px}
+.vc-pick:hover{background:var(--lav)}
+.vc-pick>svg{flex:none;color:var(--p2)}
+.vc-recipient{margin-top:11px;flex-wrap:wrap;padding-inline:0}
+.vc-date{gap:8px;font-size:14px;color:var(--dim);flex-wrap:wrap;margin-bottom:15px}
+.vc-confirm .hint{align-items:flex-start}
+.vc-confirm .hint svg{flex:none;margin-top:2px}
+.vc-done .message{margin-top:18px;font-size:15px;overflow-wrap:anywhere}
+@container(max-width:455px){
+ .prize .giftline .primary,.vc-offer .primary{min-width:106px;font-size:13px;padding-inline:9px}
+ .prize .giftline .passtile{height:45px;width:58px}
+ .prize .giftline,.vc-offer{gap:8px}
+ .vc-offer{padding:9px}
+ .vc-art{width:47px;height:42px;padding:0;border:0}
+ .vc-offer b{font-size:14px}
+ .vc-offer small,.prize .pair small{font-size:12px}
+}
+@container(max-width:335px){
+ .prize .giftline .primary,.vc-offer .primary{min-width:82px;padding-inline:7px}
+ .prize .giftline button svg,.vc-offer .primary svg{display:none}
+ .prize .gifts h2{font-size:16px}
+ .prize .giftline .passtile{width:46px;height:39px}
+ .vc-art{width:36px;height:36px}
+ .vc-offer{padding:8px 5px;gap:5px}
+ .vc-offer small{font-size:11px}
+}
+@media(max-height:800px) and (min-width:881px){
+ .prize .scanpanel,.prize .gifts{padding:17px 21px}
+ .prize .giftline{padding-block:7px}
+ .vc-offer{padding-block:7px}
+ .gifts .vc-heading{padding-top:12px;margin:5px 0 9px}
+}
+@media(max-width:600px){
+ .prize .scanpanel,.prize .gifts{padding:14px}
+ .prize #ticketChoose{margin-top:9px}
+ .vc-balance{min-height:92px;gap:3px;margin:10px 0;padding:10px}
+ .vc-balance b{font-size:32px}
+ .vc-balance .bigstar svg{width:28px;height:28px}
+ .vc-owner,.vc-balance span{font-size:12px}
+ .vc-owner{margin-bottom:10px}
+ .vc-options{grid-template-columns:1fr;gap:6px;margin-bottom:15px}
+ .vc-options .vc-offer{padding:7px 10px}
+ .vc-options .vc-art{width:47px;height:36px}
+ .vc-options .vc-art svg{max-height:36px}
+ .vc-date{font-size:12px}
+ .vc-asset .mb-asset-name small{font-size:11px}
+ .vc-asset .mb-balance small{white-space:nowrap}
+ .vc-asset .mb-balance b{font-size:13px}
+ .vc-asset .mb-asset-name b{font-size:14px}
+}
+@media(max-width:375px){
+ .vc-asset .mb-asset-name i{display:none}
+ .vc-asset .mb-balance small{font-size:11px}
+ .vc-date,.vc-recipient{gap:5px}
+ .vc-done .buttonrow{flex-wrap:wrap}
+}
 </style></head><body><main id="app"></main><dialog id="dialog"></dialog><div id="toaster" role="status"></div><div id="paper"></div><!-- ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
@@ -13638,6 +13740,156 @@ const cafeFlavors=()=>['冰 · 少冰','冰 · 正常冰','热 · 标准'];
 const cafeStages=f=>f.room?['待备餐','制作中','待送餐','已送达']:['待接单','制作中','待取餐','已取餐'];
 const cafeKeys=Object.keys(cafeMenu());
 
+// An award becomes a numbered asset. Only fulfillment creates an order.
+const vcOffers={
+ juice:{name:'果汁兑换券',item:'儿童果汁 1 杯',stars:20,fulfill:'核销后发送到吧台，凭取餐号领取。'},
+ play:{name:'儿童游玩券',item:'儿童 60 分钟票 1 张',stars:80,fulfill:'核销后生成儿童票，按正常流程签署、验票入场。'}
+};
+const vcDays=30;
+function vcStatus(a){
+ return a.usedAt?'已核销':now()>=a.until?'已过期':'可使用'
+}
+function vcAvailable(m){
+ return m.assets.filter(a=>a.kind==='voucher'&&vcStatus(a)==='可使用').length
+}
+function vcGrant(m,key,time,code=''){
+ const offer=vcOffers[key];
+ const asset={kind:'voucher',voucher:key,id:mbAssetId(m),until:mbMidnight(time,vcDays),issuedAt:time,source:code?'stars':'gift'};
+ if(code)asset.ticketCode=code;
+ m.assets.push(asset);
+ m.events.unshift({time,assetId:asset.id,title:(code?'星星兑换 · ':'门店赠送 · ')+offer.name,
+  note:(code?offer.stars+' 星 · 票尾号 '+code.slice(-4)+' · ':'')+'有效至 '+mbUntil(asset)});
+ return asset
+}
+function vcAssetRow(m,a){
+ const offer=vcOffers[a.voucher],status=vcStatus(a),ok=status==='可使用',target=m.id+':'+a.id;
+ const right=ok?choose('核销使用','vcUse:'+target,'primary mb-get','TicketCheck',!!db.closed):
+  a.orderId?choose('查看订单','detail:'+a.orderId,'outline mb-get','ReceiptText'):'';
+ return `<div class="mb-asset vc-asset vc-${a.voucher}">
+  <div class="mb-asset-name"><i>${icon('Ticket',22)}</i><div><b>${offer.name}</b><small>${a.id} · ${a.source==='stars'?'星星兑换':'门店赠送'}</small></div></div>
+  <div class="mb-balance"><b class="${ok?'':'mb-dim'}">${ok?offer.item:status}</b>
+   <small>${a.usedAt?'核销于 '+mbDay(a.usedAt):'有效至 '+mbUntil(a)}</small></div>
+  <div class="mb-actions">${choose('记录','mbLog:'+target,'link')}${right}</div>
+ </div>`
+}
+function vcArt(key){
+ return `<span class="vc-art">${key==='juice'?cafeMenu().juice.art:art(0)}</span>`
+}
+function vcGiftOptions(m){
+ return `<div class="pair vc-heading"><h3>赠送兑换券</h3><small>有效期 ${vcDays} 天</small></div>
+  <div class="vc-options">${Object.entries(vcOffers).map(([key,v])=>choose(`${vcArt(key)}<span><b>${v.name}</b><small>${v.item}</small></span>${icon('Plus',16)}`,'vcGift:'+m.id+':'+key,'vc-offer vc-'+key)).join('')}</div>`
+}
+function vcEligible(t){
+ return t&&!t.o.refunded&&t.p.start&&!t.p.end&&!t.p.adult
+}
+function vcBalance({o,p}){
+ const member=db.members?.find(m=>m.id===o.meta?.memberId);
+ const sample=orderBy(1042)?.passes[0];
+ const suggest=p.stars<vcOffers.juice.stars&&sample?.stars>=vcOffers.juice.stars&&vcEligible(ticketBy(sample.code));
+ return `<div class="vc-balance">
+  <div class="bigstar">${icon('Star',36)}<b>${p.stars}</b> 星可用</div>
+  <span>${p.adult?'陪同票不参与兑奖':p.end||o.refunded?'该票已失效':!p.start?'儿童票入场后可参与兑奖':'投篮每命中 1 球获得 10 星'}</span>
+  ${suggest?choose('切换到 '+sample.stars+' 星示例票','focus:'+sample.code,'link','ArrowRight'):''}
+ </div>
+ <div class="vc-owner">${icon('BadgeCheck',18)}${member?`<b>${esc(member.name)}</b>${member.id}`:'未关联会员，兑换券时可按手机号查找'}</div>`
+}
+function vcPrizeOptions(t){
+ return `<div class="pair vc-heading"><h2>会员兑换券</h2><small>${db.closed?'已交班，暂停发券':`存入会员资产 · ${vcDays} 天有效`}</small></div>
+ <div class="vc-prizes">${Object.entries(vcOffers).map(([key,v])=>
+  `<div class="vc-offer vc-${key}">
+   ${vcArt(key)}<div><b>${v.name}</b><small>${v.item}</small></div>
+   ${choose(v.stars+' 星兑换','vcRedeem:'+t.p.code+':'+key,'primary','Ticket',!!db.closed||!vcEligible(t)||t.p.stars<v.stars)}
+  </div>`).join('')}</div>`
+}
+function vcMemberRows(query){
+ return mbFindMembers(query).map(m=>choose(`<span><b>${esc(m.name)}</b><small>${m.id} · ${m.phone?'手机尾号 '+esc(m.phone.slice(-4)):'未留手机号'}</small></span>${icon('ChevronRight',17)}`,'vcPick:'+m.id,'vc-pick')).join('')||
+  '<p class="small">未找到会员，请核对号码或先前往会员中心建档。</p>'
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='vcMemberQuery')$('#vcMatches').innerHTML=vcMemberRows(e.target.value)
+});
+function vcPickMember(key){
+ const v=vcOffers[key];
+ dialog('选择收券会员',`<div class="vc-offer vc-${key}">${vcArt(key)}<div><b>${v.name}</b><small>${v.item} · ${v.stars} 星</small></div></div>
+  <label class="search">${icon('Search',17)}<input type="search" id="vcMemberQuery" placeholder="手机号、尾号、姓名或会员号" aria-label="搜索收券会员" autocomplete="off"></label>
+  <div id="vcMatches">${vcMemberRows('')}</div>`,'vc-search');
+ $('#vcMemberQuery').focus()
+}
+let vcPending=null;
+function vcReview(m,key,code='',asset=null){
+ const offer=vcOffers[key],t=code?ticketBy(code):null;
+ if(!m||!offer||db.closed)return vcChanged();
+ if(code&&(!vcEligible(t)||t.p.stars<offer.stars||t.o.meta?.memberId&&t.o.meta.memberId!==m.id))return vcChanged();
+ if(asset&&vcStatus(asset)!=='可使用')return vcChanged();
+ const time=now(),until=asset?.until||mbMidnight(time,vcDays);
+ vcPending={epoch:db.epoch,shift:db.shift,memberId:m.id,phone:m.phone,key,until,assetId:asset?.id,code,stars:t?.p.stars};
+ const title=asset?'核销兑换券':code?'确认兑换':'赠送兑换券';
+ const note=asset?offer.fulfill:code?`儿童票 ${code} 扣 ${offer.stars} 星，剩余 ${t.p.stars-offer.stars} 星。`:'免费赠送 1 张，直接存入该会员名下。';
+ const back=code&&!t.o.meta?.memberId?choose('重选会员','vcRedeem:'+code+':'+key,'outline'):choose('取消','close','outline');
+ dialog(title,`<div class="vc-offer vc-${key}">${vcArt(key)}<div><b>${offer.name}</b><small>${offer.item}</small></div></div>
+  <div class="vc-recipient"><strong>${esc(m.name)}</strong><span>${m.id}${m.phone?' · 手机尾号 '+esc(m.phone.slice(-4)):''}</span></div>
+  <div class="pair vc-date"><span>${asset?'券号 '+asset.id:'有效期 '+vcDays+' 天'}</span><span>有效至 ${mbDay(until-1)}</span></div>
+  <div class="hint">${icon(code?'Star':'Info',17)}<span>${note}</span></div>
+  <div class="buttonrow">${back}${choose(asset?'确认核销':code?'确认兑换':'确认赠送','vcConfirm','primary',asset?'TicketCheck':'Gift')}</div>`,'vc-confirm')
+}
+function vcChanged(){
+ vcPending=null;hide();render();toast('票、会员资产或班次已变化，请核对后重试')
+}
+// Resolve everything again inside the POS transaction, after any other terminal's commit.
+function vcConfirm(){
+ if(!modal.open||!modal.classList.contains('vc-confirm')||!vcPending)return;
+ const q=vcPending,time=now(),m=db.members.find(a=>a.id===q.memberId),offer=vcOffers[q.key];
+ vcPending=null;
+ if(!m||m.phone!==q.phone||q.epoch!==db.epoch||q.shift!==db.shift||db.closed)return vcChanged();
+ if(q.assetId){
+  const a=m.assets.find(a=>a.id===q.assetId&&a.kind==='voucher'&&a.voucher===q.key);
+  if(!a||a.until!==q.until||vcStatus(a)!=='可使用')return vcChanged();
+  const visit=q.key==='play',title=visit?'儿童游玩券核销 · 60 分钟':'果汁兑换券核销 · 儿童果汁';
+  const o=parkSale({title,amount:0,kind:visit?'memberVisit':'memberDrink',count:visit?1:0,method:'member',
+   meta:{memberId:m.id,assetId:a.id,voucher:q.key}});
+  if(!o)return;
+  if(!visit)cafeAttach(o,{juice:1},{origin:'counter',net:0});
+  a.usedAt=time;a.orderId=o.id;
+  m.events.unshift({time,title:'核销 · '+offer.name,note:visit?offer.item:'吧台取餐号 '+o.food.number,orderId:o.id,assetId:a.id});
+  hide();mbShow(m.id);return receipt(o,true)
+ }
+ if(mbMidnight(time,vcDays)!==q.until)return vcChanged();
+ if(q.code){
+  const t=ticketBy(q.code);
+  if(!vcEligible(t)||t.p.stars!==q.stars||t.p.stars<offer.stars||t.o.meta?.memberId&&t.o.meta.memberId!==m.id)return vcChanged();
+  t.p.stars-=offer.stars;
+  logPlay(t.p,'兑换'+offer.name,'扣除 '+offer.stars+' 星 · 已存入 '+m.id);
+  focusTicket(q.code)
+ }
+ const a=vcGrant(m,q.key,time,q.code);
+ hide();render();
+ if(!q.code)return toast('已赠送'+offer.name+' · '+m.id);
+ dialog('已存入会员资产',`<div class="vc-offer vc-${q.key}">${vcArt(q.key)}<div><b>${offer.name}</b><small>${a.id} · 有效至 ${mbUntil(a)}</small></div></div>
+  <p class="message">${esc(m.name)} · ${m.id}　已扣 ${offer.stars} 星，剩余 ${q.stars-offer.stars} 星。</p>
+  <div class="buttonrow">${choose('继续兑奖','close','outline')}${choose('查看会员资产','vcAccount:'+m.id,'primary','Wallet')}</div>`,'vc-done')
+}
+function vcAction(cmd,x,y){
+ if(cmd==='vcConfirm')return vcConfirm();
+ if(cmd==='vcAccount'){resetMembers();mbId=x;return go('members')}
+ if(db.closed)return vcChanged();
+ if(cmd==='vcRedeem'){
+  const t=ticketBy(x);
+  if(!vcEligible(t)||!vcOffers[y]||t.p.stars<vcOffers[y].stars)return vcChanged();
+  if(t.o.meta?.memberId)return vcReview(db.members.find(m=>m.id===t.o.meta.memberId),y,x);
+  vcPending={key:y,code:x};
+  return vcPickMember(y)
+ }
+ const m=db.members.find(a=>a.id===x);
+ if(!m)return vcChanged();
+ if(cmd==='vcPick'&&modal.open&&modal.classList.contains('vc-search')&&vcPending)return vcReview(m,vcPending.key,vcPending.code);
+ if(cmd==='vcGift')return vcReview(m,y);
+ if(cmd==='vcUse'){
+  const a=m.assets.find(a=>a.id===y&&a.kind==='voucher');
+  if(!a)return vcChanged();
+  return vcReview(m,a.voucher,'',a)
+ }
+}
+
 'use strict';
 const $=s=>document.querySelector(s), root=$('#app'), modal=$('#dialog');
 const choose=(title,fn,style='',ico='',disabled=false)=>`<button type="button" class="${style}" data-action="${fn}" ${disabled?'disabled':''}>${ico?icon(ico,18):''}${title}</button>`;
@@ -14029,6 +14281,7 @@ function orderRecord(o){
  if(o.food)related.push(o.food.number);
  if(extras.length)related.push('另有 '+extras.length+' 笔加点 '+money(extras.reduce((n,a)=>n+a.total,0)));
  if(member&&o.kind!=='cafe')related.push('会员 '+member.id);
+ if(o.meta?.voucher)related.push('券号 '+o.meta.assetId);
  const search=['#'+o.id,name,member?.name,member?.id,channel,kind,r?.id,r?.family,types[o.method],o.specialTitle,
   ...items,...related,...people].join(' ').toLowerCase();
  return {o,r,name,kind,channel,items,related,search,ticketCodes:parent.passes.map(p=>p.code)}
@@ -14736,6 +14989,7 @@ window.addEventListener('hashchange',()=>{
  if(hash==='#desk/cafe')return cafeAction('cfBoard');
  if(hash==='#desk/orders'){view='orders';q='';filter='全部';orderKind=orderKinds[0];try{history.replaceState(null,'',hash)}catch{}}
  if(mode==='#desk'&&code==='venue')ptRoute(subview);
+ if(mode==='#desk'&&['members','prizes'].includes(code))view=code;
  if(terminal==='kiosk'){
   ksLeaveWaiver();
   if(hash.startsWith('#kiosk/sign/'))return ksOpenWaiver(hash.split('/')[2])
@@ -14748,6 +15002,7 @@ function initPark(){
  if(terminal==='desk'&&code==='cafe')view='cafe';
  if(terminal==='desk'&&code==='orders')view='orders';
  if(terminal==='desk'&&code==='venue')ptRoute(game);
+ if(terminal==='desk'&&['members','prizes'].includes(code))view=code;
  guestRoute(code,game);
  if(ticketBy(code))focusTicket(code);if(['0','1','2'].includes(game))ride=+game;
  rememberCodes();if(!getState())persist();else syncFromOther();render();startReceipts();upgradePark();startCafeBridge();
@@ -14874,7 +15129,7 @@ function orderSummary(o){
  if(o.kind){s.lines=[{name:o.specialTitle,n:1,price:o.total}];s.total=s.sub=o.total;s.count=1}
  if(o.food&&!o.kind){
   for(const p of s.lines)if(p.key==='coffee')p.name+='（'+cafeFlavors()[o.food.cart.flavor]+'）'
- }else if(o.food){
+ }else if(o.food&&o.kind!=='memberDrink'){
   s.lines=[...(o.kind==='cafe'?[]:[{name:o.specialTitle,n:1,price:o.total-o.food.amount}]),...cafeLines(o.food)];
   s.count=s.lines.reduce((sum,line)=>sum+line.n,0)
  }
@@ -14901,7 +15156,8 @@ function upgradePark(){
   ptUpdateDestinations();
   ptUpgradeHolds();
   migrateOrderSamples();
-  if(ptSeedVenue()&&((terminal==='desk'&&view==='party')||terminal==='pass'))render();
+  const seeded=ptSeedVenue();
+  if(terminal==='desk'&&view==='members'||seeded&&(terminal==='desk'&&view==='party'||terminal==='pass'))render();
  });
  if(ticketHost){setInterval(readMobileSignatures,1500);readMobileSignatures()}
 }
@@ -15156,6 +15412,7 @@ function freshMembers(){
   }
   seed(k,t+60000,visits);
   if(!i)seed(2,mbMidnight(t,16)+11*3600000,[]);
+  if(i===2)vcGrant(m,'play',mbMidnight(now(),-1)+14*3600000);
   return m
  })
 }
@@ -15168,21 +15425,26 @@ function mbStatus(m,c,t=now()){
  return '可出票'
 }
 function mbUntil(c){return mbDay(c.until-1)}
+function mbFindMembers(query){
+ const key=query.trim().toLowerCase(),digits=mbDigits(key);
+ return db.members.filter(m=>(m.id+' '+m.name).toLowerCase().includes(key)||
+  (digits&&m.phone&&(digits.length===4?m.phone.endsWith(digits):m.phone.includes(digits))))
+}
 function mbAccountList(){
- const key=mbSearch.trim().toLowerCase(),digits=mbDigits(key);
- const found=db.members.filter(m=>(m.id+' '+m.name).toLowerCase().includes(key)||
-  (digits&&m.phone&&(digits.length===4?m.phone.endsWith(digits):m.phone.includes(digits))));
+ const found=mbFindMembers(mbSearch);
  const active=found.find(m=>m.id===mbId)||found[0];
  const rows=found.map(m=>{
+  const count=vcAvailable(m);
   const initials=Array.from(m.name.split(/\s+/).map(w=>Array.from(w)[0]).join('')).slice(0,2).join('').toUpperCase();
   return choose(`<span class="mb-avatar mb-color-${Number(m.id.slice(1))%5}">${esc(initials)}</span>
-   <span class="mb-person"><b>${esc(m.name)}</b><small>${m.id} · ${m.phone?'尾号 '+m.phone.slice(-4):'待补录'}</small></span>
+   <span class="mb-person"><b>${esc(m.name)}${count?`<span class="vc-count" aria-label="可用券 ${count} 张">${icon('Ticket',13)}${count}</span>`:''}</b><small>${m.id} · ${m.phone?'尾号 '+m.phone.slice(-4):'待补录'}</small></span>
    ${active===m?icon('ChevronRight',18):''}`,'mbPick:'+m.id,'mb-row '+(active===m?'mb-current':''))
  }).join('');
  return {active,found:found.length,rows:rows||'<p class="mb-muted">没有匹配的会员</p>'}
 }
 function mbHero(m){
  const joined=mbDay(m.events.at(-1).time);
+ const usable=vcAvailable(m);
  return `<div class="mb-hero">
   <div class="mb-art">${art(6)}</div>
   <div class="mb-identity">${icon('BadgeCheck',18)}会员档案<span>${m.id}</span></div>
@@ -15190,11 +15452,12 @@ function mbHero(m){
   <div class="mb-contact">${icon('Phone',16)}<span>${m.phone?'+1 '+esc(mbDisplayPhone(m.phone)):'未留手机号'}</span>
    ${choose(m.phone?'修改':'补录手机号','mbEditPhone:'+m.id,'mb-phone-edit','Pencil',!!db.closed)}
   </div>
-  <div class="mb-info"><span>${joined} 加入</span><span>名下资产 ${m.assets.length} 项</span></div>
+  <div class="mb-info"><span>${joined} 加入</span><span>名下资产 ${m.assets.length} 项</span>${usable?`<span>可用券 ${usable} 张</span>`:''}</div>
   ${choose('为会员购票','mbSale:'+m.id,'mb-issue','ShoppingBag',!!db.closed)}
  </div>`
 }
 function mbAssetRow(m,c){
+ if(c.kind==='voucher')return vcAssetRow(m,c);
  const k=c.planIndex,p=mbPlans()[k],state=mbStatus(m,c),ok=state==='可出票',used=state==='今日已兑';
  const target=m.id+':'+c.id;
  const right=ok?choose(k?'领取今日票':'扣 1 次出票','mbUse:'+target,'primary mb-get','TicketCheck',!!db.closed):
@@ -15216,10 +15479,11 @@ function mbLedger(m,limit,assetId){
 }
 function mbDetail(m){
  if(!m)return `<div class="whitecard mb-nomatch">${empty('Search','未找到会员','请核对手机号、昵称或会员号，也可以新增会员。')}${choose('清除搜索','mbClear','outline')}</div>`;
+ const assets=[...m.assets.filter(a=>a.kind==='voucher').reverse(),...m.assets.filter(a=>a.kind!=='voucher')];
  return `${mbHero(m)}
   <div class="whitecard mb-assets">
    <div class="pair"><h3>会员资产</h3>${choose('添加资产','mbAdd:'+m.id,'link','Plus',!!db.closed)}</div>
-   ${m.assets.length?m.assets.map(c=>mbAssetRow(m,c)).join(''):`<div class="mb-none">${icon('Wallet',25)}<div><b>暂未持有资产</b><small>可直接为会员购票，消费记录会保存在这份档案里。</small></div></div>`}
+   ${assets.length?assets.map(c=>mbAssetRow(m,c)).join(''):`<div class="mb-none">${icon('Wallet',25)}<div><b>暂未持有资产</b><small>可添加会员卡或赠送兑换券，也可以直接购票。</small></div></div>`}
   </div>
   <div class="whitecard mb-history">
    <div class="pair"><h3>近期记录</h3>${choose('查看全部','mbLog:'+m.id,'link','History')}</div>
@@ -15236,10 +15500,13 @@ function mbCatalog(m){
   </button>`
  }).join('');
  dialog('添加资产',`<div class="mb-owner">${icon('BadgeCheck',19)}<b>${esc(m.name)}</b> ${m.id}</div>
-  <div class="mb-options">${choices}</div>
-  <p class="small">购买后自动绑定到此会员。月卡与年卡共享每日 1 张的额度。</p>`,'mb-catalog')
+  ${vcGiftOptions(m)}
+  <h3>购买会员卡</h3><div class="mb-options">${choices}</div>
+  <p class="small">月卡与年卡共享每日 1 张的额度。使用兑换券不占用会员卡额度。</p>`,'mb-catalog')
 }
 function membersView(){
+ // A direct link may reach this screen before upgradePark migrates older plans.
+ if(!db.members?.every(m=>Array.isArray(m.assets)))return '<div class="mb-wrap" role="status">正在载入会员资产…</div>';
  const data=mbAccountList();
  return `<div class="mb-wrap">
   <div class="ptop"><div><div class="eyebrow">SUNNY BAY　/　MEMBERS</div><h1>会员中心</h1></div>
@@ -15348,6 +15615,7 @@ function mbSavePhone(m){
 }
 function mbConfirm(m,ref,visit,commit){
  const old=m.assets.find(a=>a.id===ref);
+ if(old?.kind==='voucher')return;
  if(!old&&(visit||!/^[012]$/.test(ref)))return;
  const k=old?old.planIndex:Number(ref),p=mbPlans()[k],time=now();
  const assetId=old?.id||mbAssetId(m);
@@ -15494,6 +15762,7 @@ function cafeReceiptInfo(o){
  if(o.refunded)return '';
  const f=o.food,extra=cafeExtras(o),deposit=cafeDeposit(o);
  if(!f&&!extra.length&&!deposit)return '';
+ if(o.kind==='memberDrink')return `<div class="rolltokens"><b>吧台取餐号 ${f.number} · 已用券兑换</b></div>`;
  if(o.kind==='cafe')return `<div class="rolltokens"><b>原单 #${f.parentId}　·　取餐号 ${f.number}</b><p>仅收餐费 · 扫原小票查进度</p></div>`;
  return `<div class="rolltokens">${f?.room?`<b>${f.origin==='partyExtra'?'追加配餐':'配餐'} ${f.number} · ${esc(f.time)} 送至${esc(f.room)}</b>`:f?`<b>吧台取餐号 ${f.number} · 餐费已含在本单</b>`:''}
  ${deposit?`<div class="pair"><span>此前已付定金</span><b>${money(deposit)}</b></div>
@@ -16957,7 +17226,7 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
  function detail(o){
   const f=o.food,party=!!f.room,stage=f.stage,basket=f.cart,complete=stage===3;
   const extra=f.origin==='partyExtra',reservation=party&&db.parties.find(r=>r.id===o.meta.partyId);
-  const title=party?partyDestination(f):f.origin==='counter'?'前台点餐 · 吧台自取':'家庭加点 · 吧台自取';
+  const title=party?partyDestination(f):o.kind==='memberDrink'?'会员用券 · 吧台自取':f.origin==='counter'?'前台点餐 · 吧台自取':'家庭加点 · 吧台自取';
   const sub=party?[sourceLabel(o),esc(o.meta.partyId),reservation&&esc(reservation.family),extra&&'追加配餐 · 原单 #'+o.meta.baseOrder].filter(Boolean).join(' · '):
    (f.origin==='counter'?'订单 #':'票单 #')+f.parentId+' · '+(f.origin==='guest'?'家长手机':'前台')+'下单';
   const next=party?['开始备餐','备餐完成','确认送达']:['开始制作','完成制作并叫号','确认已取餐'];
@@ -16966,7 +17235,7 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
   ]:party?[
    '请按约定送达时间安排备餐。','正在备餐，请按人数核对餐品。','餐品已备齐，请送至'+esc(f.room)+'。','餐品已送达'+esc(f.room)+'。'
   ]:[
-   '餐费已付，请按制作清单接单。','正在制作，请按取餐号交付。',esc(f.number)+' 已出餐，请核对取餐号后交付。','取餐完成，本单餐品已交付。'
+   o.kind==='memberDrink'?'果汁券已核销，按清单制作即可。':'餐费已付，请按制作清单接单。','正在制作，请按取餐号交付。',esc(f.number)+' 已出餐，请核对取餐号后交付。','取餐完成，本单餐品已交付。'
   ];
   return `<div class="cf-panel cf-detail" aria-live="polite">
    <div class="pair"><h2>${icon('ChefHat',25)}制作清单</h2>${tag(f)}</div>
@@ -16974,7 +17243,7 @@ const {cafeView,cafeAction,resetCafeDesk}=(()=>{
     <div><small>${party?f.time==='尽快'?'送达要求':'约定送达':'取餐号'}</small><strong>${esc(party?f.time:f.number)}</strong></div>
     <div><b>${title}</b><small>${sub}</small></div>
    </div>
-   <div class="pair cf-paid"><b>餐费已付 ${money(f.amount)}</b>${choose('订单 #'+o.id,'detail:'+o.id,'link','ReceiptText')}</div>
+   <div class="pair cf-paid"><b>${o.kind==='memberDrink'?'会员券已核销':'餐费已付 '+money(f.amount)}</b>${choose('订单 #'+o.id,'detail:'+o.id,'link','ReceiptText')}</div>
    ${dishes(basket).map(([key,item])=>`<div class="cf-dish">${thumb(key,item)}
     <span>${item.zone}</span><div><b>${item.name}</b><small>${size(key,basket)}</small></div>
     <strong>× ${basket[key]}</strong></div>`).join('')}
@@ -17155,13 +17424,13 @@ function receipt(o,paid=false,onlyGuest=false,openCafe=false){
  const cta=`<div class="rcpActions">
  ${!paid&&!o.refunded&&!o.kind&&!o.food&&!cafeExtras(o).length?choose('整单退款','refund:'+o.id,'rcpText'):paid?choose(o.kind?'完成':'继续收银','close','rcpText'):''}
  ${original?choose('原单 #'+original,'detail:'+original,'outline','Ticket'):''}
- ${o.kind==='cafe'?choose('吧台出餐','cfBoard:'+o.id,'outline','ChefHat'):''}
+ ${o.kind==='cafe'||o.kind==='memberDrink'?choose('吧台出餐','cfBoard:'+o.id,'outline','ChefHat'):''}
  ${cafeCanOrder(o)?choose('代客点餐','cfOpen:'+o.id,'outline dining-add','Coffee'):''}
  ${valid?choose('另打个人票','slips:'+o.id,'outline','Ticket'):''}
  ${valid?choose('查看电子票','wallet:'+o.id,'outline','Smartphone'):''}
  ${!o.refunded&&(o.passes.length||o.tokens)?choose('验票与发币','serve:'+o.id,'outline','ScanLine'):''}
  ${choose('打印小票','print:'+o.id,'primary','Printer')}</div>`;
- const success=o.kind==='memberVisit'?'会员权益出票成功':o.kind==='partyExtra'&&!o.total?'补票成功':o.kind==='cafe'?'餐费已收 · '+o.food.number:'收款成功';
+ const success=o.meta?.voucher?(o.food?'已核销 · 取餐号 '+o.food.number:'已核销 · 儿童票已出'):o.kind==='memberVisit'?'会员权益出票成功':o.kind==='partyExtra'&&!o.total?'补票成功':o.kind==='cafe'?'餐费已收 · '+o.food.number:'收款成功';
  const head=onlyGuest?(openCafe?'餐饮加点 · #'+o.id:'我的电子票'):(paid?success:(o.kind==='cafe'?'餐单 #':'订单 #')+o.id);
  const memberRef=!onlyGuest&&o.meta?.memberId?`<small class="mb-order-ref">会员 ${esc(o.meta.memberId)}${o.meta.assetId?'　·　资产 '+esc(o.meta.assetId):''}</small>`:'';
  dialog(head+memberRef,`${!onlyGuest?`<div class="rcpSummary">${paid?icon('CircleCheck',22):''}<strong>${money(o.total)}</strong>${badge(o)}<span>${receiptSummaryNote(o)}</span></div>`:''}
@@ -17317,10 +17586,10 @@ function prizeView(){
  <div class="ptop"><div><div class="eyebrow">SUNNY BAY　/　REWARDS</div><h1>星星兑奖台</h1></div>${choose('去玩星际投篮','visit:2','primary','Gamepad2')}</div>
  <div class="stationgrid"><div class="whitecard scanpanel">
  <div class="pair"><h3>选择儿童票</h3>${choose('查看电子票','mode:pass','link','QrCode')}</div>${ticketSelect(t)}
- <div class="bigstar">${icon('Star',36)}<b>${p.stars}</b> 星可用</div>${scanTools()}
- </div><div class="whitecard gifts"><h2>选择奖品</h2>
+ ${vcBalance(t)}${scanTools()}
+ </div><div class="whitecard gifts"><div class="pair"><h2>实物奖品</h2><small>离场前兑换</small></div>
  ${gifts.map(([n,c,id],j)=>`<div class="giftline"><div class="passtile c${j}">${art(id)}</div><div><b>${n}</b><small>库存 ${db.stock[j]} 件</small></div>${choose(c+' 星兑换','redeem:'+p.code+':'+j,'primary','Gift',p.stars<c||!db.stock[j]||!p.start||!!p.end||!!o.refunded)}</div>`).join('')}
- <p class="small">每投中 1 球获得 10 星。请在离场前兑换。</p></div></div>
+ ${vcPrizeOptions(t)}</div></div>
  <div class="whitecard stationlog"><h3>${esc(guestName(o,p))} · 最近动态</h3>${historyRows(p)}</div>
  </div></div>`
 }
@@ -17338,6 +17607,7 @@ function parkAction(cmd,x,y){
  case 'pop':{
   const fragment=terminal==='kiosk'?(ksWaiver?'#kiosk/sign/'+ksWaiver.station:'#kiosk'):
    terminal==='pass'&&gsBookingFragment()?gsBookingFragment():
+   terminal==='desk'&&['members','prizes'].includes(view)?'#desk/'+view:
    terminal==='desk'&&view==='orders'?'#desk/orders':terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue'+(ptView==='day'?'':'/'+ptView):'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
   window.open(location.href.split('#')[0]+fragment,'_blank','noopener');break
  }
@@ -17623,6 +17893,7 @@ function action(a){
  if(cmd.startsWith('ksW'))return ksWaiverAction(cmd,x);
  if(cmd.startsWith('cf'))return cafeAction(cmd,x,y);
  if(cmd.startsWith('mb'))return membersAction(cmd,x,y);
+ if(cmd.startsWith('vc'))return vcAction(cmd,x,y);
  if(cmd.startsWith('pt'))return partyAction(cmd,x,y);
  if(cmd.startsWith('wv'))return waiverAction(cmd,x,y);
  switch(cmd){
