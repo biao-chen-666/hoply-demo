@@ -1005,7 +1005,7 @@ dialog.mb-log{width:min(710px,96vw)}
 .pc-heading h2{font-size:19px}
 .pc-legend{gap:8px 19px;color:#565d74;font-size:13px;flex-wrap:wrap}
 .pc-legend span{gap:6px}
-.pc-legend i,.pc-data i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--chip)}
+.pc-legend i,.pc-data>button i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--chip)}
 .pc-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(var(--weeks),minmax(max-content,1fr));min-height:clamp(475px,calc(100dvh - 254px),850px)}
 .pc-week,.pc-day{border-top:1px solid var(--line);border-right:1px solid var(--line)}
 .pc-month>:nth-child(7n){border-right:none}
@@ -1030,10 +1030,10 @@ dialog.mb-log{width:min(710px,96vw)}
 .pc-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#f7f7fd;border-radius:13px;padding:15px 0}
 .pc-metrics>div{padding:0 min(1.7vw,25px);border-right:1px solid #e4e5ef}
 .pc-metrics>div:last-child{border:none}
-.pc-metrics span,.pc-stats p{font-size:13px;color:var(--dim)}
+.pc-metrics span,.pc-stats>p{font-size:13px;color:var(--dim)}
 .pc-metrics b{display:block;margin-top:4px;font-size:clamp(19px,2vw,29px);overflow-wrap:anywhere;line-height:1.3}
 .pc-metrics>div:nth-child(4){color:#007e6b}.pc-metrics>div:last-child{color:var(--p2)}
-.pc-stats p{margin:10px 0 20px}
+.pc-stats>p{margin:10px 0 20px}
 .pc-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pt-gap);margin-bottom:22px}
 .pc-bars{padding:16px 20px;border:1px solid var(--line);border-radius:13px}
 .pc-bar{display:grid;grid-template-columns:103px minmax(0,1fr) auto;align-items:center;gap:14px;font-size:14px;margin-top:12px}
@@ -1041,26 +1041,26 @@ dialog.mb-log{width:min(710px,96vw)}
 .pc-bar i{height:100%;display:block;border-radius:8px;background:var(--chip)}
 .pc-bar b{min-width:34px;text-align:right}
 .pc-data{margin-top:9px}
-.pc-data button{width:100%;display:grid;grid-template-columns:1.2fr 1.35fr 1.2fr .65fr 1fr 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);text-align:left;font-size:14px;padding:12px;border-radius:0;font-weight:500}
-.pc-data button>span:first-child{display:flex;align-items:center;gap:8px}
-.pc-data strong{overflow-wrap:anywhere}
-.pc-data b{text-align:right}.pc-data small{text-align:right;font-size:13px;margin:0}
-.pc-data svg{color:var(--dim)}
+.pc-data>button{width:100%;display:grid;grid-template-columns:1.2fr 1.35fr 1.2fr .65fr 1fr 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--line);text-align:left;font-size:14px;padding:12px;border-radius:0;font-weight:500}
+.pc-data>button>span:first-child{display:flex;align-items:center;gap:8px}
+.pc-data>button strong{overflow-wrap:anywhere}
+.pc-data>button b{text-align:right}.pc-data>button small{text-align:right;font-size:13px;margin:0}
+.pc-data>button svg{color:var(--dim)}
 @container (max-width:920px){
  .pt-controls,.pc-switch{gap:6px}.pt-controls .outline{padding-inline:10px}
  .pc-segment button{padding-inline:9px}.pc-segment button svg{display:none}
  .pc-metrics b{font-size:19px}.pc-metrics>div{padding-inline:10px}
- .pc-data button{font-size:13px;gap:7px;padding:11px 5px}
+ .pc-data>button{font-size:13px;gap:7px;padding:11px 5px}
 }
 @container (max-width:710px){
  .pt-top{flex-wrap:wrap}.pt-controls{width:100%;justify-content:space-between}
  .pc-heading{padding:14px}.pc-heading h2{font-size:17px}.pc-legend{font-size:12px;column-gap:12px}
  .pc-cell{padding:4px}.pc-cell small{font-size:11px}
  .pc-day{padding-inline:3px}.pc-event{padding:2px 3px}
- .pc-charts{grid-template-columns:1fr}.pc-data button{grid-template-columns:1.1fr 1fr 1fr;gap:4px}
- .pc-data button>:nth-child(3){grid-row:2;grid-column:1}
- .pc-data button>:nth-child(4){grid-row:2;grid-column:2}
- .pc-data button svg{display:none}
+ .pc-charts{grid-template-columns:1fr}.pc-data>button{grid-template-columns:1.1fr 1fr 1fr;gap:4px}
+ .pc-data>button>:nth-child(3){grid-row:2;grid-column:1}
+ .pc-data>button>:nth-child(4){grid-row:2;grid-column:2}
+ .pc-data>button svg{display:none}
  .pc-metrics{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:14px}
  .pc-metrics>div{grid-column:span 2}.pc-metrics>div:nth-child(-n+2){grid-column:span 3}
  .pc-metrics>div:nth-child(2){border:none}.pc-metrics b{font-size:17px}
@@ -1082,11 +1082,11 @@ dialog.mb-log{width:min(710px,96vw)}
  .pc-stats .pc-heading{gap:8px}.pc-stats .pc-heading h2{font-size:16px}
  .pc-stats .pc-segment button{padding-inline:9px;font-size:13px;height:30px}
  .pc-metrics>div{padding-inline:6px}.pc-metrics b{font-size:clamp(13px,4cqw,17px)}
- .pc-stats p,.pc-metrics span{font-size:12px}
+ .pc-stats>p,.pc-metrics span{font-size:12px}
  .pc-bars{padding:13px}.pc-bar{gap:8px;font-size:13px;grid-template-columns:95px minmax(0,1fr) auto}
- .pc-data button{grid-template-columns:1.3fr 1fr 1.2fr;font-size:12px;padding-inline:1px}
- .pc-data button>span:first-child{gap:4px}
- .pc-data small{font-size:11px}
+ .pc-data>button{grid-template-columns:1.3fr 1fr 1.2fr;font-size:12px;padding-inline:1px}
+ .pc-data>button>span:first-child{gap:4px}
+ .pc-data>button small{font-size:11px}
 }
 @container (max-width:365px){
  .pt-top h1{font-size:19px}.pt-top{gap:7px}.pc-date .iconbtn{width:24px}
@@ -1450,21 +1450,14 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
 .v-entry[data-state] .pt-status,.pt-slot .pt-status[data-state]{background:var(--wash);color:var(--text)}
 .v-entry .v-hold-note{display:flex;align-items:center;gap:4px;color:var(--text);margin-top:2px}
 .v-entry:is([data-state=expired],[data-state=cancelled]) .v-owner{color:var(--text)}
-.pc-event small{font-size:11px;white-space:nowrap;color:inherit;margin:0;font-weight:500}
 .pc-stats>h3 small{display:inline;margin:0 0 0 10px;font-weight:500;color:#914907;font-size:12px}
-.pc-data button[data-state]>small{color:var(--text);font-weight:600;line-height:1.45}
-.pc-data button[data-state]>small span{display:block;font-weight:400;color:var(--dim);font-size:12px}
-@container (min-width:900px){
- .pc-event{display:flex;justify-content:space-between;gap:5px}
-}
-@container (max-width:899.98px){
- .pc-event small{display:none}
-}
+.pc-data>button[data-state]>small{color:var(--text);font-weight:600;line-height:1.45}
+.pc-data>button[data-state]>small span{display:block;font-weight:400;color:var(--dim);font-size:12px}
 @container (min-width:711px){
- .pc-data button{grid-template-columns:1.15fr 1.2fr 1.05fr .55fr 1fr 1.4fr auto}
+ .pc-data>button{grid-template-columns:1.15fr 1.2fr 1.05fr .55fr 1fr 1.4fr auto}
 }
 @container (max-width:510px){
- .pc-data button[data-state]>small span{font-size:11px}
+ .pc-data>button[data-state]>small span{font-size:11px}
  .pc-stats>h3 small{margin-left:6px;font-size:11px}
 }
 /* Shared guest navigation and service pages. */
@@ -1826,6 +1819,86 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
  .vd-slot .pt-time{font-size:12px}
  .vd-scope button{font-size:12px;padding-inline:7px;gap:4px}
  .vd-ledger .pt-status{font-size:11px;padding:4px 6px}
+}
+/* Calendar and selected day's agenda share the available screen height. */
+.pt-wrap{container-name:venue}
+.va-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(364px,34%,446px);gap:16px;--calendar-height:clamp(550px,100dvh - 210px,900px)}
+.va-layout>.pc-panel{min-width:0}
+.va-layout>.pc-panel:first-child{display:flex;flex-direction:column;container-type:inline-size}
+.va-layout .pc-heading,.va-head{min-height:61px;padding:13px 17px}
+.va-layout .pc-month{flex:1;min-height:auto}
+.va-layout .pc-legend{gap:6px 13px;font-size:12px}
+.va-layout .pc-day{padding:32px 4px 4px;min-height:77px}
+.va-layout .pc-cell{padding:4px}
+.va-layout .pc-event{font-size:12px;padding:3px 4px;line-height:1.3}
+.va-layout .pc-event[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--chip)}
+.va-layout .pc-more{font-size:11px;line-height:1.3;padding:3px 1px 0;text-align:center}
+.va-head,.va-group h3,.va-bar{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.va-head{border-bottom:1px solid var(--line)}
+.va-head h2{font-size:18px}
+.va-head span{font-weight:600;font-size:13px;color:var(--p2);background:var(--lav);border-radius:20px;padding:4px 10px}
+.va-agenda{display:flex;flex-direction:column;height:var(--calendar-height);min-height:100%}
+.va-list{flex:1;min-height:0;overflow:auto;padding:0 10px 10px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#d1d1e4 transparent}
+.va-group h3{justify-content:flex-start;color:#565d74;font-size:14px;font-variant-numeric:tabular-nums;padding:10px 8px}
+.va-group h3 small{margin:0 0 0 auto;font-size:12px;font-weight:600;color:#007868}
+.va-group h3 small[data-load=low]{color:#9a5408}
+.va-group h3 small[data-load=full]{color:#b63352}
+.va-group h3 small[data-load=private]{color:var(--p2)}
+.va-group+.va-group{border-top:1px solid var(--line);margin-top:6px}
+.va-group .vd-row{padding:8px 6px;gap:6px}
+.va-group .vd-row+.vd-row{margin-top:2px}
+.va-group .v-owner{padding-left:8px}
+.va-group .vd-row>svg{flex:none}
+.va-group .vd-row:hover,.va-group .vd-row[aria-expanded=true],.pc-data>button[aria-expanded=true]{background:#f5f3ff}
+.va-group .vd-row[aria-expanded=true] .v-owner b{color:var(--p2)}
+:is(.va-group,.pc-data)>button[aria-expanded=true]>svg{transform:rotate(90deg);color:var(--p2)}
+.va-empty{display:grid;justify-items:center;align-content:center;gap:11px;min-height:180px;height:68%;color:var(--dim);font-size:14px}
+.va-empty svg{color:#9898b2}
+.va-expanded{container-type:inline-size;max-width:700px;margin:0 auto 10px;--pt-gap:11px}
+.va-bar{justify-content:flex-end}
+.va-collapse{padding:6px 8px;font-size:12px;color:var(--p2);gap:4px}
+.va-expanded .pt-detail{border-radius:14px;padding:16px;box-shadow:none}
+@container(max-width:580px){
+ .va-expanded .pt-detail{padding:12px;--pt-gap:10px}
+ .va-expanded .pt-hero{min-height:0;padding:9px 10px}
+ .va-expanded .pt-hero .art,.va-expanded .pt-food-offer span{display:none}
+ .va-expanded .pt-book-cap,.va-expanded .pt-family,.va-expanded .pt-meta{flex-wrap:wrap;gap:6px}
+ .va-expanded .pt-book-cap h2,.va-expanded .pt-hero h2{font-size:17px}
+ .va-expanded .pt-book-cap b,.va-expanded .pt-meta,.va-expanded .pt-hero p{font-size:12px}
+ .va-expanded .pt-edit{font-size:13px;padding-inline:9px}
+ .va-expanded .pt-cta.primary{font-size:14px;min-height:44px;white-space:normal}
+ .va-expanded .pt-note{font-size:12px}
+}
+@container(max-width:710px){
+ .va-layout .pc-event time{display:none}
+ .va-layout .pc-legend{column-gap:10px}
+ .va-layout .pc-heading,.va-head{gap:8px;padding:11px 13px;min-height:50px}
+ .va-layout .pc-cell .pc-dots{display:none}
+ .va-layout .pc-cell small{font-size:11px}
+}
+@container venue (max-width:950px){
+ .pt-top{flex-wrap:wrap}
+ .va-layout{gap:12px;grid-template-columns:minmax(0,1fr) 350px}
+}
+@container venue (max-width:780px){
+ .va-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .va-agenda{min-height:0;height:auto}
+ .va-list{overflow:visible;scrollbar-gutter:auto}
+ .va-layout .pc-day{padding:0;min-height:55px}
+ .va-layout .pc-event,.va-layout .pc-more{display:none}
+ .va-layout .pc-cell{padding:3px 0;flex-direction:column;align-items:center;justify-content:flex-start}
+ .va-layout .pc-cell .pc-dots{display:flex;gap:3px;margin:3px 0 0}
+ .va-layout .pc-dots i{width:6px;height:6px;border-radius:50%;background:var(--chip)}
+ .va-layout .pc-cell small{margin:0;line-height:1.15}
+}
+@container(max-width:510px){
+ .va-layout .pc-legend{gap:4px 8px;font-size:11px}
+ .va-layout .pc-legend span{gap:4px}
+ .va-head h2{font-size:16px}
+ .va-list{padding:0 6px 7px}
+ .va-group .vd-row{padding:7px 4px}
+ .pc-switch .outline{padding-inline:8px;white-space:nowrap;font-size:13px}
+ .pc-switch .pc-segment button{font-size:13px}
 }
 </style></head><body><main id="app"></main><dialog id="dialog"></dialog><div id="toaster" role="status"></div><div id="paper"></div><!-- ISC License
 
@@ -13660,9 +13733,11 @@ function deskNav(){
 }
 function render(){
  ptWatchHolds();
+ const calendarPosition=terminal==='desk'&&view==='party'&&ptView!=='day'?ptCalendarPosition():null;
  if(terminal!=='desk'){root.innerHTML=terminalBar()+`<section class="terminal-body ${terminal}">${terminalScreen()}</section>`;return}
  root.innerHTML=terminalBar()+`<div class="shell"><aside><nav aria-label="前台业务">${deskNav()}</nav><div class="cashier"><div class="avatar">M</div><small>Mia</small></div></aside>
  <div class="work"><section class="screen ${view}">${({sale:sales,cafe:cafeView,members:membersView,party:partyView,waivers:waiverView,gate:gateView,orders:orderView,prizes:prizeView,shift:shiftView})[view]()}</section></div></div>`;
+ if(calendarPosition)ptRestorePosition(calendarPosition);
  save()
 }
 function go(k){setMode('desk');orderKind=orderKinds[0];if(k==='waivers'){waiverTab='待签署';waiverQuery=''}view=k;entry='';filter='全部';mobileCart=false;selected=0;q='';category=0;hide();render()}
@@ -14656,10 +14731,11 @@ function syncFromOther(){
 window.addEventListener('storage',ev=>{if(ev.key===storeKey)syncFromOther()});
 window.addEventListener('hashchange',()=>{
  const hash=location.hash;setMode(readMode());
- guestRoute(...hash.split('/').slice(1));
+ const [mode,code,subview]=hash.split('/');
+ guestRoute(code,subview);
  if(hash==='#desk/cafe')return cafeAction('cfBoard');
  if(hash==='#desk/orders'){view='orders';q='';filter='全部';orderKind=orderKinds[0];try{history.replaceState(null,'',hash)}catch{}}
- if(hash==='#desk/venue')view='party';
+ if(mode==='#desk'&&code==='venue')ptRoute(subview);
  if(terminal==='kiosk'){
   ksLeaveWaiver();
   if(hash.startsWith('#kiosk/sign/'))return ksOpenWaiver(hash.split('/')[2])
@@ -14671,7 +14747,7 @@ function initPark(){
  const [,code,game]=location.hash.split('/');
  if(terminal==='desk'&&code==='cafe')view='cafe';
  if(terminal==='desk'&&code==='orders')view='orders';
- if(terminal==='desk'&&code==='venue')view='party';
+ if(terminal==='desk'&&code==='venue')ptRoute(game);
  guestRoute(code,game);
  if(ticketBy(code))focusTicket(code);if(['0','1','2'].includes(game))ride=+game;
  rememberCodes();if(!getState())persist();else syncFromOther();render();startReceipts();upgradePark();startCafeBridge();
@@ -15618,8 +15694,8 @@ function ptCalendarControls(){
   `<input type="date" id="pt-date" aria-label="预约日期" min="2000-01-01" max="2099-12-31" value="${ptDay}">`;
  return `<div class="pt-controls">
   <div class="pc-date">${tool('ChevronLeft',monthly?'上个月':'前一天','ptPrev')}${date}${tool('ChevronRight',monthly?'下个月':'后一天','ptNext')}</div>
-  <div class="pc-switch">${choose('今天','ptToday','outline')}
-  ${ptSegment('预约视图','ptView',[['day','日视图','CalendarClock'],['month','月视图','CalendarDays'],['stats','统计','BarChart3']],ptView)}</div>
+  <div class="pc-switch">${ptDay!==ptDateKey()?choose('回到今天','ptToday','outline'):''}
+  ${ptSegment('预约视图','ptView',[['day','预约列表','ClipboardList'],['month','月视图','CalendarDays'],['stats','统计','BarChart3']],ptView)}</div>
  </div>`
 }
 function ptBookings(key){
@@ -15635,9 +15711,9 @@ function ptHoldNote(r){
  return ptIsHold(r)?'保留至 '+ptDeadline(r):''
 }
 function ptEvent(r){
- const name=ptSlots[r.slot].slice(0,5)+' '+esc(r.family);
+ const time=ptSlots[r.slot].slice(0,5),name=time+' '+esc(r.family);
  const title=[name,ptName(r),ptVenue(r),r.kids+' 人',ptStatusLabel(r),ptHoldNote(r)].filter(Boolean).join(' · ');
- return `<button class="pc-event" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}" title="${title}" aria-label="${title}"><span>${name}</span><small>${ptStatusLabel(r)}</small></button>`
+ return `<button class="pc-event" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}" title="${title}" aria-label="${title}" aria-expanded="${ptExpanded===r.id}"><span><time>${time} </time>${esc(r.family)}</span></button>`
 }
 function ptMonthGrid(){
  const month=ptDay.slice(0,7),first=month+'-01',today=ptDateKey();
@@ -15689,12 +15765,12 @@ function ptReport(){
   <p>按到店日期汇总已付定金和已结清的预约，含历史定金。交班金额按实际收款班次计算。</p>
   <div class="pc-charts">${bars('预约类型',modes)}${bars('场次分布',times)}</div>
   <h3>预约明细${holds?`<small>含 ${holds} 笔暂留或待付预约</small>`:''}</h3>
-  <div class="pc-data">${all.map(r=>`<button type="button" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}">
+  <div class="pc-data">${all.map(r=>`<button type="button" aria-expanded="${r.id===ptExpanded}" data-state="${ptStatus(r)}" data-action="ptJump:${r.day}:${r.id}">
     <span><i></i>${r.day.slice(5).replace('-','/')}　${ptSlots[r.slot].slice(0,5)}</span>
     <strong>${esc(r.family)}</strong><span>${ptName(r)}</span><span>${r.kids} 人</span>
     <b>${ptIsReleased(r)?'—':money(ptTotal(r))}</b>
     <small>${ptStatusLabel(r)}${ptStatus(r)==='confirmed'?`<span>待收 ${money(ptTotal(r)-r.deposit)}</span>`:ptIsHold(r)?`<span>${ptHoldNote(r)}</span>`:''}</small>${icon('ChevronRight',16)}
-   </button>`).join('')||'<p>所选日期内暂无预约</p>'}</div>
+   </button>${ptInlineDetail(r)}`).join('')||'<p>所选日期内暂无预约</p>'}</div>
  </div>`
 }
 function ptSpaceNote(slot,key){
@@ -15823,15 +15899,16 @@ function ptSlotNotice(s,past){
  if(s.used&&!ptModes.standard.spaces.some(k=>!s.taken(k)))return '派对桌已订完，剩余名额可用于普通团体或空闲派对房。';
  return '每桌、每间房只接待一组，共用 '+limit+' 个游玩名额。'
 }
-function ptDayEntry(a,r){
+function ptDayEntry(a,r,inline=false){
  const held=ptIsHold(a),released=ptIsReleased(a),paid=!!a.balanceOrder,state=ptStatus(a);
  const food=paid?orderBy(a.balanceOrder)?.food:a.foodDraft;
  const meal=!released&&ptFoodAmount(food)?`<em>${icon('Utensils',12)}${esc(food.time)}</em>`:'';
  const cash=released?'名额已释放':held?fmt(a.expiresAt)+' 到期':paid?'实收 '+money(ptTotal(a)):'尾款 '+money(ptTotal(a)-a.deposit);
  const reference=ptIsBirthday(a)?ptVenue(a):a.mode==='private'?'整馆独享':'公共游乐区';
  const detail=ptIsBirthday(a)?ptPlans[a.plan][0]:ptName(a);
- return `<button type="button" class="v-entry vd-row" data-state="${state}" data-action="ptOpen:${a.id}" aria-pressed="${a===r}">
-   <span class="v-entry-time">${ptSlots[a.slot].slice(0,5)}<small>${a.id}</small></span>
+ const active=a===r;
+ return `<button type="button" class="v-entry vd-row" data-state="${state}" data-action="ptOpen:${a.id}" ${inline?'aria-expanded':'aria-pressed'}="${active}">
+   ${inline?'':`<span class="v-entry-time">${ptSlots[a.slot].slice(0,5)}<small>${a.id}</small></span>`}
    <span class="v-owner"><b>${esc(a.family)} · ${a.kids} 人${meal}</b><small>${reference} · ${detail}</small></span>
    <span class="vd-ledger"><span class="pt-status">${ptStatusLabel(a)}</span><small>${cash}</small></span>${icon('ChevronRight',16)}
  </button>`
@@ -15853,6 +15930,73 @@ function ptAgenda(){
   </div>
   <div class="v-entries" aria-label="预约记录">${entries||'<p class="pt-note">暂无预约记录</p>'}</div>
  </div>`
+}
+
+// Keep the selected day and the open booking independent of the calendar view.
+function ptRoute(mode){
+ view='party';
+ ptView=['month','stats'].includes(mode)?mode:'day';
+ ptExpanded=''
+}
+function ptShowInline(day,id){
+ if(id&&id===ptExpanded){ptExpanded='';return render()}
+ ptExpanded=id||'';
+ ptCreating=false;
+ ptChooseDay(day,id)
+}
+function ptInlineDetail(r){
+ if(r.id!==ptExpanded)return '';
+ return `<div class="va-expanded">
+  <div class="va-bar">${choose('收起详情','ptCollapse','va-collapse','ChevronUp')}</div>
+  ${ptDetail(r)}
+ </div>`
+}
+function ptMonthLayout(){
+ const rows=ptBookings(ptDay),open=rows.find(a=>a.id===ptExpanded);
+ const groups=ptSlots.map((time,i)=>{
+  const bookings=rows.filter(a=>a.slot===i);
+  if(!bookings.length)return '';
+  const slot=ptSlotFacts(i);
+  return `<section class="va-group">
+   <h3>${icon('Clock3',15)}${time}<small data-load="${slot.tone}">${ptDay<ptDateKey()?'已结束':slot.status}</small></h3>
+   ${bookings.map(a=>ptDayEntry(a,open,true)+ptInlineDetail(a)).join('')}
+  </section>`
+ }).join('');
+ return `<div class="va-layout">
+  ${ptMonthGrid()}
+  <section class="pc-panel va-agenda" aria-label="当日预约">
+   <div class="va-head" aria-live="polite"><h2>${ptDayLabel(ptDay)}</h2><span>${rows.length} 笔预约</span></div>
+   <div class="va-list">${groups||`<div class="va-empty">${icon('CalendarDays',32)}当天暂无预约</div>`}</div>
+  </section>
+ </div>`
+}
+// Rendering replaces the screen, including both scroll containers. Anchor the
+// clicked row if a different booking above it was expanded before this render.
+function ptCalendarPosition(){
+ const wrap=$('.screen.party .pt-wrap');
+ if(!wrap||wrap.dataset.ptView!==ptView)return ptExpanded?{top:0,listTop:0,opening:true}:null;
+ const list=wrap.querySelector('.va-list'),sameDay=wrap.dataset.ptDay===ptDay;
+ const row=ptExpanded&&wrap.querySelector(ptView==='month'?
+  `.va-list [data-action="ptOpen:${ptExpanded}"]`:`.pc-data>[data-action="ptJump:${ptDay}:${ptExpanded}"]`);
+ return {top:wrap.closest('.screen').scrollTop,listTop:sameDay&&list?list.scrollTop:0,
+  anchor:row?row.getBoundingClientRect().top:null,opening:!row||row.getAttribute('aria-expanded')!=='true'}
+}
+function ptRestorePosition(pos){
+ const screen=$('.screen.party'),list=screen.querySelector('.va-list');
+ screen.scrollTop=pos.top;
+ if(list)list.scrollTop=pos.listTop;
+ if(!ptExpanded)return;
+ const row=screen.querySelector('.va-list [aria-expanded=true],.pc-data>button[aria-expanded=true]');
+ if(!row)return;
+ const scroller=list&&list.scrollHeight>list.clientHeight?list:screen;
+ const bounds=scroller.getBoundingClientRect();
+ // A cancellation or expiry can move an already open row in the sorted list.
+ let target=pos.anchor??bounds.top+8;
+ if(pos.opening){
+  if(target<bounds.top||target>=bounds.bottom)target=bounds.top+8;
+  else if(target>bounds.bottom-135)target=Math.max(bounds.top+8,bounds.bottom-250)
+ }
+ scroller.scrollTop+=row.getBoundingClientRect().top-target
 }
 
 // Demo reservations use the same inventory checks and price rules as a new
@@ -15962,8 +16106,8 @@ const ptThemes=[['星际探险',6],['梦幻城堡',0],['缤纷气球',3]];
 const ptPlans=[['欢乐派对',14900,'主题布置 + 电子票'],['彩虹派对',18900,'另含蛋糕与生日礼物']];
 const ptDefaults=()=>({mode:'standard',space:ptModes.standard.spaces[0],family:'Morgan',kids:6,plan:0,theme:1});
 let ptDay=ptDateKey(),ptSlotNo=0,ptDraft=ptDefaults(),ptConfirm=null;
-let ptView='day',ptStatRange='month';
-function resetParty(){ptView='day';ptStatRange='month';ptSelected=null;ptScope='slot';ptCreating=false;ptCheckoutReview=null;ptGuestState=null;ptDay=ptDateKey();ptSlotNo=0;ptDraft=ptDefaults();ptConfirm=null}
+let ptView='day',ptStatRange='month',ptExpanded='';
+function resetParty(){ptView='day';ptStatRange='month';ptExpanded='';ptSelected=null;ptScope='slot';ptCreating=false;ptCheckoutReview=null;ptGuestState=null;ptDay=ptDateKey();ptSlotNo=0;ptDraft=ptDefaults();ptConfirm=null}
 function ptDayLabel(day){
  const d=new Date(day+'T12:00:00');
  return `${d.getMonth()+1} 月 ${d.getDate()} 日　周${'日一二三四五六'[d.getDay()]}`
@@ -16092,10 +16236,10 @@ function partyView(){
   if(!ptSelected)ptSuggestSpace()
  }
  const r=ptCurrent();
- return `<div class="pt-wrap">
+ return `<div class="pt-wrap" data-pt-view="${ptView}" data-pt-day="${ptDay}">
   <div class="pt-top"><div><div class="eyebrow">SUNNY BAY　/　VENUE BOOKINGS</div><h1>场地与派对预约</h1></div>
   ${ptCalendarControls()}</div>
-  ${ptView==='month'?ptMonthGrid():ptView==='stats'?ptReport():
+  ${ptView==='month'?ptMonthLayout():ptView==='stats'?ptReport():
    ptCards(r)+'<div class="pt-grid">'+ptAgenda()+(r?ptDetail(r):ptEditor())+'</div>'}
  </div>`
 }
@@ -16111,6 +16255,7 @@ function ptSelectSlot(i,id){
 function ptChooseDay(day,openId){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<'2000-01-01'||day>'2099-12-31'||ptDateKey(0,day)!==day){toast('请选择有效日期');render();return}
  ptDay=day;
+ if(!openId)ptExpanded='';
  if(openId){
   const record=db.parties.find(r=>r.day===day&&r.id===openId);
   if(record)return ptSelectSlot(record.slot,openId)
@@ -16126,6 +16271,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='pt-month')ptChooseDay(ptInMonth(e.target.value))
 });
 function ptRepaint(focusSlot=false){
+ if(ptView!=='day')return render();
  const top=$('.screen.party')?.scrollTop||0;
  render();
  const el=$('.screen.party');if(!el)return;
@@ -16166,13 +16312,16 @@ function partyAction(cmd,x,y){
  case 'ptClear':case 'ptClearOK':return ptReviewVisitors(r,cmd==='ptClearOK');
  case 'ptEdit':return ptStartCount(r,false);
  case 'ptExtra':return ptStartCount(r,true);
- case 'ptView':if(['day','month','stats'].includes(x)){ptView=x;render()}return;
- case 'ptRange':if(['day','month'].includes(x)){ptStatRange=x;render()}return;
+ case 'ptView':
+  if(ptView!==x&&['day','month','stats'].includes(x)){
+   if(x==='day')ptScope='day';
+   ptView=x;ptExpanded='';render()
+  }
+  return;
+ case 'ptRange':if(['day','month'].includes(x)){ptStatRange=x;ptExpanded='';render()}return;
  case 'ptScope':if(['day','slot'].includes(x)){ptScope=x;ptRepaint()}return;
- case 'ptJump':{
-  ptView='day';ptCreating=false;ptScope=y?'slot':'day';
-  return ptChooseDay(x,y||ptBookings(x)[0]?.id)
- }
+ case 'ptJump':return ptShowInline(x,y);
+ case 'ptCollapse':ptExpanded='';return render();
  case 'ptPrev':return ptStepDate(-1);
  case 'ptNext':return ptStepDate(1);
  case 'ptToday':return ptChooseDay(ptDateKey());
@@ -16199,6 +16348,7 @@ function partyAction(cmd,x,y){
   ptDraft.space=x;ptCreating=true;return ptRepaint()
  }
  case 'ptOpen':{
+  if(ptView==='month')return ptShowInline(ptDay,x);
   const record=db.parties.find(a=>a.day===ptDay&&a.id===x);
   if(record)return ptSelectSlot(record.slot,x);
   return
@@ -16640,13 +16790,15 @@ function ptLinkAction(cmd,x,y,r){
  case 'ptReturn':{
   const a=ptById(x);
   if(!a)return go('party');
-  setMode('desk');view='party';ptView='day';ptCreating=false;
+  setMode('desk');view='party';ptCreating=false;
+  if(ptExpanded!==x){ptView='day';ptExpanded=''}
   return ptChooseDay(a.day,x)
  }
  case 'ptPayRemote':return ptCollectHold(x,y);
  case 'ptDeskConfirm':return ptCollectHold(x);
  case 'ptRebook':
   if(!r||!ptIsReleased(r))return;
+  ptView='day';ptExpanded='';ptScope='slot';
   ptDraft={mode:r.mode,space:r.space,family:r.family,kids:r.kids,theme:r.theme,plan:r.plan,contact:{...r.contact}};
   if(r.foodDraft)ptDraft.foodDraft=ptPortions(r.foodDraft,r.kids,r.kids);
   ptSelected='';ptCreating=true;
@@ -17186,7 +17338,7 @@ function parkAction(cmd,x,y){
  case 'pop':{
   const fragment=terminal==='kiosk'?(ksWaiver?'#kiosk/sign/'+ksWaiver.station:'#kiosk'):
    terminal==='pass'&&gsBookingFragment()?gsBookingFragment():
-   terminal==='desk'&&view==='orders'?'#desk/orders':terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue':'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
+   terminal==='desk'&&view==='orders'?'#desk/orders':terminal==='desk'&&view==='cafe'?'#desk/cafe':terminal==='desk'&&view==='party'?'#desk/venue'+(ptView==='day'?'':'/'+ptView):'#'+terminal+'/'+currentTicket().p.code+'/'+ride;
   window.open(location.href.split('#')[0]+fragment,'_blank','noopener');break
  }
  case 'wallet':focusTicket(orderBy(x).passes[0].code);setMode('pass');render();break;
