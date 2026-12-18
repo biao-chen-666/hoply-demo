@@ -804,11 +804,11 @@ dialog.mb-log{width:min(710px,96vw)}
 .v-meter,.v-seats,.v-legend{display:flex;align-items:center;gap:5px}
 .v-meter .meter{height:5px;width:60px;margin:0;background:#e5e6f2}
 .v-meter small{line-height:1.15;font-size:12px}
-.v-seats{gap:5px}.v-seats i{font-size:12px;font-weight:600;padding:4px 6px;background:#e1f7ee;color:#136f59;border-radius:7px;font-style:normal;white-space:nowrap}
+.v-seats span{font-size:12px;font-weight:500;padding:4px 8px;background:var(--wash);color:var(--text);border-radius:7px;white-space:nowrap}
+.v-seats b{font-weight:700;margin-left:2px}
 .pt-slot .pt-status{margin:0;min-width:66px;text-align:center;padding:5px 8px}
-.v-legend{justify-content:flex-end;gap:6px;font-size:12px;color:var(--dim);margin:12px 0 0}
-.v-legend span{margin-right:auto}.v-legend i{background:#b2ebd9;width:11px;height:11px;border-radius:4px;margin-left:6px}
-.v-seats i.taken,.v-legend i.taken{background:#dedfee;color:#595c75}
+.v-legend{gap:6px;font-size:12px;color:var(--dim);margin:12px 0 0}
+.v-seats .taken,.pt-slot:has(.pt-past) .v-seats span{background:#edeef5;color:#626782}
 .v-list-head{padding:16px 0 6px;margin-top:16px;border-top:1px solid var(--line)}
 .v-list-head h3 small{margin-left:5px;font-size:13px}.v-list-head .link{padding:3px 0 3px 5px}
 .v-entry{display:flex;justify-content:flex-start;width:100%;text-align:left;gap:11px;padding:10px;border-radius:12px;border:1px solid transparent}
@@ -818,11 +818,18 @@ dialog.mb-log{width:min(710px,96vw)}
 .v-entry small{font-size:12px}.v-owner{min-width:0}.v-owner b{overflow-wrap:anywhere}
 .v-entry-time{border-right:1px solid #e3e1ed;flex:none;padding-right:12px;color:var(--p2)}
 .v-entry>svg{color:var(--dim)}
-.v-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--pt-gap)}
+.v-tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:var(--pt-gap);container-type:inline-size}
 .v-tables button,.v-space-line,.v-alert{border-radius:10px;min-height:39px;font-size:14px;gap:6px;background:#f5f6fb;padding:6px 9px;border:1px solid transparent}
-.v-tables button[aria-pressed=true]{color:var(--p2);background:var(--lav);border-color:#b7abff}
+.v-tables button{position:relative;justify-content:flex-start;gap:9px;padding:8px 10px;text-align:left;background:#fff;border-color:#dedfec}
+.v-tables button:hover:not(:disabled){border-color:#9f94f2;background:#f9f8ff}
+.v-tables button[aria-pressed=true]{color:var(--p2);background:#f5f3ff;border-color:var(--p);box-shadow:inset 0 0 0 .5px var(--p)}
+.v-landmark{width:clamp(30px,7cqi,44px);height:auto}
+.v-tables button>svg:not(.v-landmark){position:absolute;top:5px;right:5px;fill:var(--p);stroke:white}
+.v-tables button span{display:grid;gap:1px;line-height:1.4}
+.v-tables button[aria-pressed=true] small{color:var(--p2)}
 .v-tables button small,.pt-headcount small{font-size:12px;font-weight:400}.pt-headcount small{margin-left:6px}
-.v-tables button:disabled{opacity:.68}
+.v-tables button:disabled{opacity:1;background:#f3f4f8;color:#74788a;border-color:transparent}
+.v-tables button:disabled .v-landmark{filter:grayscale(1);opacity:.55}
 .v-space-line,.v-alert{display:flex;align-items:center;gap:9px;padding:11px 13px;margin-top:var(--pt-gap);background:var(--lav);color:var(--p2);font-weight:600}
 .v-alert{background:#fff0e2;color:#9e4e12}
 .v-breakdown{background:#fafaff;border:1px solid #eeedf7;margin:5px 0 var(--pt-gap);padding:15px;border-radius:13px}
@@ -842,7 +849,7 @@ dialog.mb-log{width:min(710px,96vw)}
 .pt-grid{align-items:start}
 @media(max-width:1199px){
  .v-intro span{font-size:12px}.v-intro strong{font-size:13px}.v-mode{padding:9px;gap:8px;min-height:86px}.v-mode>svg{right:6px;top:7px;width:16px}
- .v-seats i{font-size:11px;padding:4px 5px}.pt-slot{padding:10px 9px;gap:5px}
+ .v-seats span{font-size:12px;padding:4px 5px}.pt-slot{padding:10px 9px;gap:5px}
  .v-entry{padding:8px 3px;gap:7px;font-size:14px}
  .v-entry-time{padding-right:7px}.v-entry .pt-status{padding:4px 7px}.v-entry>svg{display:none}
  .v-editor .pt-theme{justify-content:center}.v-editor .pt-theme .art{width:39%;height:39px}
@@ -852,7 +859,7 @@ dialog.mb-log{width:min(710px,96vw)}
  .pt-wrap{padding-inline:15px;--pt-inset:14px}
  .pt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:12px}
  .v-mode{padding:8px;gap:7px}.v-intro b{font-size:14px}.v-mode>svg{right:4px;top:4px;width:14px}
- .v-seats{gap:3px}.v-seats i{padding:3px 4px;font-size:11px}.pt-slot .pt-status{font-size:11px;min-width:54px;padding-inline:5px}
+ .v-seats{gap:3px}.v-seats span{padding:3px 4px;font-size:11px}.pt-slot .pt-status{font-size:11px;min-width:54px;padding-inline:5px}
  .pt-time{font-size:14px}.v-meter .meter{width:45px}
  .v-tables button{font-size:13px;padding:5px 4px}
  .pt-slot{padding:10px 6px}
@@ -877,7 +884,7 @@ dialog.mb-log{width:min(710px,96vw)}
  .pt-top{gap:8px}.pt-top h1{font-size:22px}.pt-top .eyebrow{display:none}
  .v-cards{grid-template-columns:1fr 1fr;gap:9px}.v-mode{padding:8px;min-height:76px}.v-intro{gap:0}.v-intro strong{margin-top:1px}
  .pt-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:unset}
- .pt-slot{display:grid;grid-template-columns:1fr auto;row-gap:6px}.pt-slot .pt-status{grid-row:1;grid-column:2}.v-seats{grid-row:2;grid-column:1/-1}.v-seats i{padding:3px 7px}
+ .pt-slot{display:grid;grid-template-columns:1fr auto;row-gap:6px}.pt-slot .pt-status{grid-row:1;grid-column:2}.v-seats{grid-row:2;grid-column:1/-1}.v-seats span{padding:3px 7px}
  .pt-time{grid-column:unset}.v-meter{display:none}.pt-boardTitle{margin-top:0}.v-list-head{padding-top:9px;margin-top:9px}.v-entries{max-height:187px;overflow:auto}.v-entry{padding-block:6px}
  .v-editor .pt-theme .art{width:41%}
 }
@@ -888,9 +895,9 @@ dialog.mb-log{width:min(710px,96vw)}
  .v-intro span{font-size:11px}.v-intro b{font-size:13px}.v-intro strong{font-size:12px}
  .v-mode>svg{width:14px;height:14px;right:4px;top:4px}
  .pt-slots{gap:7px}.pt-slot{padding:8px 6px}.pt-slot .pt-status{padding:3px 4px;font-size:10px;min-width:0}.pt-time{font-size:13px}
- .v-legend{margin-top:8px;gap:4px;font-size:11px}.v-legend i{margin-left:3px}.v-seats{gap:4px}.v-seats i{flex:1;text-align:center;font-size:10px}
+ .v-legend{margin-top:8px;gap:4px;font-size:11px}.v-seats{gap:4px}.v-seats span{flex:1;text-align:center;font-size:11px;padding:3px 2px}
  .v-entry .pt-status{font-size:11px}
- .v-tables{gap:7px}.v-tables button{font-size:13px;padding:5px;gap:4px}.v-tables button svg{display:none}
+ .v-tables{gap:6px}.v-tables button{font-size:13px;padding:5px;gap:4px}
  .v-tables button small,.pt-headcount small{font-size:11px}
  .pt-detail .pt-meta{font-size:12px}
  .v-editor .pt-theme{flex-direction:column;font-size:12px;padding:5px 1px}
@@ -902,7 +909,7 @@ dialog.mb-log{width:min(710px,96vw)}
  .v-mode{padding:6px;gap:4px}.v-intro b{font-size:12px}.v-intro span,.v-intro strong{font-size:10.5px}.v-mode>svg{width:12px;height:12px;right:2px;top:3px}
  .pt-slot{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px}.v-hour{grid-row:1;align-items:center}.pt-slot .pt-status{grid-column:1;grid-row:3}.v-seats{grid-column:1}
  .pt-boardTitle h3{font-size:14px}.pt-boardTitle small{font-size:11px}.pt-headcount small{margin-left:2px}
- .pt-hero .art{display:none}.v-tables button{flex-wrap:wrap;padding:5px;line-height:1.3}
+ .pt-hero .art{display:none}
  .v-entry small{font-size:10px}.v-entry .pt-status{padding:4px;font-size:10px}.v-entry{font-size:12px;gap:5px}
 }
 @media(max-width:355px){
@@ -912,6 +919,19 @@ dialog.mb-log{width:min(710px,96vw)}
  .v-mode>svg{display:none}.v-art{width:25%}.v-entry small{white-space:normal}
 }
 .pt-headcount small,.v-list-head small,.v-meter small,.v-tables small,.pt-boardTitle small{margin-top:0;display:inline}
+@container (max-width:560px){
+ .v-tables button{font-size:13px;gap:5px;padding-inline:5px}
+ .v-tables button>svg:not(.v-landmark){width:13px;top:2px;right:2px}
+}
+@container (max-width:470px){
+ .v-tables button{flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:5px 2px}
+ .v-tables .v-landmark{width:30px}
+}
+@container (max-width:305px){
+ .v-tables button{font-size:12px}
+ .v-tables button small{font-size:10px}
+ .pt-organizer{display:none}
+}
 .pt-hero+.v-space-line,.pt-hero+.v-alert{margin:0 0 10px}.v-alert .link{margin-left:auto;white-space:nowrap;flex:none;min-height:28px}
 .v-alert{flex-wrap:wrap}
 .v-price{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 9px}
@@ -14105,6 +14125,7 @@ function upgradePark(){
  transact(()=>{
   db.members??=freshMembers();db.parties??=freshParties();
   migrateMembers();
+  ptUpdateDestinations();
  });
  if(ticketHost){setInterval(readMobileSignatures,1500);readMobileSignatures()}
 }
@@ -14745,21 +14766,34 @@ function cafeWallet(o){
 // one booking. An all-venue reservation also holds unused places and rooms.
 const ptModes={
  group:{name:'普通团体游玩',desc:'公共游乐区',price:'$18 / 人',deposit:1000,spaces:['floor']},
- standard:{name:'标准生日派对',desc:'游乐区 + 专属餐桌',price:'$149 起 / 套',deposit:5000,spaces:['tableA','tableB']},
- deluxe:{name:'豪华生日派对',desc:'游乐区 + 独立房间',price:'套餐 + $60 房费',deposit:5000,spaces:['room']},
+ standard:{name:'标准生日派对',desc:'游乐区 + 预留派对桌',price:'$149 起 / 套',deposit:5000,spaces:['tableB','tableC','tableA']},
+ deluxe:{name:'豪华生日派对',desc:'游乐区 + 独立派对房',price:'套餐 + $60 房费',deposit:5000,spaces:['room','roomB','roomC']},
  private:{name:'私人包场',desc:'全馆独享 90 分钟',price:'$399 / 场',deposit:5000,spaces:['all']}
 };
 const ptSpaces={
  floor:{name:'公共游乐区',max:limit,destination:'公共游乐区集合点'},
- tableA:{name:'专属餐桌 A',max:12},
- tableB:{name:'专属餐桌 B',max:8},
- room:{name:'彩虹派对房',max:12},
+ // Keep the original resource IDs so existing bookings still block the same space.
+ tableB:{name:'滑梯旁长桌',max:8},
+ tableC:{name:'球池旁长桌',max:10},
+ tableA:{name:'观景窗长桌',max:12},
+ room:{name:'彩虹派对房',max:14},
+ roomB:{name:'珊瑚礁派对房',max:16},
+ roomC:{name:'海盗湾派对房',max:20},
  all:{name:'整馆',max:limit,destination:'包场接待区'}
 };
 // Existing single-room records retain their room, issue history and original price.
 const ptModeOf=r=>r.mode||'deluxe';
 const ptSpaceOf=r=>r.space||'room';
 const ptVenue=r=>ptSpaces[ptSpaceOf(r)].name;
+// Only translate obsolete labels on stored receipts and food tickets.
+function ptUpdateDestinations(){
+ const renames=new Map([['专属餐桌 A',ptSpaces.tableA.name],['专属餐桌 B',ptSpaces.tableB.name]]);
+ for(const o of db.orders){
+  if(o.source!=='party')continue;
+  if(renames.has(o.meta?.venue))o.meta.venue=renames.get(o.meta.venue);
+  if(renames.has(o.food?.room))o.food.room=renames.get(o.food.room)
+ }
+}
 const ptDestination=r=>ptSpaces[ptSpaceOf(r)].destination||ptVenue(r);
 const ptIsBirthday=r=>['standard','deluxe'].includes(ptModeOf(r));
 const ptName=r=>r.mode?ptModes[r.mode].name:'原派对房预约';
@@ -14770,7 +14804,7 @@ function ptPriceLines(r){
  if(r.mode==='group')return [[r.kids+' 位 × $18',r.kids*1800]];
  if(r.mode==='private')return [['整馆独享 · 90 分钟',39900]];
  const plan=ptPlans[r.plan],items=[[plan[0]+' · 含 6 人',plan[1]]];
- if(r.mode==='deluxe')items.push(['独立房间费 · 1 间',6000]);
+ if(r.mode==='deluxe')items.push(['派对房费 · 1 间',6000]);
  if(r.kids>6)items.push(['加人费　'+(r.kids-6)+' × $18',(r.kids-6)*1800]);
  return items
 }
@@ -14796,6 +14830,7 @@ function ptCheck(r){
  return ptAvailability(r).error
 }
 function ptSuggestSpace(){
+ // Options are ordered by capacity. Preserve a valid choice when changing slots.
  const options=ptModes[ptDraft.mode].spaces,status=ptOccupancy(ptDay,ptSlotNo);
  const free=options.filter(k=>!status.taken(k));
  ptDraft.space=free.find(k=>k===ptDraft.space&&ptSpaces[k].max>=ptDraft.kids)||free.find(k=>ptSpaces[k].max>=ptDraft.kids)||free[0]||options[0]
@@ -14827,6 +14862,9 @@ function ptConflict(f,status){
   const space=ptModes[f.mode].spaces.find(k=>!ptCheck({...f,space:k,slot}));
   if(!space)continue;
   suggestion=choose('换至 '+(slot===f.slot?ptSpaces[space].name:ptSlots[slot].slice(0,5)),'ptAlternative:'+slot+':'+space,'link','ArrowRight');break
+ }
+ if(!suggestion&&f.mode==='standard'&&f.kids<=status.slot.free&&ptModes.deluxe.spaces.some(space=>!ptCheck({...f,mode:'deluxe',space}))){
+  suggestion=choose('改订独立派对房 · +$60','ptMode:deluxe','link','ArrowRight')
  }
  return `<div class="v-alert" role="status">${icon('CircleAlert',17)}<span>${status.error}</span>${suggestion}</div>`
 }
@@ -14932,13 +14970,19 @@ function ptReport(){
    </button>`).join('')||'<p>所选日期内暂无预约</p>'}</div>
  </div>`
 }
+function ptSpaceCount(slot,mode,label){
+ const keys=ptModes[mode].spaces;
+ const count=keys.filter(k=>!slot.taken(k)).length;
+ const details=keys.map(k=>ptSpaces[k].name+' · '+ptSpaces[k].max+' 人 · '+(slot.taken(k)?'已预订':'空闲')).join('&#10;');
+ return `<span class="pc-${mode}${count?'':' taken'}" title="${details}">${label} <b>${count}/${keys.length}</b></span>`
+}
 function ptAgenda(){
  const all=ptBookings(ptDay);
  const r=ptCurrent(),past=ptDay<ptDateKey();
  const head=`<div class="pair pt-boardTitle"><h3>${ptDayLabel(ptDay)}</h3><small>${past?'历史场次':'每场 90 分钟 · '+limit+' 个名额'}</small></div>`;
  const slots=ptSlots.map((t,i)=>{
   const s=ptOccupancy(ptDay,i),status=s.exclusive?'已包场':!s.free?'已满':'余 '+s.free+' 人';
-  const chairs=['tableA','tableB','room'].map((key,j)=>`<i title="${ptSpaces[key].name} · ${s.taken(key)?'已占用':'空闲'}" class="${s.taken(key)?'taken':''}">${['桌 A','桌 B','房间'][j]}</i>`).join('');
+  const chairs=ptSpaceCount(s,'standard','空桌')+ptSpaceCount(s,'deluxe','空房');
   return `<button type="button" data-action="ptSlot:${i}" class="pt-slot" aria-pressed="${ptSlotNo===i}">
     <span class="v-hour"><b class="pt-time">${t}</b><span class="v-meter">${fill(limit-s.free,limit)}<small>${s.exclusive?'全馆独享':s.used+' / '+limit}</small></span></span>
     <span class="v-seats">${chairs}</span>
@@ -14952,24 +14996,54 @@ function ptAgenda(){
    </button>`).join('');
  return `<div class="pt-board">${head}
   <div class="pt-slots">${slots}</div>
-  <div class="v-legend"><span>游乐区按人数共享</span><i></i>空闲<i class="taken"></i>已占用</div>
+  <div class="v-legend">${icon('Info',14)}每桌、每间房只接待一组，游乐区共用 ${limit} 个名额。</div>
   <div class="pair v-list-head"><h3>当日预约 <small>${all.length} 笔</small></h3>${!past?choose('同场新建','ptNew','link','CirclePlus',!ptOccupancy(ptDay,ptSlotNo).free):''}</div>
   <div class="v-entries">${entries||'<p class="pt-note">当日暂无预约</p>'}</div>
  </div>`
 }
+// Fixed landmarks identify the booking location, independent of party decorations.
+const ptLandmarks={
+ tableB:`<path d="M6 38V15q0-5 5-5h6v28m-11-7h11M6 24h11M6 17h11" fill="none" stroke="#514591" stroke-width="3"/>
+  <path fill="#ffab38" d="M14 9h7c8 0 7 20 18 20h3v8h-5C23 37 23 17 17 17h-3Z"/>
+  <path d="M20 13c6 0 7 20 19 20" fill="none" stroke="#ffe278" stroke-width="3"/><path d="M4 39h39" stroke="#9691c4"/> `,
+ tableC:`<circle cx="13" cy="21" r="7" fill="#ff8e99"/><circle cx="26" cy="19" r="7" fill="#ffcd4d"/><circle cx="34" cy="11" r="5" fill="#8edbc5"/>
+  <circle cx="35" cy="24" r="6" fill="#a48bff"/><circle cx="20" cy="26" r="7" fill="#75c6fb"/>
+  <path d="M5 26h38l-3 11q0 3-4 3H12q-4 0-4-3Z" fill="#52ceb8"/><rect x="3" y="24" width="42" height="7" rx="3.5" fill="#a5f2dc"/> `,
+ tableA:`<rect x="5" y="6" width="38" height="36" rx="7" fill="#fff5d5"/><rect x="9" y="10" width="30" height="27" rx="4" fill="#b9ebff"/>
+  <circle cx="31" cy="18" r="4.5" fill="#ffcc45"/><path d="M9 29q4-6 11-1t10 0 9 0v6q0 3-4 3H13q-4 0-4-3Z" fill="#52cfc9"/>
+  <path d="M22 10v27M9 24h30"/><rect x="3" y="38" width="42" height="5" rx="2" fill="#ffbe79"/> `,
+ room:`<path fill="#ff8899" d="M4 34v-5a20 20 0 0 1 40 0v5H33v-5a9 9 0 1 0-18 0v5Z"/>
+  <path fill="#ffcf59" d="M9 32v-3a15 15 0 1 1 30 0v3h-9v-3a6 6 0 0 0-12 0v3Z"/>
+  <path fill="#72d9d4" d="M14 33v-4a10 10 0 0 1 20 0v4h-5v-4a5 5 0 0 0-10 0v4Z"/>
+  <path fill="white" d="M6 39a5 5 0 0 1 0-10 6 6 0 0 1 12 0 5 5 0 0 1 0 10Zm24 0a5 5 0 0 1 0-10 6 6 0 0 1 12 0 5 5 0 0 1 0 10Z"/> `,
+ roomB:`<circle cx="36" cy="8" r="3" fill="#b3edff"/><circle cx="10" cy="15" r="2" fill="#b3edff"/>
+  <path fill="#ff8e91" d="M20 40V30H15Q5 30 5 22a3 3 0 0 1 6 0q0 3 4 3h5v-6q-7 0-7-8a3 3 0 1 1 6 0q0 2 2 2V8a3 3 0 0 1 6 0v17q4 0 4-6a3 3 0 0 1 6 0q0 11-10 12v9Z"/>
+  <path fill="#60d7bd" d="M29 40q-1-9 12-13 0 10-12 13ZM17 40Q9 39 8 33q8 0 9 7Z"/><path d="M6 42q16-10 36 0Z" fill="#ffca60"/> `,
+ roomC:`<path d="M23 31V5l12 4-12 4" fill="#ff8296"/><path d="M19 12 6 28h13Zm8 3v13h13Z" fill="#ffdb75"/>
+  <path fill="#b59bff" d="M4 30h40l-8 10H12Z"/><circle cx="17" cy="35" r="1.2"/><circle cx="24" cy="35" r="1.2"/><circle cx="31" cy="35" r="1.2"/>
+  <path fill="none" stroke="#37accb" stroke-width="3" d="M4 41q5 5 10 0 5 5 10 0 5 5 10 0 5 5 10 0"/> `
+};
+function ptSpaceArt(key){
+ return `<svg class="v-landmark" viewBox="0 0 48 48" fill="none" stroke="#433765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ptLandmarks[key]}</svg>`
+}
 function ptSpacePicker(f,status){
- if(f.mode!=='standard'){
-  const desc={group:'共享游乐区 · 无需订桌，每位 $18',deluxe:'彩虹派对房 · 独立使用，房费 $60',private:'整馆独享 · 含全部桌位与房间，每场 $399'};
-  return `<div class="v-space-line">${icon(f.mode==='group'?'Users':f.mode==='private'?'Landmark':'Store',19)}${desc[f.mode]}</div>`
+ if(!ptIsBirthday(f)){
+  const desc={group:'共享游乐区 · 无需订桌，每位 $18',private:'整馆独享 · 含全部派对桌和派对房，每场 $399'};
+  return `<div class="v-space-line">${icon(f.mode==='group'?'Users':'Landmark',19)}${desc[f.mode]}</div>`
  }
- return `<div class="v-tables">${ptModes.standard.spaces.map(k=>{
+ const tables=f.mode==='standard',title=tables?'开放派对区 · 预留长桌':'独立派对房';
+ return `<div class="v-tables" role="group" aria-label="${title}">${ptModes[f.mode].spaces.map(k=>{
   const space=ptSpaces[k],taken=status.slot.taken(k);
-  return `<button type="button" data-action="ptSpace:${k}" ${taken?'disabled':''} aria-pressed="${f.space===k}">${icon('Utensils',15)}${space.name}<small>${taken?'已占用':'至多 '+space.max+' 人'}</small></button>`
+  const selected=!taken&&k===f.space;
+  const note=taken?'已预订':f.kids>space.max?'超员':'';
+  return `<button type="button" data-action="ptSpace:${k}" ${taken?'disabled':''} aria-pressed="${selected}">
+    ${ptSpaceArt(k)}<span><b>${space.name}</b><small>${note?note+' · 限 '+space.max+' 人':'最多 '+space.max+' 人'}</small></span>
+    ${selected?icon('CircleCheck',15):''}</button>`
  }).join('')}</div>`
 }
 function ptVenueFacts(r){
  const isPrivate=r.mode==='private';
- return `<p class="pt-sub v-facts">${isPrivate?'本场只接待这一组，人数变化不加收场地费。每人一张 90 分钟票。':r.mode==='group'?'只预留游玩名额，支持分批到场。每人一张 60 分钟票。':'共享游乐区，'+(r.mode==='standard'?'餐桌':'房间')+'独享 90 分钟。每人一张 60 分钟票。'}</p>`
+ return `<p class="pt-sub v-facts">${isPrivate?'本场只接待这一组，人数变化不加收场地费。每人一张 90 分钟票。':r.mode==='group'?'只预留游玩名额，支持分批到场。每人一张 60 分钟票。':(r.mode==='standard'?'开放派对区预留一张长桌':'独享一间派对房')+' 90 分钟，每人含 60 分钟游乐区门票。'}</p>`
 }
 // The demo allows a cashier to walk through today's slots in any order.
 // The live gate and reservation calendar therefore use distinct occupancy counts.
@@ -15019,9 +15093,10 @@ function freshParties(){
   {id:'P203',mode:'private',space:'all',day:ptDateKey(1),slot:3,family:'Bennett',theme:2,plan:0,kids:7,total:39900,deposit:5000,depositOrder:0,balanceOrder:0},
   {id:'P204',mode:'group',space:'floor',day:ptDateKey(3),slot:0,family:'Rivera',theme:0,plan:0,kids:10,total:18000,deposit:1000,depositOrder:0,balanceOrder:0},
   {id:'P205',mode:'standard',space:'tableB',day:ptDateKey(5),slot:2,family:'Williams',theme:2,plan:0,kids:7,total:16700,deposit:5000,depositOrder:0,balanceOrder:0},
-  {id:'P206',mode:'deluxe',space:'room',day:ptDateKey(7),slot:1,family:'Nguyen',theme:1,plan:0,kids:6,total:20900,deposit:5000,depositOrder:0,balanceOrder:0},
+  {id:'P206',mode:'deluxe',space:'roomB',day:ptDateKey(7),slot:1,family:'Nguyen',theme:1,plan:0,kids:6,total:20900,deposit:5000,depositOrder:0,balanceOrder:0},
   {id:'P207',mode:'group',space:'floor',day:ptDateKey(9),slot:3,family:'Brooks',theme:0,plan:0,kids:5,total:9000,deposit:1000,depositOrder:0,balanceOrder:0},
-  {id:'P208',mode:'standard',space:'tableA',day:ptDateKey(12),slot:0,family:'Taylor',theme:2,plan:1,kids:8,total:22500,deposit:5000,depositOrder:0,balanceOrder:0}
+  {id:'P208',mode:'standard',space:'tableC',day:ptDateKey(12),slot:0,family:'Taylor',theme:2,plan:1,kids:8,total:22500,deposit:5000,depositOrder:0,balanceOrder:0},
+  {id:'P209',mode:'deluxe',space:'roomC',day:ptDateKey(5),slot:1,family:'Wilson',theme:0,plan:0,kids:18,total:42500,deposit:5000,depositOrder:0,balanceOrder:0}
  ]
 }
 let ptSelected=null,ptCreating=false;
@@ -15029,7 +15104,7 @@ const ptCurrent=()=>db.parties.find(a=>a.id===ptSelected&&a.day===ptDay&&a.slot=
 const ptSlots=['10:00 – 11:30','12:00 – 13:30','14:00 – 15:30','16:00 – 17:30'];
 const ptThemes=[['星际探险',6],['梦幻城堡',0],['缤纷气球',3]];
 const ptPlans=[['欢乐派对',14900,'主题布置 + 电子票'],['彩虹派对',18900,'另含蛋糕与生日礼物']];
-const ptDefaults=()=>({mode:'standard',space:'tableA',family:'Morgan',kids:6,plan:0,theme:1});
+const ptDefaults=()=>({mode:'standard',space:ptModes.standard.spaces[0],family:'Morgan',kids:6,plan:0,theme:1});
 let ptDay=ptDateKey(),ptSlotNo=0,ptDraft=ptDefaults(),ptConfirm=null;
 let ptView='day',ptStatRange='month';
 function resetParty(){ptView='day';ptStatRange='month';ptSelected=null;ptCreating=false;ptCheckoutReview=null;ptGuestState=null;ptDay=ptDateKey();ptSlotNo=0;ptDraft=ptDefaults();ptConfirm=null}
@@ -15091,7 +15166,7 @@ function ptSummary(r,foodAmount=0){
  `<div class="pt-line pt-total"><b>预约合计</b><strong>${money(ptTotal(r))}</strong></div>`
 }
 function ptBirthdayOptions(f){
- return `<div class="pt-label">生日主题</div>
+ return `<div class="pt-label">生日布置主题</div>
   <div class="pt-themes">${ptThemes.map(([name,id],i)=>`<button type="button" class="pt-theme pt-theme-${i}" data-action="ptTheme:${i}" aria-pressed="${f.theme===i}">${art(id)}<span>${name}</span>${f.theme===i?icon('CircleCheck',15):''}</button>`).join('')}</div>
   <div class="pt-label pt-planTitle">选择套餐<small>均含 6 人，额外每位 $18</small></div>
   <div class="pt-plans">${ptPlans.map(([name,cost,desc],i)=>`<button type="button" class="pt-plan" data-action="ptPlan:${i}" aria-pressed="${i===f.plan}"><span>${name}<b>${money(cost)}</b></span><small>${desc}</small></button>`).join('')}</div>`
@@ -15106,8 +15181,8 @@ function ptEditor(){
   ${ptSpacePicker(f,status)}
   ${blocked?ptConflict(f,status):''}
   <div class="pt-headcount">
-   <label class="pt-label" for="pt-family">预约人姓氏 · Last Name<input id="pt-family" value="${esc(f.family)}" maxlength="30" placeholder="如 Morgan" autocomplete="off"></label>
-   <div class="pt-label">游玩人数 <small>${cap?'最多 '+cap+' 人':''}</small><div class="pt-step">${choose('','ptMinus','','Minus',f.kids<=1)}<b>${f.kids} 人</b>${choose('','ptPlus','','Plus',f.kids>=cap)}</div></div>
+   <label class="pt-label" for="pt-family"><span class="pt-organizer">预约人</span>姓氏 · Last Name<input id="pt-family" value="${esc(f.family)}" maxlength="30" placeholder="如 Morgan" autocomplete="off"></label>
+   <div class="pt-label">游玩人数 <small>${cap?(cap<ptSpaces[f.space].max?'本场余 ':'最多 ')+cap+' 人':''}</small><div class="pt-step">${choose('','ptMinus','','Minus',f.kids<=1)}<b>${f.kids} 人</b>${choose('','ptPlus','','Plus',f.kids>=cap)}</div></div>
   </div>
   ${ptIsBirthday(f)?ptBirthdayOptions(f):''}
   ${ptVenueFacts(f)}
@@ -15128,7 +15203,7 @@ function ptDetail(r){
  const full=r.kids>=ptAvailability(r).max;
  const edit=done?choose(full?'人数已满':'现场加人','ptExtra','outline pt-edit','CirclePlus',!!db.closed||r.day!==today||full||!o):
   choose('修改人数','ptEdit','outline pt-edit','Pencil',!!db.closed||r.day<today);
- const meta=`<div class="pt-meta">${icon('CalendarDays',18)}${r.day}　${ptSlots[r.slot]}<span>${ptVenue(r)}</span></div>`;
+ const meta=`<div class="pt-meta">${icon('CalendarDays',18)}${r.day}　${ptSlots[r.slot]}<span>${ptVenue(r)}${ptIsBirthday(r)?' · 最多 '+ptSpaces[ptSpaceOf(r)].max+' 人':''}</span></div>`;
  const theme=ptIsBirthday(r)?ptThemes[r.theme]:r.mode==='group'?['',1]:['',0];
  return `<div class="pt-detail ${food?'pt-with-food':''}">
  <div class="pair pt-cap pt-book-cap"><h2>${ptName(r)}</h2><b>${r.id} · ${done?'已结清':'已付定金'}</b>${edit}</div>
@@ -15226,15 +15301,15 @@ function partyAction(cmd,x,y){
  case 'ptNew':{
   const s=ptOccupancy(ptDay,ptSlotNo);
   if(!s.free)return toast('本场已满，请另选时段');
-  return ptStartBooking(['tableA','tableB'].some(k=>!s.taken(k))?'standard':'group')
+  return ptStartBooking(ptModes.standard.spaces.some(k=>!s.taken(k))?'standard':'group')
  }
  case 'ptAlternative':{
   if(r||!ptSlots[+x]||!ptModes[ptDraft.mode].spaces.includes(y))return;
   ptDraft.space=y;ptCreating=true;return ptSelectSlot(+x)
  }
  case 'ptSpace':{
-  if(r||ptDraft.mode!=='standard'||!ptModes.standard.spaces.includes(x))return;
-  if(ptOccupancy(ptDay,ptSlotNo).taken(x)){ptRepaint();return toast('该餐桌已被预订')}
+  if(r||!ptIsBirthday(ptDraft)||!ptModes[ptDraft.mode].spaces.includes(x))return;
+  if(ptOccupancy(ptDay,ptSlotNo).taken(x)){ptRepaint();return toast(ptSpaces[x].name+'已被预订')}
   ptDraft.space=x;ptCreating=true;return ptRepaint()
  }
  case 'ptOpen':{
