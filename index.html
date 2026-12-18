@@ -1356,6 +1356,7 @@ dialog.pl-dialog{width:min(535px,calc(100% - 20px));max-height:94dvh}
 .pl-channels button{min-height:42px;gap:7px;border:1px solid #dcdfea;border-radius:11px;font-size:14px;font-weight:600}
 .pl-channels [aria-pressed=true]{color:var(--p2);border-color:var(--p);background:var(--lav)}
 .pl-limit,.pl-timer,.pl-wait{color:#90500a;font-size:13px}
+[data-payment-clock]{font-size:15px;color:#98500a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-limit{margin:14px 0 16px;line-height:1.55}
 .pl-limit svg,.pl-timer svg,.pl-contact svg,.pl-expired svg,.pl-ticket svg,.pl-to svg{flex-shrink:0}
 .pl-actions{grid-template-columns:2fr 3fr}
@@ -14402,6 +14403,7 @@ function upgradePark(){
   db.members??=freshMembers();db.parties??=freshParties();
   migrateMembers();
   ptUpdateDestinations();
+  ptUpgradeHolds();
  });
  if(ticketHost){setInterval(readMobileSignatures,1500);readMobileSignatures()}
 }
@@ -15856,6 +15858,20 @@ function ptAddGuests(r,d){
 
 // Reservation holds are inventory, not sales. Only a successful deposit writes
 // to the shift ledger. Legacy bookings have no expiry and are already paid.
+const ptHoldMinutes=30,ptHoldWindow=ptHoldMinutes*60000;
+// Previous demo data may predate createdAt. For an old end-of-day hold
+// without a send time, cap it once during upgrade, never on each refresh.
+function ptUpgradeHolds(){
+ let changed=false;
+ for(const r of db.parties){
+  if(r.createdAt||!r.expiresAt||r.depositOrder||r.balanceOrder||r.cancelledAt||r.expiresAt<=now())continue;
+  const capped=r.expiresAt===new Date(r.day+'T23:59:59').getTime();
+  r.createdAt=capped?(r.sentAt||now()):r.expiresAt-86400000;
+  r.expiresAt=Math.min(r.expiresAt,r.createdAt+ptHoldWindow);
+  changed=true
+ }
+ if(changed)render()
+}
 function ptStatus(r){
  if(r.balanceOrder)return 'settled';
  if(r.cancelledAt)return 'cancelled';
@@ -15867,7 +15883,6 @@ const ptStatusLabel=r=>({held:'暂时保留',pending:'待付定金',confirmed:'�
 const ptIsReleased=r=>['expired','cancelled'].includes(ptStatus(r));
 const ptIsHold=r=>['held','pending'].includes(ptStatus(r));
 const ptDeadline=r=>new Date(r.expiresAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-const ptHoldEnd=day=>Math.min(now()+86400000,new Date(day+'T23:59:59').getTime());
 const ptById=id=>db.parties.find(a=>a.id===id);
 const ptLinkCommands=new Set(['ptRemote','ptSample','ptChannel','ptHold','ptSend','ptPreview','ptReturn','ptPayRemote','ptRebook','ptCancel','ptCancelOK','ptDeskCollect','ptDeskConfirm','ptExpire']);
 function ptLinkRoute(token){
@@ -15875,10 +15890,25 @@ function ptLinkRoute(token){
  gsShowBooking(r?.id||'invalid');
  if(terminal==='pass')try{history.replaceState(null,'','#pass/booking/'+(r?.linkToken||'invalid'))}catch{}
 }
-let ptHoldTimer,ptLinkForm=null;
+let ptHoldTimer,ptCountdownTimer,ptLinkForm=null;
+function ptCountdown(r){
+ const end=r.expiresAt;
+ const remaining=()=>{
+  const seconds=Math.max(0,Math.ceil((end-now())/1000));
+  return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+ };
+ clearInterval(ptCountdownTimer);
+ ptCountdownTimer=setInterval(()=>{
+  const el=$('[data-payment-clock]');
+  if(!el||now()>=end)clearInterval(ptCountdownTimer);
+  if(el)el.textContent=remaining()
+ },1000);
+ return `<strong data-payment-clock role="timer">${remaining()}</strong>`
+}
 function ptWatchHolds(){
  clearTimeout(ptHoldTimer);
- const end=Math.min(...(db.parties||[]).filter(ptIsHold).map(a=>a.expiresAt));
+ clearInterval(ptCountdownTimer);
+ const end=Math.min(...(db.parties||[]).filter(ptIsHold).map(r=>r.expiresAt));
  if(!Number.isFinite(end))return;
  ptHoldTimer=setTimeout(()=>{
   // Deadlines are also checked inside every payment/booking transaction.
@@ -15901,7 +15931,8 @@ function ptRemoteDialog(r){
  const c=f.contact||{},resend=!!f.linkToken;
  const channel=f.channel||'sms';
  ptLinkForm={id:f.id,epoch:db.epoch,shift:db.shift,quote:ptPartyQuoteKey(f),token:f.linkToken,channel};
- const when=r?ptDeadline(r):ptDeadline({expiresAt:ptHoldEnd(f.day)});
+ const limitText=r?'请在 '+ptDeadline(r)+' 前付定金，'+(resend?'重发':'发送')+'链接不延长保留时间。':
+  '从预约创建起保留 '+ptHoldMinutes+' 分钟。无论是否发链接，逾期未付都会释放场地和名额。';
  const field=(id,label,val,type='text',hint='',max=30)=>`<label class="pl-field">${label}<input type="${type}" id="pt-${id}" value="${esc(val)}" maxlength="${max}" autocomplete="off" placeholder="${hint}"></label>`;
  dialog(resend?'重发定金链接':r?'发送定金链接':'电话预约',`<div class="pl-form">
    <div class="pl-summary">
@@ -15921,7 +15952,7 @@ function ptRemoteDialog(r){
     <button data-action="ptChannel:sms">${icon('MessageSquare',18)}短信 SMS</button>
     <button data-action="ptChannel:email">${icon('Mail',18)}电子邮件</button>
    </div>
-   <div class="pl-limit">${icon('Clock3',16)}<span>保留至 ${when}，逾期自动释放场地与名额。${resend?'重发不延长保留时间。':''}</span></div>
+   <div class="pl-limit">${icon('Clock3',16)}<span>${limitText}</span></div>
    <div class="pl-actions">${r?choose('返回','close','outline'):choose('仅暂时保留','ptHold','outline','Clock3')}${choose((resend?'重发链接':'发链接收定金')+' '+money(f.deposit),'ptSend','primary','Send')}</div>
    <p class="pl-demo">仅作演示，请用示例信息。不会实际发信或扣款。</p>
  </div>`,'pl-dialog');
@@ -15956,10 +15987,12 @@ function ptSaveLink(send,r){
  if(issue){hide();ptRepaint();return toast(issue)}
  if(!r){
   f.id='P'+(201+db.parties.length);
-  f.expiresAt=ptHoldEnd(f.day);
+  f.createdAt=now();
+  f.expiresAt=f.createdAt+ptHoldWindow;
   f.depositOrder=0;f.balanceOrder=0;
   db.parties.push(f);ptDraft=ptDefaults()
  }
+ // Contact changes and delivery attempts never reset the inventory hold.
  const recipient=(c,via)=>via==='sms'?c?.phone:c?.email;
  if(send&&f.linkToken&&(f.channel!==form.channel||recipient(f.contact,form.channel)!==recipient(data.contact,form.channel)))delete f.linkToken;
  Object.assign(f,data);
@@ -15987,7 +16020,7 @@ function ptHoldDetail(r){
   <div class="pl-amounts"><div>预约总额<b>${money(cost)}</b></div><div>应付定金<b>${money(r.deposit)}</b></div><div>付款后尾款<b>${money(cost-r.deposit)}</b></div></div>
   ${released?`<div class="pl-expired">${icon('CircleX',22)}<div><b>预约${title}</b><p>未收取定金。场地和游玩名额已释放。${sent?'原付款链接已失效。':''}</p></div></div>
    ${choose('重新选场预约','ptRebook','primary pt-cta','CalendarDays')}
-   `:`<div class="pl-timer">${icon('Clock3',17)}保留至 ${ptDeadline(r)} · 到期自动释放${choose('模拟超时','ptExpire','link')}</div>
+   `:`<div class="pl-timer">${icon('Clock3',17)}${sent?'付款剩余':'暂留剩余'} ${ptCountdown(r)} · 截止 ${ptDeadline(r)}${choose('模拟超时','ptExpire','link')}</div>
    ${sent?`<div class="pl-message">
      <div class="pl-to">${icon(sms?'MessageSquare':'Mail',17)}<b>模拟${sms?'短信':'邮件'}已发送</b><span>${esc(address)}</span></div>
      <p>${esc(message)}</p>
@@ -16791,7 +16824,7 @@ function gsBookings(r){
 function gsCheckout(r,status){
  const total=ptTotal(r),paid=status==='confirmed'||status==='settled',released=ptIsReleased(r);
  const [title,note]={
-  pending:['支付定金，确认预约','请在 '+ptDeadline(r)+' 前支付，超时将释放场地。'],
+  pending:['支付定金，确认预约',status==='pending'?'付款剩余 '+ptCountdown(r)+' · 超时将释放场地。':''],
   held:['场地已暂留','请联系前台，在 '+ptDeadline(r)+' 前获取付款链接。'],
   confirmed:['预约已确认','到店出示预约号，结清尾款后领取电子票。'],
   settled:['已结清，电子票已生成','请监护人为儿童签署免责协议后，出示电子票入场。'],
